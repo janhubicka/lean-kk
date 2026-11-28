@@ -3880,3 +3880,25 @@ import Kk
 #print axioms Kk.nativePairProfile_spec
 #check @Kk.nativePairProfile_step
 #print axioms Kk.nativePairProfile_step
+
+-- Actual chronological nonedge history and its phase interfaces.
+#check @Kk.nativePreAge_reindex
+#print axioms Kk.nativePreAge_reindex
+#check @Kk.nativeUnaryRank_eq_pair_left
+#print axioms Kk.nativeUnaryRank_eq_pair_left
+#check @Kk.nativeUnaryRank_eq_pair_right
+#print axioms Kk.nativeUnaryRank_eq_pair_right
+#check @Kk.nativePairProfile_swap
+#print axioms Kk.nativePairProfile_swap
+#check @Kk.nativePairProfile_split
+#print axioms Kk.nativePairProfile_split
+#check @Kk.nativePairProfile_code_first
+#print axioms Kk.nativePairProfile_code_first
+#check @Kk.nativeNonedgeSplitPosition_spec
+#print axioms Kk.nativeNonedgeSplitPosition_spec
+#check @Kk.nativeNonedge_distinct_after_split
+#print axioms Kk.nativeNonedge_distinct_after_split
+#check @Kk.nativeNonedgeEvents_accepted
+#print axioms Kk.nativeNonedgeEvents_accepted
+#check @Kk.nativeNonedgeHistory
+#print axioms Kk.nativeNonedgeHistory

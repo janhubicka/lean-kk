@@ -108,8 +108,9 @@ theorem ResolvedEventCertificate.postOld_live_free {W : Set Nat} {r : Nat}
         (fun p hp => (hC p hp).imp (fun hm => hSub hm) id) hc
   | cover s Q T hPQ hQW hBudget =>
       let t := s.insertBlock Q T hPQ hQW hBudget
-      simpa only [ResolvedEvent.postOld,Finset.sort_toFinset,ResolvedLiveStage.insertBlock]
-        using t.free
+      change ResolvedLiveFree t.edge 4 (s.old ∪ Q.sort.toFinset) W
+      rw [Finset.sort_toFinset]
+      exact t.free
   | code s hr =>
       intro C hC hc
       apply s.free C _ hc
