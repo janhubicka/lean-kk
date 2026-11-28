@@ -3958,3 +3958,31 @@ import Kk
 #print axioms Kk.nativeNonedge_split_not_neutral
 #check @Kk.nativeNonedge_phaseEvent_visible_iff
 #print axioms Kk.nativeNonedge_phaseEvent_visible_iff
+
+-- Normalized coordinates for literal retained block words.
+#check @Kk.diaryWordSize_positive
+#print axioms Kk.diaryWordSize_positive
+#check @Kk.RetainedWordRealization.word_positive
+#print axioms Kk.RetainedWordRealization.word_positive
+#check @Kk.RetainedWordRealization.wordOffset_lt
+#print axioms Kk.RetainedWordRealization.wordOffset_lt
+#check @Kk.RetainedWordRealization.position_bounds
+#print axioms Kk.RetainedWordRealization.position_bounds
+#check @Kk.RetainedWordRealization.position_event
+#print axioms Kk.RetainedWordRealization.position_event
+#check @Kk.RetainedWordRealization.position_strictMono
+#print axioms Kk.RetainedWordRealization.position_strictMono
+#check @Kk.RetainedWordRealization.position_at
+#print axioms Kk.RetainedWordRealization.position_at
+#check @Kk.RetainedWordRealization.position_range
+#print axioms Kk.RetainedWordRealization.position_range
+#check @Kk.RetainedWordRealization.position_coding_iff
+#print axioms Kk.RetainedWordRealization.position_coding_iff
+#check @Kk.RetainedWordRealization.graph_eq
+#print axioms Kk.RetainedWordRealization.graph_eq
+#check @Kk.RetainedWordRealization.finiteCode_eq_finsetCode
+#print axioms Kk.RetainedWordRealization.finiteCode_eq_finsetCode
+#check @Kk.RetainedWordRealization.fullCode_eq
+#print axioms Kk.RetainedWordRealization.fullCode_eq
+#check @Kk.RetainedWordRealization.codingPrefix_eq
+#print axioms Kk.RetainedWordRealization.codingPrefix_eq

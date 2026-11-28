@@ -576,6 +576,8 @@ import Kk.ResolvedNativeRetention
 
 import Kk.NonedgeVisibility
 
+import Kk.NonedgeWordCoordinates
+
 /-!
 The counting project imports the verified successor-tree library.
 No local replacement of the Ramsey theorem is assumed.
