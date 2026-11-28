@@ -18,6 +18,16 @@ theorem decodeBlock_before_survivor_irrelevant (b c : Bool) (s : State) (e : Eve
     decodeBlock b s e = decodeBlock c s e := by
   cases s <;> cases e <;> simp_all [decodeBlock]
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem next_survivor_same_if_afterCode :
+    ∀ b c : Bool, ∀ s : State, ∀ e : Event, ∀ t : State,
+      next s e = some t →
+      (match s with | .afterCode _ => False | _ => True) →
+      (match t with | .afterCode _ => True | _ => False) →
+      nextSurvivor b e = nextSurvivor c e := by
+  decide
+
 theorem decodeBlocks_survivor_irrelevant_before
     (b c : Bool) (s : State) (es : List Event) (h : Accepts s es)
     (hPhase : match s with | .afterCode _ => False | _ => True) :
@@ -34,8 +44,13 @@ theorem decodeBlocks_survivor_irrelevant_before
           by_cases hSame : nextSurvivor b e = nextSurvivor c e
           · rw [hSame]
           · have htPhase : match t with | .afterCode _ => False | _ => True := by
-              cases e <;> cases s <;> simp_all [nextSurvivor,next] <;>
-                split at he <;> simp_all
+              cases ht' : t with
+              | beforeSplit r => trivial
+              | pair p => trivial
+              | done => trivial
+              | afterCode r =>
+                  exact hSame (next_survivor_same_if_afterCode b c s e t he hPhase
+                    (by rw [ht']; trivial))
             exact ih (nextSurvivor b e) (nextSurvivor c e) t ht htPhase
 
 def chronologicalBlocks (descriptor : Nat → Option DiaryBlock) (k : Nat) : Nat → List DiaryBlock

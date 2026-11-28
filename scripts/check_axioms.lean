@@ -4002,3 +4002,21 @@ import Kk
 #print axioms Kk.NonedgeHistory.phaseEvent_survivor
 #check @Kk.nativeNonedge_decodedWord
 #print axioms Kk.nativeNonedge_decodedWord
+
+-- Native literal geometry and fixed-survivor decoder.
+#check @Kk.NonedgeHistory.next_survivor_same_if_afterCode
+#print axioms Kk.NonedgeHistory.next_survivor_same_if_afterCode
+#check @Kk.resolvedFairEvent_interval_index
+#print axioms Kk.resolvedFairEvent_interval_index
+#check @Kk.resolvedFairEvent_column_interval
+#print axioms Kk.resolvedFairEvent_column_interval
+#check @Kk.nativeUnaryRank_strict_geometry
+#print axioms Kk.nativeUnaryRank_strict_geometry
+#check @Kk.nativePairProfile_strict_geometry
+#print axioms Kk.nativePairProfile_strict_geometry
+#check @Kk.nativeNonedge_firstSplit_geometry
+#print axioms Kk.nativeNonedge_firstSplit_geometry
+#check @Kk.nativeNonedge_code_geometry
+#print axioms Kk.nativeNonedge_code_geometry
+#check @Kk.resolvedFairEvent_auxiliary_pastCode_zero
+#print axioms Kk.resolvedFairEvent_auxiliary_pastCode_zero
