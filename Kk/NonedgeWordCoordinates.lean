@@ -75,7 +75,11 @@ theorem wordOffset_lt (word : Fin n → DiaryBlock) (h : ∀ a, 0 < (word a).siz
   have hi : loc.1 < n := (wordIndex word h k hk).isLt
   have hh := loc.2.isLt
   change loc.2.val < diaryWordSize word loc.1 at hh
-  rw [diaryWordSize,dif_pos hi] at hh
+  have hSize : diaryWordSize word loc.1 =
+      (word (wordIndex word h k hk)).size := by
+    change diaryWordSize word loc.1 = (word ⟨loc.1,hi⟩).size
+    exact dif_pos hi
+  rw [hSize] at hh
   exact hh
 
 noncomputable def position (R : RetainedWordRealization s0 word)
@@ -308,7 +312,8 @@ theorem codingPrefix_eq
         have hOcc := V.increasing.monotone (show z ≤ a from hza)
         have hb := (oneGapBatchBoundary_strictMono _
           (resolvedFairEventBlock_positive v0)).monotone (Nat.succ_le_succ hOcc)
-        have hk := (V.position_bounds k).2.trans_le hb
+        have hk : V.position k < resolvedFairEventBoundary v0 (V.occurrence a+1) :=
+          (V.position_bounds k).2.trans_le hb
         rw [hEnd] at hk
         omega
       · intro hPos
@@ -317,7 +322,8 @@ theorem codingPrefix_eq
         have hOcc := V.increasing hlt
         have hb := (oneGapBatchBoundary_strictMono _
           (resolvedFairEventBlock_positive v0)).monotone (Nat.succ_le_of_lt hOcc)
-        have hk := hb.trans (V.position_bounds k).1
+        have hk : resolvedFairEventBoundary v0 (V.occurrence a+1) ≤ V.position k :=
+          hb.trans (V.position_bounds k).1
         rw [hEnd] at hk
         omega
     ext p

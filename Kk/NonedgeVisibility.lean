@@ -147,7 +147,7 @@ theorem nativeNonedge_columns_before_split
   have hi := hk.trans hsc
   have hj := hi.trans (resolvedFairCodingEvent_strictMono s0 hij)
   have hBound : resolvedFairEventBoundary s0 (k+1) ≤ p := by
-    rw [hStart]
+    rw [show p = resolvedFairEventBoundary s0 s from hStart]
     exact (oneGapBatchBoundary_strictMono _ (resolvedFairEventBlock_positive s0)).monotone
       (Nat.succ_le_of_lt hk)
   intro q hq
@@ -221,7 +221,7 @@ theorem nativeNonedge_pair_neutral_iff
   obtain ⟨_,_,hNe,_,hStart,_⟩ := nativeNonedgeSplitPosition_spec s0 hEmpty i j hij
   have hj := hk.trans (resolvedFairCodingEvent_strictMono s0 hij)
   have hP : p < resolvedFairEventBoundary s0 k := by
-    rw [hStart]
+    rw [show p = resolvedFairEventBoundary s0 (resolvedFairVertexEventIndex s0 p) from hStart]
     exact oneGapBatchBoundary_strictMono _ (resolvedFairEventBlock_positive s0) hs
   obtain ⟨q,hq,hBad⟩ :=
     nativeNonedge_distinct_after_split s0 hEmpty i j p k hP hk.le hj.le hNe
@@ -344,7 +344,7 @@ theorem nativeNonedge_phaseEvent_visible_iff
     by_cases hCode : (resolvedFairEvent s0 k).kind = .code
     · have he := nativeCode_neutral s0 hEmpty k hCode (fun _ : Fin 1 => v) (fun _ => hv)
       have hRank : nativeUnaryRank s0 v (k+1) = nativeUnaryRank s0 v k :=
-        congrArg (fun F => diaryReadRank (F unaryDiarySupport)) he
+        congrArg (fun F : IntegerGraphSupport 1 4 → Nat => diaryReadRank (F unaryDiarySupport)) he
       simp [hRank,hOmitCode hCode]
     · rw [resolvedDiaryKeep_aux_iff s0 {i,j} k hCode,hNeutral]
       by_cases he : nativeUnaryRank s0 v (k+1) = nativeUnaryRank s0 v k

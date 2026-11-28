@@ -208,7 +208,7 @@ theorem nativePairProfile_code_first
   have hNeutral := nativeCode_neutral s0 hEmpty c hKind (fun _ : Fin 1 => j)
     (fun _ => hlt)
   have hUnary : nativeUnaryRank s0 j (c+1) = nativeUnaryRank s0 j c :=
-    congrArg (fun F => diaryReadRank (F unaryDiarySupport)) hNeutral
+    congrArg (fun F : IntegerGraphSupport 1 4 → Nat => diaryReadRank (F unaryDiarySupport)) hNeutral
   change IsProfile p ∧ leftCapacity p = 1 ∧ jointCapacity p = rightCapacity p ∧
     nativeUnaryRank s0 j (c+1) = p.2.1
   refine ⟨?_,?_,?_,hUnary.trans (nativeUnaryRank_eq_pair_right s0 i j c)⟩
@@ -289,10 +289,19 @@ theorem nativeNonedge_distinct_after_split
 /-- The actual chronological event list of a selected nonedge is
 accepted by the verified machine. The proof derives all phase
 conditions from the actual event certificates. -/
-theorem nativeNonedgeEvents_accepted
+theorem nativeNonedgeTrace_correct
     (s0 : ResolvedBareStage 4 (resolvedEvenTail 0)) (hEmpty : s0.old = ∅)
     (i j : Nat) (hij : i < j) (hNonedge : s0.edge (2*i) (2*j) = false) :
-    Accepts initialState (nativeNonedgeEvents s0 hEmpty i j hij) := by
+    let s := resolvedFairVertexEventIndex s0 (nativeNonedgeSplitPosition s0 hEmpty i j hij)
+    let c := resolvedFairCodingEvent s0 i
+    let d := resolvedFairCodingEvent s0 j
+    let b := nativeNonedgeLeftFirst s0 hEmpty i j hij
+    let state := phaseState (nativeNonedgeUnary s0 i j) (nativeNonedgePair s0 i j b) s c d
+    let event := phaseEvent (nativeNonedgeUnary s0 i j) (nativeNonedgePair s0 i j b) s c d b
+    Accepts initialState (nativeNonedgeEvents s0 hEmpty i j hij) ∧
+      state 0 = initialState ∧
+      ∀ k ≤ d, StutteringStep (state k) (state (k+1)) (event k) := by
+  dsimp only
   classical
   let p := nativeNonedgeSplitPosition s0 hEmpty i j hij
   let s := resolvedFairVertexEventIndex s0 p
@@ -337,28 +346,31 @@ theorem nativeNonedgeEvents_accepted
         hMarker hStart hOld hi hj
       change (if b then nativePairProfile s0 i j (s+1) else nativePairProfile s0 j i (s+1)) =
         splitProfile (u s)
-      rw [hb',if_true,hu]
+      rw [hb',hu]
       exact h.1
     · have hb' : b = false := by rw [hb,hi]; rfl
       have h := nativePairProfile_split s0 hEmpty p j i hsd hsc
         hMarker hStart (fun q hq => (hOld q hq).symm) hj hi
       change (if b then nativePairProfile s0 i j (s+1) else nativePairProfile s0 j i (s+1)) =
         splitProfile (u s)
-      rw [hb',if_false,hu]
+      rw [hb',hu]
       exact h.1.trans (congrArg splitProfile h.2)
     · exact False.elim (hNe (hi.trans hj.symm))
   have hPair (k : Nat) (hsk : s < k) (hkc : k < c) :
       f (k+1) = f k ∨ Covers (f (k+1)) (f k) := by
     have hkd : k < d := hkc.trans hcd
     have hP : p < resolvedFairEventBoundary s0 k := by
-      rw [hStart]
+      rw [show p = resolvedFairEventBoundary s0 s from hStart]
       exact oneGapBatchBoundary_strictMono _ (resolvedFairEventBlock_positive s0) hsk
     have hdij := nativeNonedge_distinct_after_split s0 hEmpty i j p k
       hP hkc.le hkd.le hNe
     by_cases hb : b = true
     · simpa only [f,nativeNonedgePair,hb,if_true] using
         nativePairProfile_step s0 hEmpty i j k hkc hkd hdij
-    · have hb' : b = false := by cases b <;> simp_all
+    · have hb' : b = false := by
+        cases he : b with
+        | false => rfl
+        | true => exact False.elim (hb he)
       obtain ⟨q,hq,hneq⟩ := hdij
       have hrev : ∃ q ∈ (resolvedFairEvent s0 k).preOld,
           (resolvedFairEvent s0 k).edge q (2*j) ≠ (resolvedFairEvent s0 k).edge q (2*i) :=
@@ -375,19 +387,28 @@ theorem nativeNonedgeEvents_accepted
     by_cases hb : b = true
     · simp only [hb,if_true,f,nativeNonedgePair,hU]
       exact hCode0
-    · have hb' : b = false := by cases b <;> simp_all
+    · have hb' : b = false := by
+        cases he : b with
+        | false => rfl
+        | true => exact False.elim (hb he)
       simp only [hb',Bool.false_eq_true,if_false,f,nativeNonedgePair,hU,
         nativePairProfile_swap s0 i j c]
       rcases hCode0 with ⟨hProf,hOne,hJoint,hRank⟩
       refine ⟨?_,hOne,hJoint,hRank⟩
-      unfold IsProfile at hProf ⊢
-      simp only [leftCapacity,rightCapacity,jointCapacity] at hProf ⊢
-      omega
+      exact ⟨hProf.2.1,hProf.1,by simpa only [Nat.add_comm] using hProf.2.2⟩
   have hLast : capacity (u d) = 1 := by
     have hu : u d = nativeUnaryRank s0 j d := if_neg (not_le_of_gt hcd)
     rw [hu]
     exact nativeUnaryRank_last s0 j
-  exact phaseEvents_accepted u f s c d b hsc hcd hu0 hUnary hSplit hPair hCode hLast
+  exact ⟨phaseEvents_accepted u f s c d b hsc hcd hu0 hUnary hSplit hPair hCode hLast,
+    phaseState_initial u f s c d hu0,
+    fun k hk => phaseEvent_step u f s c d b hsc hcd hUnary hSplit hPair hCode hLast k hk⟩
+
+theorem nativeNonedgeEvents_accepted
+    (s0 : ResolvedBareStage 4 (resolvedEvenTail 0)) (hEmpty : s0.old = ∅)
+    (i j : Nat) (hij : i < j) (hNonedge : s0.edge (2*i) (2*j) = false) :
+    Accepts initialState (nativeNonedgeEvents s0 hEmpty i j hij) :=
+  (nativeNonedgeTrace_correct s0 hEmpty i j hij hNonedge).1
 
 /-- The actual history map on increasing nonedge indices of the fair
 resolved copy. Its codomain has the independently verified size 24. -/

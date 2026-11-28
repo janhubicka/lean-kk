@@ -3986,3 +3986,19 @@ import Kk
 #print axioms Kk.RetainedWordRealization.fullCode_eq
 #check @Kk.RetainedWordRealization.codingPrefix_eq
 #print axioms Kk.RetainedWordRealization.codingPrefix_eq
+
+-- Actual chronological transition certificate and descriptor decoder.
+#check @Kk.nativeNonedgeTrace_correct
+#print axioms Kk.nativeNonedgeTrace_correct
+#check @Kk.NonedgeHistory.decodeBlock_before_survivor_irrelevant
+#print axioms Kk.NonedgeHistory.decodeBlock_before_survivor_irrelevant
+#check @Kk.NonedgeHistory.decodeBlocks_survivor_irrelevant_before
+#print axioms Kk.NonedgeHistory.decodeBlocks_survivor_irrelevant_before
+#check @Kk.NonedgeHistory.decodeChronological_fixed_survivor
+#print axioms Kk.NonedgeHistory.decodeChronological_fixed_survivor
+#check @Kk.NonedgeHistory.chronologicalBlocks_congr
+#print axioms Kk.NonedgeHistory.chronologicalBlocks_congr
+#check @Kk.NonedgeHistory.phaseEvent_survivor
+#print axioms Kk.NonedgeHistory.phaseEvent_survivor
+#check @Kk.nativeNonedge_decodedWord
+#print axioms Kk.nativeNonedge_decodedWord
