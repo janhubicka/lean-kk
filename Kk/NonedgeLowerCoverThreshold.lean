@@ -109,10 +109,12 @@ def prefixRank (w : HensonOneType ell E) (k : Nat) : Nat :=
 theorem prefixRank_antitone (w : HensonOneType ell E) :
     Antitone (prefixRank w) := by
   intro j k hjk
-  apply rank_antitone
-  apply le_restrictPrefix_of_le _ w (restrictPrefix_le w _ _)
-  · exact min_le_min_right _ hjk
-  · exact min_le_right _ _
+  change rank (restrictPrefix w (min k w.level) (min_le_right _ _)) ≤
+    rank (restrictPrefix w (min j w.level) (min_le_right _ _))
+  exact rank_antitone (le_restrictPrefix_of_le
+    (restrictPrefix w (min j w.level) (min_le_right _ _)) w
+    (restrictPrefix_le w _ _) (min k w.level)
+    (min_le_min_right w.level hjk) (min_le_right _ _))
 
 theorem prefixRank_eq_of_extension (v w : HensonOneType ell E) (h : v ≤ w) :
     prefixRank w v.level = rank v := by
