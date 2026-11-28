@@ -1,0 +1,11 @@
+# Actual compatible singleton-essential cover
+
+The lower bound works with ordinary chronological types in a left-dense source and an arbitrary induced target embedding, not the resolved event schedule used by the upper bound.
+
+If T={j} is a changed singleton of a genuine cover lower<upper, its canonical capacity equals its literal raw capacity, namely rank(u_j)+1. The cover drops this rank by one. Apply the existing actual coding-fibre compatible rank-drop theorem to j. It returns a genuine source refinement z, target refinement t, continued rank largeness, and equal reduced ranks. Zero-pad all other source types up to z.level, retaining their original neighbour sets. For a support containing any other sort, a common positive vertex is in that unchanged neighbour set, hence lies in the old prefix. The whole common pool, not only a canonical value, stays unchanged. On {j}, the raw capacity drops to lower(T). The complete new raw age is therefore the old raw age clipped at lower(T) on {j}. The checked raw cover theorem identifies its entire canonical age with lower, including any collateral changes of mixed supports.
+
+The existing full compatible-front synchronization can now be applied to the new source front and the target front with only j replaced by t. It returns source and target refinements with common levels, injectivity, preserved actual coding-fibre largeness, source raw equality, and full finite-class agreement. The numeric-class bridge makes their full canonical ages equal to lower. In the new wrapper we retain both sets of extension data, rather than dropping target extension and source rank preservation as in the older shorter numerical wrapper.
+
+This is an actual cover checkpoint construction, not a formalization of the entire lower bound. If the starting target had canonical age upper, the existing age antitonicity and chronological cover threshold then force exactly one strict change along these target extensions. The nonsingleton essential-support case, actual split checkpoint, and complete history realization are separate remaining obligations. The earlier rank-threshold lemma was also repaired to compare the literal neighbour sets rather than requiring antisymmetry of the Henson type preorder.
+
+All new Lean statements are candidates until exact-head CI. No manuscript validation marker has been promoted.

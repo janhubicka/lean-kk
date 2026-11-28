@@ -120,21 +120,15 @@ theorem prefixRank_eq_of_extension (v w : HensonOneType ell E) (h : v ≤ w) :
     prefixRank w v.level = rank v := by
   unfold prefixRank
   have hm : min v.level w.level = v.level := min_eq_left h.1
-  let t := restrictPrefix w (min v.level w.level) (min_le_right _ _)
-  have ht : t = v := by
-    apply le_antisymm
-    · refine ⟨?_,?_⟩
-      · exact hm.le
-      · intro x hx
-        have hxt : x < min v.level w.level := hx
-        have hxv : x < v.level := by rwa [hm] at hxt
-        change (x ∈ w.neighbours.filter (fun y => y < min v.level w.level)) ↔
-          x ∈ v.neighbours
-        rw [Finset.mem_filter]
-        exact ⟨fun hh => (h.2 x hxv).mpr hh.1,
-          fun hv => ⟨(h.2 x hxv).mp hv,hxt⟩⟩
-    · exact le_restrictPrefix_of_le v w h _ (by rw [hm]) (min_le_right _ _)
-  exact congrArg rank ht
+  have ht : (restrictPrefix w (min v.level w.level) (min_le_right _ _)).neighbours =
+      v.neighbours := by
+    ext x
+    change (x ∈ w.neighbours.filter (fun y => y < min v.level w.level)) ↔
+      x ∈ v.neighbours
+    rw [Finset.mem_filter,hm]
+    exact ⟨fun hh => (h.2 x hh.2).mpr hh.1,
+      fun hv => ⟨(h.2 x (v.below x hv)).mp hv,v.below x hv⟩⟩
+  exact congrArg (fun U : Finset Nat => finiteHensonTypeRank ell E U - 1) ht
 
 /-- A compatible target rank drop by one gives exactly one visible
 rank change in the true chronological prefix, even across gaps. -/

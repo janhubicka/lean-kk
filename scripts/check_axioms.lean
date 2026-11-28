@@ -4090,3 +4090,19 @@ import Kk
 #print axioms Kk.HensonOneType.prefixRank_eq_of_extension
 #check @Kk.HensonOneType.prefixRank_unit_drop_threshold
 #print axioms Kk.HensonOneType.prefixRank_unit_drop_threshold
+
+-- Actual compatible source singleton cover and numeric checkpoint synchronization.
+#check @Kk.lowerPhysical_rawSingleton_rank
+#print axioms Kk.lowerPhysical_rawSingleton_rank
+#check @Kk.lowerPhysical_singleton_rank
+#print axioms Kk.lowerPhysical_singleton_rank
+#check @Kk.lowerPhysical_front_injective_of_extension
+#print axioms Kk.lowerPhysical_front_injective_of_extension
+#check @Kk.lowerPhysical_other_raw_unchanged
+#print axioms Kk.lowerPhysical_other_raw_unchanged
+#check @Kk.lowerPhysical_singleton_cover_of_private_refinement
+#print axioms Kk.lowerPhysical_singleton_cover_of_private_refinement
+#check @Kk.lowerPhysical_sync_checkpoint
+#print axioms Kk.lowerPhysical_sync_checkpoint
+#check @Kk.lowerPhysical_compatible_singleton_cover
+#print axioms Kk.lowerPhysical_compatible_singleton_cover
