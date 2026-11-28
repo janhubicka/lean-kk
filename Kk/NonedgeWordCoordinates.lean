@@ -299,8 +299,9 @@ theorem codingPrefix_eq
       let z := wordIndex word V.word_positive k.val k.isLt
       have hIndex : k.val < m ↔ z.val ≤ a.val := by
         change k.val < oneGapBatchBoundary size (a.val+1) ↔
-          (oneGapBatchLocation size hp k.val).1 < a.val+1
-        exact (oneGapBatchLocation_before_boundary size hp k.val (a.val+1)).symm
+          (oneGapBatchLocation size hp k.val).1 ≤ a.val
+        exact (oneGapBatchLocation_before_boundary size hp k.val (a.val+1)).symm.trans
+          Nat.lt_succ_iff
       rw [hIndex]
       constructor
       · intro hza
