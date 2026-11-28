@@ -70,13 +70,15 @@ theorem resolvedFairEvent_code_eq_roundCode
   by_contra hn
   have hDisj := resolvedFairEventBlock_disjoint s0 hEmpty k
     (resolvedFairCodingEvent s0 n) hn
-  apply hDisj (2*n)
-  · change 2*n ∈ (resolvedFairEvent s0 k).block
+  have hb : 2*n ∈ resolvedFairEventBlock s0 k := by
+    change 2*n ∈ (resolvedFairEvent s0 k).block
     rw [hB]
     simp [n]
-  · change 2*n ∈ (resolvedFairEvent s0 (resolvedFairCodingEvent s0 n)).block
+  have hc : 2*n ∈ resolvedFairEventBlock s0 (resolvedFairCodingEvent s0 n) := by
+    change 2*n ∈ (resolvedFairEvent s0 (resolvedFairCodingEvent s0 n)).block
     rw [hC]
     simp
+  exact hDisj hb hc
 
 theorem nativeCode_neutral
     (s0 : ResolvedBareStage 4 (resolvedEvenTail 0)) (hEmpty : s0.old = ∅)
@@ -100,13 +102,13 @@ def diaryReadRank (v : Nat) : Rank := ⟨min (v-1) 2,by omega⟩
 
 theorem capacity_diaryReadRank (v : Nat) (hv : 1 ≤ v ∧ v ≤ 3) :
     capacity (diaryReadRank v) = v := by
-  unfold capacity diaryReadRank
+  change min (v-1) 2 + 1 = v
   omega
 
 @[simp] theorem diaryReadRank_capacity (r : Rank) :
     diaryReadRank (capacity r) = r := by
   apply Fin.ext
-  unfold diaryReadRank capacity
+  change min (r.val+1-1) 2 = r.val
   have hr := r.isLt
   omega
 
@@ -117,7 +119,7 @@ def diaryReadBounds (F : Support → Nat) : Bounds :=
 @[simp] theorem diaryReadBounds_toAge (p : Bounds) :
     diaryReadBounds (toAge p) = p := by
   rcases p with ⟨a,b,c⟩
-  simp [diaryReadBounds]
+  simp [diaryReadBounds,leftCapacity,rightCapacity,jointCapacity]
 
 theorem diaryReadBounds_valid (F : Support → Nat) (hF : IsIntegerGraphAge 2 4 F) :
     toAge (diaryReadBounds F) = F ∧ IsProfile (diaryReadBounds F) := by
@@ -150,7 +152,7 @@ theorem nativeUnaryRank_initial
   let B := finiteOldColumnRawBound E 4 1 (∅ : Finset Nat) (fun p _ => E p (2*v))
   have hRaw (T : IntegerGraphSupport 1 4) : B T = 3 := by
     change 4-1-finiteDirectedCliqueCapacity E
-      (oldSupportCommonNeighbourPool ∅ (fun p _ : Fin 1 => E p (2*v)) T.1) = 3
+      (oldSupportCommonNeighbourPool ∅ (fun (p : Nat) (_ : Fin 1) => E p (2*v)) T.1) = 3
     have hN : oldSupportCommonNeighbourPool (∅ : Finset Nat)
         (fun p (_ : Fin 1) => E p (2*v)) T.1 = ∅ := by
       simp [oldSupportCommonNeighbourPool]
