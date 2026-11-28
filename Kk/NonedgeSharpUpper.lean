@@ -52,7 +52,7 @@ theorem gPlusHensonEdge_avoids (enum : Nat → NonedgeGPlusVertex)
       have hh := h.2.2.2.2 i (0 : Fin 1)
       change gPlusHensonEdge enum (f i) (f i) = P.diagonal i 0 at hh
       change finiteGPlusDiagonal (enum (f i)) 0 = P.diagonal i 0
-      simpa only [gPlusHensonEdge,if_pos rfl] using hh
+      simpa [gPlusHensonEdge] using hh
   intro bad hMem
   cases bad with
   | singleton P hNeutral =>

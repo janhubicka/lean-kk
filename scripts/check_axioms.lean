@@ -4116,3 +4116,23 @@ import Kk
 #print axioms Kk.lowerPhysical_compatible_sameSingleton_cover
 #check @Kk.lowerPhysical_compatible_cover
 #print axioms Kk.lowerPhysical_compatible_cover
+
+-- Compatible nonedge split endpoints and actual target split geometry.
+#check @Kk.lowerPhysical_rank_add_capacity
+#print axioms Kk.lowerPhysical_rank_add_capacity
+#check @Kk.lowerPhysical_rank_le_one_of_mem
+#print axioms Kk.lowerPhysical_rank_le_one_of_mem
+#check @Kk.lowerPhysical_pair_joint_pool
+#print axioms Kk.lowerPhysical_pair_joint_pool
+#check @Kk.lowerPhysical_nested_pair_split_age
+#print axioms Kk.lowerPhysical_nested_pair_split_age
+#check @Kk.lowerPhysical_isolated_same_rank_daughter
+#print axioms Kk.lowerPhysical_isolated_same_rank_daughter
+#check @Kk.lowerPhysical_compatible_split
+#print axioms Kk.lowerPhysical_compatible_split
+#check @Kk.lowerPhysical_lex_or_reverse
+#print axioms Kk.lowerPhysical_lex_or_reverse
+#check @Kk.lowerPhysical_rank_two_not_lex_later
+#print axioms Kk.lowerPhysical_rank_two_not_lex_later
+#check @Kk.lowerPhysical_target_split_geometry
+#print axioms Kk.lowerPhysical_target_split_geometry
