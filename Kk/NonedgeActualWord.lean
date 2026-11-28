@@ -109,10 +109,10 @@ theorem nativeNonedge_localDescriptor_match
     have he : D = ⟨1,some (!b),(false,false)⟩ := by
       cases hb : b
       · have h : some (⟨1,some true,(false,false)⟩ : DiaryBlock) = some D := by
-          simpa only [hb] using hD
+          simpa [hb, decodeBlock] using hD
         exact (Option.some.inj h).symm
       · have h : some (⟨1,some false,(false,false)⟩ : DiaryBlock) = some D := by
-          simpa only [hb] using hD
+          simpa [hb, decodeBlock] using hD
         exact (Option.some.inj h).symm
     rw [he]
     exact nativeWordTarget_code_descriptor s0 i j hij hn b false

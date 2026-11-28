@@ -4106,3 +4106,13 @@ import Kk
 #print axioms Kk.lowerPhysical_sync_checkpoint
 #check @Kk.lowerPhysical_compatible_singleton_cover
 #print axioms Kk.lowerPhysical_compatible_singleton_cover
+
+-- Complete compatible ordinary cover checkpoints.
+#check @Kk.lowerPhysical_raw_eq_column
+#print axioms Kk.lowerPhysical_raw_eq_column
+#check @Kk.lowerPhysical_front_of_columns
+#print axioms Kk.lowerPhysical_front_of_columns
+#check @Kk.lowerPhysical_compatible_sameSingleton_cover
+#print axioms Kk.lowerPhysical_compatible_sameSingleton_cover
+#check @Kk.lowerPhysical_compatible_cover
+#print axioms Kk.lowerPhysical_compatible_cover

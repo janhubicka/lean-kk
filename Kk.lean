@@ -592,6 +592,7 @@ import Kk.NonedgeSharpUpper
 import Kk.NonedgeLowerCoverThreshold
 
 import Kk.NonedgeLowerCompatibleCover
+import Kk.NonedgeLowerJointCover
 
 /-!
 The counting project imports the verified successor-tree library.
