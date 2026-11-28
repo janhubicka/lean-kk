@@ -26,6 +26,10 @@ theorem next_survivor_same_if_afterCode :
       (match s with | .afterCode _ => False | _ => True) →
       (match t with | .afterCode _ => True | _ => False) →
       nextSurvivor b e = nextSurvivor c e := by
+  let (s : State) : Decidable (match s with | .afterCode _ => False | _ => True) := by
+    cases s <;> infer_instance
+  let (t : State) : Decidable (match t with | .afterCode _ => True | _ => False) := by
+    cases t <;> infer_instance
   decide
 
 theorem decodeBlocks_survivor_irrelevant_before
