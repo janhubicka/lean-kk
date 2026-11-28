@@ -73,11 +73,12 @@ theorem lowerPhysical_front_injective_of_extension
       have hxj := (u j).below x hx
       have hxi : x < (u i).level := by rwa [hL]
       exact ((hExt i).2 x hxi).mpr (h.symm ▸ ((hExt j).2 x hxj).mp hx)
-  generalize hi : u i = a at hL hN ⊢
-  generalize hj : u j = b at hL hN ⊢
-  cases a
-  cases b
-  simp_all
+  have hEq (a b : HensonOneType 4 E) (hl : a.level = b.level)
+      (hn : a.neighbours = b.neighbours) : a = b := by
+    cases a
+    cases b
+    simp_all
+  exact hEq (u i) (u j) hL hN
 
 /-- If exactly one old sort is refined and all other neighbour sets
 are unchanged, every common raw pool involving another sort is
@@ -206,7 +207,7 @@ theorem lowerPhysical_sync_checkpoint
   have hSourceAge : trackFPhysicalFrontCanonicalAge d 4 M Esrc U =
       trackFPhysicalFrontCanonicalAge d 4 m Esrc u := by
     unfold trackFPhysicalFrontCanonicalAge
-    congr 1
+    apply congrArg (integerGraphAgeCanonical d 4)
     funext T
     exact (hRaw T.1 T.2.1).symm
   have hTargetAge :=

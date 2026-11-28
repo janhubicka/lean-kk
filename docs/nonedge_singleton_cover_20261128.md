@@ -9,3 +9,7 @@ The existing full compatible-front synchronization can now be applied to the new
 This is an actual cover checkpoint construction, not a formalization of the entire lower bound. If the starting target had canonical age upper, the existing age antitonicity and chronological cover threshold then force exactly one strict change along these target extensions. The nonsingleton essential-support case, actual split checkpoint, and complete history realization are separate remaining obligations. The earlier rank-threshold lemma was also repaired to compare the literal neighbour sets rather than requiring antisymmetry of the Henson type preorder.
 
 All new Lean statements are candidates until exact-head CI. No manuscript validation marker has been promoted.
+
+## Exact-head build
+
+The focused run at d35b8eb compiled NonedgeNativeGeometry (all the literal unary/pair, split and code geometry). Its remaining upper blocker was the dependent option match in chronologicalBlocks_indexing. The new proof isolates ChronologicalIndexing as a predicate of a list and transports the closed proposition along the defining list equality, instead of rewriting the dependent Fin domain inside the existential. The earlier lower threshold had exactly the anticipated missing PartialOrder instance; the new literal neighbour-set proof removes that requirement. No new complete audit or checked upper bound is claimed yet.

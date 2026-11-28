@@ -13,14 +13,22 @@ interface without an assumption of equality of whole graph tables.
 
 namespace Kk.NonedgeHistory
 
-theorem chronologicalBlocks_indexing (f : Nat → Option DiaryBlock) (k n : Nat) :
-    ∃ g : Fin (chronologicalBlocks f k n).length → Nat,
-      StrictMono g ∧
-      (∀ a, f (g a) = some ((chronologicalBlocks f k n).get a)) ∧
-      ∀ j, (∃ a, g a = j) ↔ k ≤ j ∧ j < k+n ∧ f j ≠ none := by
+/-- Keep the indexing assertion's list argument outside the dependent
+existential. Replacing a list by an equal list is then ordinary
+congruence, not a rewrite inside the types of its Fin indices. -/
+def ChronologicalIndexing (f : Nat → Option DiaryBlock) (k n : Nat)
+    (word : List DiaryBlock) : Prop :=
+  ∃ g : Fin word.length → Nat,
+    StrictMono g ∧
+    (∀ a, f (g a) = some (word.get a)) ∧
+    ∀ j, (∃ a, g a = j) ↔ k ≤ j ∧ j < k+n ∧ f j ≠ none
+
+private theorem chronologicalBlocks_indexed (f : Nat → Option DiaryBlock)
+    (k n : Nat) : ChronologicalIndexing f k n (chronologicalBlocks f k n) := by
   induction n generalizing k with
   | zero =>
-      simp only [chronologicalBlocks,List.length_nil]
+      change ChronologicalIndexing f k 0 []
+      unfold ChronologicalIndexing
       refine ⟨Fin.elim0,?_,?_,?_⟩
       · intro a
         exact Fin.elim0 a
@@ -36,60 +44,79 @@ theorem chronologicalBlocks_indexing (f : Nat → Option DiaryBlock) (k n : Nat)
       obtain ⟨g,hMono,hWord,hRange⟩ := ih (k+1)
       cases he : f k with
       | none =>
-          simp only [chronologicalBlocks,he]
-          refine ⟨g,hMono,hWord,?_⟩
-          intro j
-          rw [hRange]
-          constructor
-          · intro h
-            exact ⟨by omega,by omega,h.2.2⟩
-          · intro h
-            have hn : k ≠ j := by
-              intro heq
-              exact h.2.2 (heq ▸ he)
-            exact ⟨by omega,by omega,h.2.2⟩
-      | some d =>
-          simp only [chronologicalBlocks,he,List.length_cons]
-          let g' : Fin ((chronologicalBlocks f (k+1) n).length+1) → Nat :=
-            Fin.cases k g
-          have hLater (a : Fin (chronologicalBlocks f (k+1) n).length) : k < g a :=
-            ((hRange (g a)).mp ⟨a,rfl⟩).1
-          refine ⟨g',?_,?_,?_⟩
-          · intro a b hab
-            revert hab
-            refine Fin.cases ?_ (fun a => ?_) a
-            · refine Fin.cases ?_ (fun b => ?_) b
-              · intro h
-                exact False.elim ((lt_irrefl _) h)
-              · intro _
-                exact hLater b
-            · refine Fin.cases ?_ (fun b => ?_) b
-              · intro h
-                exact False.elim (by have hh : a.val+1 < 0 := h; omega)
-              · intro h
-                exact hMono (Fin.succ_lt_succ_iff.mp h)
-          · intro a
-            refine Fin.cases ?_ (fun a => ?_) a
-            · exact he
-            · exact hWord a
-          · intro j
+          have hList : chronologicalBlocks f k (n+1) =
+              chronologicalBlocks f (k+1) n := by
+            rw [chronologicalBlocks,he]
+          have hGood : ChronologicalIndexing f k (n+1)
+              (chronologicalBlocks f (k+1) n) := by
+            unfold ChronologicalIndexing
+            refine ⟨g,hMono,hWord,?_⟩
+            intro j
+            rw [hRange]
             constructor
-            · rintro ⟨a,ha⟩
-              revert ha
-              refine Fin.cases ?_ (fun a => ?_) a
-              · intro ha
-                change k = j at ha
-                subst j
-                exact ⟨le_rfl,by omega,by simp [he]⟩
-              · intro ha
-                change g a = j at ha
-                have h := (hRange j).mp ⟨a,ha⟩
-                exact ⟨by omega,by omega,h.2.2⟩
             · intro h
-              by_cases hj : j = k
-              · exact ⟨0,hj.symm⟩
-              · obtain ⟨a,ha⟩ := (hRange j).mpr ⟨by omega,by omega,h.2.2⟩
-                exact ⟨a.succ,ha⟩
+              exact ⟨by omega,by omega,h.2.2⟩
+            · intro h
+              have hn : k ≠ j := by
+                intro heq
+                exact h.2.2 (heq ▸ he)
+              exact ⟨by omega,by omega,h.2.2⟩
+          exact (congrArg (ChronologicalIndexing f k (n+1)) hList).mpr hGood
+      | some d =>
+          have hList : chronologicalBlocks f k (n+1) =
+              d :: chronologicalBlocks f (k+1) n := by
+            rw [chronologicalBlocks,he]
+          have hGood : ChronologicalIndexing f k (n+1)
+              (d :: chronologicalBlocks f (k+1) n) := by
+            unfold ChronologicalIndexing
+            let g' : Fin ((chronologicalBlocks f (k+1) n).length+1) → Nat :=
+              Fin.cases k g
+            have hLater (a : Fin (chronologicalBlocks f (k+1) n).length) : k < g a :=
+              ((hRange (g a)).mp ⟨a,rfl⟩).1
+            refine ⟨g',?_,?_,?_⟩
+            · intro a b hab
+              revert hab
+              refine Fin.cases ?_ (fun a => ?_) a
+              · refine Fin.cases ?_ (fun b => ?_) b
+                · intro h
+                  exact False.elim ((lt_irrefl _) h)
+                · intro _
+                  exact hLater b
+              · refine Fin.cases ?_ (fun b => ?_) b
+                · intro h
+                  exact False.elim (by have hh : a.val+1 < 0 := h; omega)
+                · intro h
+                  exact hMono (Fin.succ_lt_succ_iff.mp h)
+            · intro a
+              refine Fin.cases ?_ (fun a => ?_) a
+              · exact he
+              · exact hWord a
+            · intro j
+              constructor
+              · rintro ⟨a,ha⟩
+                revert ha
+                refine Fin.cases ?_ (fun a => ?_) a
+                · intro ha
+                  change k = j at ha
+                  subst j
+                  exact ⟨le_rfl,by omega,by simp [he]⟩
+                · intro ha
+                  change g a = j at ha
+                  have h := (hRange j).mp ⟨a,ha⟩
+                  exact ⟨by omega,by omega,h.2.2⟩
+              · intro h
+                by_cases hj : j = k
+                · exact ⟨0,hj.symm⟩
+                · obtain ⟨a,ha⟩ := (hRange j).mpr ⟨by omega,by omega,h.2.2⟩
+                  exact ⟨a.succ,ha⟩
+          exact (congrArg (ChronologicalIndexing f k (n+1)) hList).mpr hGood
+
+theorem chronologicalBlocks_indexing (f : Nat → Option DiaryBlock) (k n : Nat) :
+    ∃ g : Fin (chronologicalBlocks f k n).length → Nat,
+      StrictMono g ∧
+      (∀ a, f (g a) = some ((chronologicalBlocks f k n).get a)) ∧
+      ∀ j, (∃ a, g a = j) ↔ k ≤ j ∧ j < k+n ∧ f j ≠ none :=
+  chronologicalBlocks_indexed f k n
 
 end Kk.NonedgeHistory
 
