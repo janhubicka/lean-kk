@@ -4078,3 +4078,15 @@ import Kk
 #print axioms Kk.NonedgeBRD.NonedgeCopy.exists_increasing_pair
 #check @Kk.NonedgeBRD.degreeLE24_of_successor_diaries
 #print axioms Kk.NonedgeBRD.degreeLE24_of_successor_diaries
+
+-- Direct lower bound: exact chronological cover and unary rank thresholds.
+#check @Kk.ageCover_antitone_threshold
+#print axioms Kk.ageCover_antitone_threshold
+#check @Kk.ageCover_antitone_one_strict_change
+#print axioms Kk.ageCover_antitone_one_strict_change
+#check @Kk.HensonOneType.prefixRank_antitone
+#print axioms Kk.HensonOneType.prefixRank_antitone
+#check @Kk.HensonOneType.prefixRank_eq_of_extension
+#print axioms Kk.HensonOneType.prefixRank_eq_of_extension
+#check @Kk.HensonOneType.prefixRank_unit_drop_threshold
+#print axioms Kk.HensonOneType.prefixRank_unit_drop_threshold
