@@ -574,6 +574,8 @@ import Kk.NonedgeBlockDecoder
 import Kk.NonedgeActualBlockDescriptor
 import Kk.ResolvedNativeRetention
 
+import Kk.NonedgeVisibility
+
 /-!
 The counting project imports the verified successor-tree library.
 No local replacement of the Ramsey theorem is assumed.

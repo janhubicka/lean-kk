@@ -3932,3 +3932,29 @@ import Kk
 #print axioms Kk.resolvedFairEvent_position_in_block
 #check @Kk.resolvedDiaryAuxNeutral_native_iff
 #print axioms Kk.resolvedDiaryAuxNeutral_native_iff
+
+-- Exact chronological visibility and native neutrality tests.
+#check @Kk.resolvedTargetAge_duplicate_pair
+#print axioms Kk.resolvedTargetAge_duplicate_pair
+#check @Kk.nativeUnaryRank_eq_iff
+#print axioms Kk.nativeUnaryRank_eq_iff
+#check @Kk.nativePairProfile_eq_iff
+#print axioms Kk.nativePairProfile_eq_iff
+#check @Kk.resolvedDiaryKeep_aux_iff
+#print axioms Kk.resolvedDiaryKeep_aux_iff
+#check @Kk.resolvedDiaryFuture_pair_before
+#print axioms Kk.resolvedDiaryFuture_pair_before
+#check @Kk.resolvedDiaryFuture_pair_after
+#print axioms Kk.resolvedDiaryFuture_pair_after
+#check @Kk.nativeNonedge_columns_before_split
+#print axioms Kk.nativeNonedge_columns_before_split
+#check @Kk.nativeNonedge_before_split_neutral_iff
+#print axioms Kk.nativeNonedge_before_split_neutral_iff
+#check @Kk.nativeNonedge_pair_neutral_iff
+#print axioms Kk.nativeNonedge_pair_neutral_iff
+#check @Kk.nativeNonedge_after_code_neutral_iff
+#print axioms Kk.nativeNonedge_after_code_neutral_iff
+#check @Kk.nativeNonedge_split_not_neutral
+#print axioms Kk.nativeNonedge_split_not_neutral
+#check @Kk.nativeNonedge_phaseEvent_visible_iff
+#print axioms Kk.nativeNonedge_phaseEvent_visible_iff
