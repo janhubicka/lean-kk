@@ -83,8 +83,7 @@ theorem ResolvedEventCertificate.nonedge_pair_aux_descriptor {W : Set Nat} {r : 
       have hGeom := markerPairClip_strict_descriptor p' right hProf hStrict
       obtain ⟨x,hBlock⟩ := h.marker_block_singleton hMarker
       refine ⟨hC,?_,?_⟩
-      · rw [hBlock,hGeom.2]
-        rfl
+      · simpa only [hBlock,List.length_singleton] using hGeom.2.symm
       · intro a ha
         have hL' := hBits a ha (0 : Fin 2)
         have hR' := hBits a ha (1 : Fin 2)
