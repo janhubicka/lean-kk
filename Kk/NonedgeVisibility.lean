@@ -92,7 +92,7 @@ theorem resolvedDiaryKeep_aux_iff
   unfold resolvedDiaryKeep
   rw [resolvedFairSelectedKeep_auxiliary s0 S _ k hAux]
   unfold resolvedDiaryAuxKeep
-  exact decide_eq_true_iff
+  simp
 
 theorem resolvedDiaryFuture_pair_before
     (s0 : ResolvedBareStage 4 (resolvedEvenTail 0)) (i j k : Nat)
@@ -200,7 +200,7 @@ theorem nativeNonedge_before_split_neutral_iff
     constructor
     · rw [hPostEq,hPreEq,hu]
     · intro a b _ q hq
-      have hBits (z : Fin 2) : e.edge q ((![2*i,2*j] : Fin 2 → Nat) z) = e.edge q (2*i) := by
+      have hBits (z : Fin 2) : e.edge q (2*(![i,j] : Fin 2 → Nat) z) = e.edge q (2*i) := by
         fin_cases z
         · rfl
         · exact (hCols q (Finset.mem_union.mpr (Or.inr (List.mem_toFinset.mpr hq)))).symm
@@ -307,8 +307,7 @@ theorem nativeNonedge_phaseEvent_visible_iff
     have hMarker := (nativeNonedgeSplitPosition_spec s0 hEmpty i j hij).2.2.2.1
     have hAux : (resolvedFairEvent s0 s).kind ≠ .code := by rw [hMarker]; decide
     rw [resolvedDiaryKeep_aux_iff s0 {i,j} s hAux]
-    simp only [phaseEvent,if_pos rfl,ne_eq,reduceCtorEq,not_false_eq_true,true_iff]
-    exact nativeNonedge_split_not_neutral s0 hEmpty i j hij
+    simpa [phaseEvent] using nativeNonedge_split_not_neutral s0 hEmpty i j hij
   by_cases hc : k = c
   · subst k
     have hKeep : resolvedDiaryKeep s0 {i,j} c = true := by
@@ -329,7 +328,8 @@ theorem nativeNonedge_phaseEvent_visible_iff
     intro hKeep
     unfold resolvedDiaryKeep at hKeep
     rw [hK,resolvedFairSelectedKeep_code] at hKeep
-    have hm := decide_eq_true_eq.mp hKeep
+    have hm : (resolvedFairEventLocation s0 k).1 ∈ ({i,j} : Finset Nat) :=
+      of_decide_eq_true hKeep
     rcases Finset.mem_insert.mp hm with he | he
     · exact hc (hK.trans (congrArg (resolvedFairCodingEvent s0) he))
     · exact hd (hK.trans (congrArg (resolvedFairCodingEvent s0) (Finset.mem_singleton.mp he)))
