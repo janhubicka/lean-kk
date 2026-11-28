@@ -13,28 +13,32 @@ to its eventual value without changing the decoded word.
 
 namespace Kk.NonedgeHistory
 
+/-- The survivor has not yet been needed by the decoder. A named
+predicate avoids dependent match motives involving trace proofs. -/
+def BeforeSurvivorPhase : State → Prop
+  | .afterCode _ => False
+  | _ => True
+
+instance (s : State) : Decidable (BeforeSurvivorPhase s) := by
+  cases s <;> simp only [BeforeSurvivorPhase] <;> infer_instance
+
 theorem decodeBlock_before_survivor_irrelevant (b c : Bool) (s : State) (e : Event)
-    (h : match s with | .afterCode _ => False | _ => True) :
+    (h : BeforeSurvivorPhase s) :
     decodeBlock b s e = decodeBlock c s e := by
-  cases s <;> cases e <;> simp_all [decodeBlock]
+  cases s <;> cases e <;> simp_all [BeforeSurvivorPhase,decodeBlock]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem next_survivor_same_if_afterCode :
     ∀ b c : Bool, ∀ s : State, ∀ e : Event, ∀ t : State,
       next s e = some t →
-      (match s with | .afterCode _ => False | _ => True) →
-      (match t with | .afterCode _ => True | _ => False) →
+      BeforeSurvivorPhase s → ¬ BeforeSurvivorPhase t →
       nextSurvivor b e = nextSurvivor c e := by
-  let (s : State) : Decidable (match s with | .afterCode _ => False | _ => True) := by
-    cases s <;> infer_instance
-  let (t : State) : Decidable (match t with | .afterCode _ => True | _ => False) := by
-    cases t <;> infer_instance
   decide
 
 theorem decodeBlocks_survivor_irrelevant_before
     (b c : Bool) (s : State) (es : List Event) (h : Accepts s es)
-    (hPhase : match s with | .afterCode _ => False | _ => True) :
+    (hPhase : BeforeSurvivorPhase s) :
     decodeBlocks b s es = decodeBlocks c s es := by
   induction es generalizing b c s with
   | nil => rfl
@@ -47,14 +51,9 @@ theorem decodeBlocks_survivor_irrelevant_before
           refine ⟨decodeBlock_before_survivor_irrelevant b c s e hPhase,?_⟩
           by_cases hSame : nextSurvivor b e = nextSurvivor c e
           · rw [hSame]
-          · have htPhase : match t with | .afterCode _ => False | _ => True := by
-              cases ht' : t with
-              | beforeSplit r => trivial
-              | pair p => trivial
-              | done => trivial
-              | afterCode r =>
-                  exact hSame (next_survivor_same_if_afterCode b c s e t he hPhase
-                    (by rw [ht']; trivial))
+          · have htPhase : BeforeSurvivorPhase t := by
+              by_contra hn
+              exact hSame (next_survivor_same_if_afterCode b c s e t he hPhase hn)
             exact ih (nextSurvivor b e) (nextSurvivor c e) t ht htPhase
 
 def chronologicalBlocks (descriptor : Nat → Option DiaryBlock) (k : Nat) : Nat → List DiaryBlock
@@ -179,6 +178,7 @@ theorem nativeNonedge_decodedWord
   change chronologicalBlocks (fun k => (event k).map (decodeBlock b (state k))) 0 n =
     decodeBlocks false initialState es
   rw [← hFixed,hDecode,hStart]
-  exact decodeBlocks_survivor_irrelevant_before b false initialState es h.1 (by trivial)
+  exact decodeBlocks_survivor_irrelevant_before b false initialState es h.1
+    (by simp [BeforeSurvivorPhase,initialState])
 
 end Kk

@@ -586,6 +586,9 @@ import Kk.NonedgeWordRealization
 import Kk.NonedgeActualWord
 import Kk.NonedgeHistorySources
 
+import Kk.NonedgeSharpPalette
+import Kk.NonedgeSharpUpper
+
 /-!
 The counting project imports the verified successor-tree library.
 No local replacement of the Ramsey theorem is assumed.

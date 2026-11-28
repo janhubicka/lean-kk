@@ -4054,3 +4054,27 @@ import Kk
 #print axioms Kk.nativeWord_orientations_eq
 #check @Kk.nativeNonedge_equalHistory_codes
 #print axioms Kk.nativeNonedge_equalHistory_codes
+
+-- Sharp 24-history palette and ordinary Henson nonedge upper bound.
+#check @Kk.finiteIndexedGPlus_sources_colour_bound
+#print axioms Kk.finiteIndexedGPlus_sources_colour_bound
+#check @Kk.NativeNonedgePair.exists_common_source
+#print axioms Kk.NativeNonedgePair.exists_common_source
+#check @Kk.NativeNonedgePair.equal_history_sourceCode
+#print axioms Kk.NativeNonedgePair.equal_history_sourceCode
+#check @Kk.nativeNonedge_history_orbits
+#print axioms Kk.nativeNonedge_history_orbits
+#check @Kk.nativeNonedge_GPlus_colour_bound24
+#print axioms Kk.nativeNonedge_GPlus_colour_bound24
+#check @Kk.gPlusHensonEdge_avoids
+#print axioms Kk.gPlusHensonEdge_avoids
+#check @Kk.gPlusHensonGraph_free
+#print axioms Kk.gPlusHensonGraph_free
+#check @Kk.gPlusHensonGraph_adj_iff
+#print axioms Kk.gPlusHensonGraph_adj_iff
+#check @Kk.boolAdj_finite_clique_bound
+#print axioms Kk.boolAdj_finite_clique_bound
+#check @Kk.NonedgeBRD.NonedgeCopy.exists_increasing_pair
+#print axioms Kk.NonedgeBRD.NonedgeCopy.exists_increasing_pair
+#check @Kk.NonedgeBRD.degreeLE24_of_successor_diaries
+#print axioms Kk.NonedgeBRD.degreeLE24_of_successor_diaries

@@ -87,7 +87,9 @@ theorem boolAdj_finite_clique_bound (G : SimpleGraph Nat) (hG : G.CliqueFree 4) 
   by_contra hn
   have hCard : 4 ≤ C.card := by omega
   let f : Fin 4 → Nat := fun a => C.orderEmbOfFin rfl (Fin.castLE hCard a)
-  have hf : StrictMono f := fun a b h => (C.orderEmbOfFin rfl).strictMono h
+  have hf : StrictMono f := by
+    intro a b h
+    exact (C.orderEmbOfFin rfl).strictMono (show Fin.castLE hCard a < Fin.castLE hCard b from h)
   apply (no_increasing_clique_iff_cliqueFree G 4).mpr hG
   refine ⟨f,hf,?_⟩
   intro a b hab

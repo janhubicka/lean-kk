@@ -50,7 +50,10 @@ theorem finiteIndexedGPlus_sources_colour_bound
   let colour (i : ι) := χ (fun a => gPlusShapeImage W.1.map
     (gPlusShapeImage (a0.representative H).map (src i a)))
   let colours := Finset.univ.image colour
-  refine ⟨W,colours,Finset.card_image_le.trans (by rw [Finset.card_univ]),?_⟩
+  refine ⟨W,colours,?_,?_⟩
+  · calc
+      colours.card ≤ (Finset.univ : Finset ι).card := Finset.card_image_le
+      _ = Fintype.card ι := Finset.card_univ
   intro i F
   have hFix : F.FixesBelow H 0 := by intro x hx; omega
   let a := F.toAM H 0 (b+1) hFix
@@ -110,7 +113,7 @@ theorem exists_common_source (P : NativeNonedgePair s0) (hEmpty : s0.old = ∅) 
       change x ∈ ({P.first,P.last} : Finset Nat) at hx
       rcases Finset.mem_insert.mp hx with h | h
       · rw [h]; exact P.increasing.le
-      · rw [Finset.mem_singleton.mp h]
+      · exact le_of_eq (Finset.mem_singleton.mp h)
     · exact Finset.le_sup (f := id) (show P.last ∈ S by simp [S])
   obtain ⟨F,hF⟩ := resolvedDiarySelection_sources s0 hEmpty S
   have hA (a : Fin 2) : ∃ A : FiniteGPlusVertex (hensonForbiddenFamily 4 (by decide)),
