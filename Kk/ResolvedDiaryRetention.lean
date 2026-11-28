@@ -126,6 +126,7 @@ theorem resolvedFairEvent_later_original_live
   change (resolvedFairEventLocation s0 k).1 ≤
     (resolvedFairEventLocation s0 (resolvedFairCodingEvent s0 i)).1 at hMono
   rw [resolvedFairCodingEvent_location] at hMono
+  change (resolvedFairEventLocation s0 k).1 ≤ i at hMono
   change (2*i) % 2 = 0 ∧ 2*(resolvedFairEventLocation s0 k).1 ≤ 2*i
   exact ⟨by omega,by omega⟩
 
@@ -375,9 +376,21 @@ theorem resolvedDiaryKeep_local_tests
     obtain ⟨m,hm,_⟩ := (resolvedFairEventRole_coded_iff_originalAddress
       s0 hEmpty keep c (keep k)).mp hRole
     change c = resolvedFairOriginalAddress s0 m at hm
-    change (∀ i j : Fin (resolvedNeutralCapFrontSize s0 keep n c), _) ∧ _ 
-    rw [hm]
-    exact resolvedNeutralCapFront_code_neutral s0 hEmpty S aux n m
+    let Test : Nat → Prop := fun a =>
+      (∀ i j : Fin (resolvedNeutralCapFrontSize s0 keep n a),
+        (∀ q < a, oneGapEdge (resolvedFairEventEdge s0) q
+          (resolvedNeutralCapFront s0 keep n a i) =
+          oneGapEdge (resolvedFairEventEdge s0) q
+          (resolvedNeutralCapFront s0 keep n a j)) →
+        oneGapEdge (resolvedFairEventEdge s0) a (resolvedNeutralCapFront s0 keep n a i) =
+        oneGapEdge (resolvedFairEventEdge s0) a (resolvedNeutralCapFront s0 keep n a j)) ∧
+      resolvedTargetAge (oneGapEdge (resolvedFairEventEdge s0)) 4 (Finset.range a)
+        (resolvedNeutralCapFront s0 keep n a) =
+      resolvedTargetAge (oneGapEdge (resolvedFairEventEdge s0)) 4 (Finset.range (a+1))
+        (resolvedNeutralCapFront s0 keep n a)
+    have hTest : Test (resolvedFairOriginalAddress s0 m) :=
+      resolvedNeutralCapFront_code_neutral s0 hEmpty S aux n m
+    exact Eq.mpr (congrArg Test hm) hTest
   · have hNeutral : resolvedDiaryAuxNeutral s0 S k := by
       by_contra hn
       apply hk

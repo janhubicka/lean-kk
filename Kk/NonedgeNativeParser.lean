@@ -123,9 +123,10 @@ theorem diaryReadBounds_valid (F : Support → Nat) (hF : IsIntegerGraphAge 2 4 
     toAge (diaryReadBounds F) = F ∧ IsProfile (diaryReadBounds F) := by
   have hEq : toAge (diaryReadBounds F) = F := by
     funext T
-    rcases support_cases T with rfl | rfl | rfl <;>
-      simp only [toAge_left,toAge_right,toAge_joint,diaryReadBounds,
-        leftCapacity,rightCapacity,jointCapacity,capacity_diaryReadRank _ (hF.1 _)]
+    rcases support_cases T with rfl | rfl | rfl
+    · exact (toAge_left _).trans (capacity_diaryReadRank _ (hF.1 leftSupport))
+    · exact (toAge_right _).trans (capacity_diaryReadRank _ (hF.1 rightSupport))
+    · exact (toAge_joint _).trans (capacity_diaryReadRank _ (hF.1 jointSupport))
   exact ⟨hEq,(toAge_is_age_iff _).mp (hEq.symm ▸ hF)⟩
 
 noncomputable def nativeUnaryRank
@@ -144,8 +145,7 @@ theorem nativeUnaryRank_initial
   classical
   have hP : (resolvedFairEvent s0 0).preOld = ∅ := by
     ext x
-    simp only [resolvedFairEvent_preOld_iff s0 hEmpty 0 x,Finset.notMem_empty]
-    simp
+    simp [resolvedFairEvent_preOld_iff s0 hEmpty 0 x]
   let E := (resolvedFairEvent s0 0).edge
   let B := finiteOldColumnRawBound E 4 1 (∅ : Finset Nat) (fun p _ => E p (2*v))
   have hRaw (T : IntegerGraphSupport 1 4) : B T = 3 := by
@@ -175,7 +175,7 @@ theorem nativeUnaryRank_initial
   rw [hP]
   change diaryReadRank (integerGraphAgeCanonical 1 4 B unaryDiarySupport) = 2
   rw [hVal]
-  decide
+  rfl
 
 /-- Unary boundary step, including invisible unselected codes. -/
 theorem nativeUnaryRank_step
@@ -299,7 +299,8 @@ theorem nativePairProfile_step
           rw [hA,hUp,hDown]
           exact (covers_iff_ageCover _ _).mp hC
   have hSpec := nativePairProfile_spec s0 v w k hv.le hw.le
-  have hSpec' := nativePairProfile_spec s0 v w (k+1) hv hw
+  have hSpec' := nativePairProfile_spec s0 v w (k+1)
+    (Nat.succ_le_of_lt hv) (Nat.succ_le_of_lt hw)
   rcases hCoverEq with he | hc
   · left
     apply toAge_injective

@@ -7,3 +7,7 @@ There is a simpler way to compute the actual state values: use the native event 
 Remaining interface: instantiate the distinguished split with the actual first marker and orient the two selected indices by its negative/positive bits; use the first-split theorem and singleton restriction to match the split profile to the native unary rank; use the mixed-support coding equation (and the symmetric orientation) to identify the survivor rank at the first code. Prove that distinctness persists at later boundaries, that the explicit phase labels agree with the actual selected-only keep rule, and that the legal labels determine block sizes and selected columns. These are real obligations, not assumptions discharged by the phase assembler. The lower bound is separate.
 
 All new Lean endpoints are candidates until the exact-head build and axiom audit. The existing 24-history enumeration is unchanged. No manuscript marker promoted.
+
+## CI repair at this batch
+
+The previous exact-head focused run compiled the cover-projection module and finite trace assembly. Chronological retention had two errors: the round-index projection needed an explicit change to the natural number i before omega, and the dependent front type could not be rewritten with an open motive. The new proof transports the entire closed Test : Nat -> Prop with congrArg rather than rewriting its dependent arguments individually. Both repairs are included here. Native parser proofs and phase composition are still pending checking; the new code is not a verified actual history assignment yet.
