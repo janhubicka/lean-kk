@@ -79,8 +79,7 @@ theorem wordOffset_lt (word : Fin n → DiaryBlock) (h : ∀ a, 0 < (word a).siz
       (word (wordIndex word h k hk)).size := by
     change diaryWordSize word loc.1 = (word ⟨loc.1,hi⟩).size
     exact dif_pos hi
-  rw [hSize] at hh
-  exact hh
+  exact hh.trans_le hSize.le
 
 noncomputable def position (R : RetainedWordRealization s0 word)
     (k : Fin (oneGapBatchBoundary (diaryWordSize word) n)) : Nat :=

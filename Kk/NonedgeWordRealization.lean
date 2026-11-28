@@ -220,7 +220,7 @@ theorem nativeNonedge_exists_wordRealization_of_local
     have h := nativeNonedge_phaseEvent_visible_iff s0 hEmpty i j hij k hk
     change nativeNonedgePhaseEvent s0 hEmpty i j hij k ≠ none ↔ _ at h
     change (nativeNonedgePhaseEvent s0 hEmpty i j hij k).map _ ≠ none ↔ _
-    cases he : nativeNonedgePhaseEvent s0 hEmpty i j hij k <;> simp [he] at h ⊢ <;> exact h
+    cases he : nativeNonedgePhaseEvent s0 hEmpty i j hij k <;> simp only [he,Option.map_none,Option.map_some] at h ⊢ <;> simpa using h
   have hMatch (a : Fin word.length) : NativeDescriptorMatches s0 target (occ a) (word.get a) :=
     hLocal (occ a) ((hOccRange (occ a)).mp ⟨a,rfl⟩).1 _ (hDesc a)
   let R : RetainedWordRealization s0 (fun a : Fin word.length => word.get a) :=

@@ -395,7 +395,11 @@ theorem nativeNonedgeTrace_correct
         nativePairProfile_swap s0 i j c]
       rcases hCode0 with ⟨hProf,hOne,hJoint,hRank⟩
       refine ⟨?_,hOne,hJoint,hRank⟩
-      exact ⟨hProf.2.1,hProf.1,by simpa only [Nat.add_comm] using hProf.2.2⟩
+      refine ⟨hProf.2.1,hProf.1,?_⟩
+      let p := nativePairProfile s0 i j c
+      change jointCapacity p ≤ rightCapacity p + leftCapacity p
+      rw [Nat.add_comm (rightCapacity p) (leftCapacity p)]
+      exact hProf.2.2
   have hLast : capacity (u d) = 1 := by
     have hu : u d = nativeUnaryRank s0 j d := if_neg (not_le_of_gt hcd)
     rw [hu]
