@@ -3774,3 +3774,35 @@ import Kk
 #print axioms Kk.resolvedDiarySelection_envelope
 #check @Kk.resolvedDiarySelection_sources
 #print axioms Kk.resolvedDiarySelection_sources
+
+-- Literal selected event descriptors and nonedge local transition formulas.
+#check @Kk.integerGraphAge_cover_restriction_descriptor
+#print axioms Kk.integerGraphAge_cover_restriction_descriptor
+#check @Kk.ResolvedEventCertificate.preOld_live_valid
+#print axioms Kk.ResolvedEventCertificate.preOld_live_valid
+#check @Kk.ResolvedEventCertificate.postOld_live_free
+#print axioms Kk.ResolvedEventCertificate.postOld_live_free
+#check @Kk.resolvedTargetAge_is_age_of_live
+#print axioms Kk.resolvedTargetAge_is_age_of_live
+#check @Kk.ResolvedEventCertificate.preTargetAge_is_age
+#print axioms Kk.ResolvedEventCertificate.preTargetAge_is_age
+#check @Kk.ResolvedEventCertificate.auxPostTargetAge_is_age
+#print axioms Kk.ResolvedEventCertificate.auxPostTargetAge_is_age
+#check @Kk.ResolvedEventCertificate.aux_targetAge_zero_neutral
+#print axioms Kk.ResolvedEventCertificate.aux_targetAge_zero_neutral
+#check @Kk.ResolvedEventCertificate.cover_descriptor
+#print axioms Kk.ResolvedEventCertificate.cover_descriptor
+#check @Kk.NonedgeHistory.markerPairClip_canonical
+#print axioms Kk.NonedgeHistory.markerPairClip_canonical
+#check @Kk.NonedgeHistory.splitProfile_canonical
+#print axioms Kk.NonedgeHistory.splitProfile_canonical
+#check @Kk.NonedgeHistory.equalColumns_pairAge
+#print axioms Kk.NonedgeHistory.equalColumns_pairAge
+#check @Kk.ResolvedEventCertificate.nonedge_first_split
+#print axioms Kk.ResolvedEventCertificate.nonedge_first_split
+#check @Kk.ResolvedEventCertificate.nonedge_marker_after_split
+#print axioms Kk.ResolvedEventCertificate.nonedge_marker_after_split
+#check @Kk.ResolvedLiveStage.saturatedCode_independent_joint
+#print axioms Kk.ResolvedLiveStage.saturatedCode_independent_joint
+#check @Kk.ResolvedEventCertificate.nonedge_code_left_profile
+#print axioms Kk.ResolvedEventCertificate.nonedge_code_left_profile
