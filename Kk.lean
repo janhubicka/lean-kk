@@ -570,6 +570,10 @@ import Kk.NonedgeNativeParser
 
 import Kk.NonedgeActualHistory
 
+import Kk.NonedgeBlockDecoder
+import Kk.NonedgeActualBlockDescriptor
+import Kk.ResolvedNativeRetention
+
 /-!
 The counting project imports the verified successor-tree library.
 No local replacement of the Ramsey theorem is assumed.

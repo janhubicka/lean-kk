@@ -120,8 +120,14 @@ theorem nativePairProfile_split
     Finset.mem_union.mpr (Or.inr (List.mem_toFinset.mpr hpMem))
   have hName (q : Nat) (hq : q ∈ e.block) :
       q = resolvedFairEventVertex s0 p := by
-    have hqEq : q = x := by simpa [hBlock] using hq
-    have hpEq : resolvedFairEventVertex s0 p = x := by simpa [hBlock] using hpMem
+    have hqEq : q = x := by
+      change q ∈ (resolvedFairEvent s0 k).block at hq
+      rw [hBlock] at hq
+      exact List.mem_singleton.mp hq
+    have hpEq : resolvedFairEventVertex s0 p = x := by
+      change resolvedFairEventVertex s0 p ∈ (resolvedFairEvent s0 k).block at hpMem
+      rw [hBlock] at hpMem
+      exact List.mem_singleton.mp hpMem
     exact hqEq.trans hpEq.symm
   have hNeg' : ∀ q ∈ e.block, e.edge q (2*v) = false := by
     intro q hq
@@ -205,8 +211,13 @@ theorem nativePairProfile_code_first
     congrArg (fun F => diaryReadRank (F unaryDiarySupport)) hNeutral
   change IsProfile p ∧ leftCapacity p = 1 ∧ jointCapacity p = rightCapacity p ∧
     nativeUnaryRank s0 j (c+1) = p.2.1
-  exact ⟨hRead ▸ hq,hRead ▸ hLeft,hRead ▸ hJoint,
-    hUnary.trans (nativeUnaryRank_eq_pair_right s0 i j c)⟩
+  refine ⟨?_,?_,?_,hUnary.trans (nativeUnaryRank_eq_pair_right s0 i j c)⟩
+  · rw [hRead]
+    exact hq
+  · rw [hRead]
+    exact hLeft
+  · rw [hRead]
+    exact hJoint
 
 /-- Actual first split position; this is independent of the choice
 of a retained envelope. -/

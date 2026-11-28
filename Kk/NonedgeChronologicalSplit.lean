@@ -161,7 +161,9 @@ theorem resolvedFairEvent_firstSplit
         (2*i) (2*j) hLiveI hLiveJ hOld))
     · have hBlock := hCert.code_block hKind
       have he : resolvedFairEventVertex s0 p = 2*(resolvedFairEventLocation s0 k).1 := by
-        simpa [hBlock] using hMember
+        have hm : resolvedFairEventVertex s0 p ∈ (resolvedFairEvent s0 k).block := hMember
+        rw [hBlock] at hm
+        exact List.mem_singleton.mp hm
       apply False.elim
       apply hNe
       rw [he]
@@ -175,7 +177,9 @@ theorem resolvedFairEvent_firstSplit
     unfold resolvedFairEventBoundary
     rw [oneGapBatchBoundary_succ,hLen]
   change resolvedFairEventBoundary s0 k ≤ p ∧ p < resolvedFairEventBoundary s0 (k+1) at hb
-  exact ⟨p,hp.1,hBefore,hp.2,hMarker,by omega,by omega⟩
+  have hStart : p = resolvedFairEventBoundary s0 k := by omega
+  have hFinish : resolvedFairEventBoundary s0 (k+1) = p+1 := by omega
+  exact ⟨p,hp.1,hBefore,hp.2,hMarker,hStart,hFinish⟩
 
 /-- The first separating position is unique, independently of any
 choice of envelope or any finite history enumerator. -/

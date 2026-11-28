@@ -108,7 +108,9 @@ theorem equalColumns_pairAge (E : Nat → Nat → Bool)
       · simp [z,support_weight_left,a]
       · simp [z,support_weight_right]
       · simp [z,support_weight_joint,a]
-    have h := witnessValue_le_canonical integerCliqueOnSupport B z hz leftSupport
+    have h : integerCliqueOnSupport z leftSupport ≤
+        integerGraphAgeCanonical 2 4 B leftSupport :=
+      witnessValue_le_canonical integerCliqueOnSupport B z hz leftSupport
     rw [← hCanonical] at h
     simpa [z,support_weight_left,a] using h
   refine ⟨r,?_⟩

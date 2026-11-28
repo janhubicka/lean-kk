@@ -1,0 +1,24 @@
+# Decoder and native retention comparison (28 November 2026)
+
+## Baseline
+
+At 7cb906f the root build compiled ResolvedEventDescriptor, including actual cover support/size and pre/post age validity, as well as chronological retention, table reconstruction, finite phase and trace assembly. It stopped in NonedgeChronologicalSplit and NonedgeLocalTransitions. The new batch repairs the local aliases in the first-split proof, closing the arithmetic goals on the explicitly named event index, and types the canonical witness inequality before the equality rewrite. Similar typed statements are used in the native parser and actual-history code. No new successful integrated root or strict audit is claimed.
+
+## Deterministic block reconstruction
+
+Use split labels negative/positive. An accepted history determines the successive abstract states by the already defined next function. Decode each legal transition into a record (number of vertices, optional coded label, two selected columns). Before splitting a unary reduction has size 3 minus the lower capacity and both bits positive; the split has size one and bits (0,1). In the pair phase the unique minimal changed support determines both bits and the block length. The first coding label tells the decoder which survivor label is left: the survivor is the other child. After coding, a unary reduction is positive to that surviving child and zero to the previously coded vertex. The final code is singleton, with the surviving label. Nonedge code blocks have zero bits. The decoder remembers the survivor internally; it does not enlarge the 24-history type. The finite legal-transition check proves every block has size one or two. A stuttering chronological trace has exactly the same decoded list as its visible history, by induction on the number of physical events. Omitted transitions preserve the complete state, so cannot affect the descriptor.
+
+The actual strict pair event has exactly this geometry. For a cover, the native projection descriptor gives a minimal changed support and forced size. The three supports are exhausted by left/right/joint. Translate minimality to the finite profile's MinimalDrop predicate, then use the verified unique essential support. For a later marker the two positive bits cannot both be one (the classes are distinct); a strict singleton clip is the finite case of the same descriptor, with forced length one. This proves the literal mask and length without positing them as additional history data.
+
+## Native retention equivalence
+
+The earlier chronological keep criterion uses the increasing list of selected originals strictly later than the event. For age equality, replacing that list by any other exhaustive list makes no difference: choose a map from each list to the other and apply the verified arbitrary sort-map age pullback in both directions. This works even with duplicate targets or empty lists. The chronological pre/post pool images and graph agreement then transport the age test to the native event. For the no-split test, any native block member has a chronological position inside its event: the post-prefix image gives a position below the end, and freshness excludes all positions before the start. Conversely every position between the boundaries lies in that block by the unique batch index. The complete old-column test and each block bit transport by event agreement. Thus the exact whole-event neutral flag is equivalent to a native age-equality and no-split test on any enumeration of precisely the selected future originals.
+
+## Remaining assembly (not yet verified)
+
+1. Specialize the native retention equivalence to the two selected original indices before the first code and to the one survivor afterwards. Before the first split both columns coincide throughout the current auxiliary block, so its projected age is just the duplicated unary age; after splitting the two classes remain distinct, so no-split is automatic. After first code it is also automatic for a singleton.
+2. The unique split is retained because the columns separate; the two code events are retained by the selected-code rule. Other code events are omitted and neutral. Consequently the actual flags coincide with nonempty phase labels.
+3. Apply the unary and pair descriptors, the singleton split and code geometry, and zero crossing to earlier coded vertices. Concatenate actual retained blocks and identify them with the decoder. The already compiled retained-table reconstruction and inverse-source recovery then identify actual source tuples for equal histories.
+4. Apply the finite Ramsey transfer to the 24 candidate source tuples, and separately derive lower unavoidability. The general arbitrary K_k theorem remains beyond this K4 specialization.
+
+All new source statements are candidates pending exact-head CI. No frozen manuscript text or validation markers changed.

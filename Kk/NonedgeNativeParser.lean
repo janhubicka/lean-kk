@@ -166,7 +166,9 @@ theorem nativeUnaryRank_initial
     rw [hRaw]
     exact integerCliqueOnSupport_le z T
   have hMass : integerCliqueOnSupport z unaryDiarySupport = 3 := by decide
-  have hLower := witnessValue_le_canonical integerCliqueOnSupport B z hz unaryDiarySupport
+  have hLower : integerCliqueOnSupport z unaryDiarySupport ≤
+      integerGraphAgeCanonical 1 4 B unaryDiarySupport :=
+    witnessValue_le_canonical integerCliqueOnSupport B z hz unaryDiarySupport
   rw [hMass] at hLower
   have hUpper := integerGraphAgeCanonical_le_raw 1 4 B unaryDiarySupport
   rw [hRaw] at hUpper

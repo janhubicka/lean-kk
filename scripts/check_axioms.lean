@@ -3902,3 +3902,33 @@ import Kk
 #print axioms Kk.nativeNonedgeEvents_accepted
 #check @Kk.nativeNonedgeHistory
 #print axioms Kk.nativeNonedgeHistory
+
+-- Deterministic history decoder, actual pair descriptors, and native retention tests.
+#check @Kk.NonedgeHistory.decodeBlocks_length
+#print axioms Kk.NonedgeHistory.decodeBlocks_length
+#check @Kk.NonedgeHistory.decodeBlock_size_of_step
+#print axioms Kk.NonedgeHistory.decodeBlock_size_of_step
+#check @Kk.NonedgeHistory.decodeBlocks_size
+#print axioms Kk.NonedgeHistory.decodeBlocks_size
+#check @Kk.NonedgeHistory.decodeChronological_eq
+#print axioms Kk.NonedgeHistory.decodeChronological_eq
+#check @Kk.NonedgeHistory.supportOfKind_surjective
+#print axioms Kk.NonedgeHistory.supportOfKind_surjective
+#check @Kk.NonedgeHistory.supportOfKind_value
+#print axioms Kk.NonedgeHistory.supportOfKind_value
+#check @Kk.NonedgeHistory.supportOfKind_bits
+#print axioms Kk.NonedgeHistory.supportOfKind_bits
+#check @Kk.NonedgeHistory.minimalDrop_of_actual_support
+#print axioms Kk.NonedgeHistory.minimalDrop_of_actual_support
+#check @Kk.NonedgeHistory.markerPairClip_strict_descriptor
+#print axioms Kk.NonedgeHistory.markerPairClip_strict_descriptor
+#check @Kk.ResolvedEventCertificate.nonedge_pair_aux_descriptor
+#print axioms Kk.ResolvedEventCertificate.nonedge_pair_aux_descriptor
+#check @Kk.resolvedTargetAge_eq_of_same_range
+#print axioms Kk.resolvedTargetAge_eq_of_same_range
+#check @Kk.resolvedFairEvent_block_position
+#print axioms Kk.resolvedFairEvent_block_position
+#check @Kk.resolvedFairEvent_position_in_block
+#print axioms Kk.resolvedFairEvent_position_in_block
+#check @Kk.resolvedDiaryAuxNeutral_native_iff
+#print axioms Kk.resolvedDiaryAuxNeutral_native_iff
