@@ -22,3 +22,7 @@ Lastly a finite trace may stutter for arbitrarily many invisible events. Compres
 - The actual chronological transition state/label function and all its step certificates are still to be assembled using these local lemmas. The stuttering-trace lemma is an assembly tool, not a proof that the actual trace already meets those hypotheses.
 - The exact BRD upper bound still needs the common-source Ramsey transfer for the realized histories, and the lower unavoidability proof is independent. No numerical re-enumeration is necessary.
 - This batch is prepared as a single detached commit while the preceding CI runs. No validation promotion or claim of a completed parser is warranted.
+
+## Exact-head implementation repair
+
+The focused CI job for 5019c79 compiled both IntegerAgeCoverRestriction and NonedgeDiaryBlock. It stopped at the misplaced scoped option (after a declaration docstring) and the dependent cover-projection `change` with an open disjunction metavariable, which exhausted two million heartbeats. This batch removes the misplaced scoped options, uses typed pre/post results and a closed disjunction, and rewrites the small pool equality before applying the native projection. The descriptor uses the same explicit intermediate results. The preceding verified merged checkpoint remains unchanged.

@@ -33,7 +33,7 @@ theorem accepts_visibleEvents (state : Nat → State) (event : Nat → Option Ev
   | zero => simpa [visibleEvents,Accepts] using hDone
   | succ n ih =>
       have hTail : Accepts (state (k+1)) (visibleEvents event (k+1) n) :=
-        ih (k+1) (by convert hDone using 1 <;> omega)
+        ih (k+1) (by simpa only [show k+1+n = k+(n+1) by omega] using hDone)
           (fun j hj hlt => hStep j (by omega) (by omega))
       have hNow := hStep k le_rfl (by omega)
       cases he : event k with

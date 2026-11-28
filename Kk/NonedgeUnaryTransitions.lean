@@ -63,7 +63,6 @@ theorem unaryDiaryMarker_clip (F : IntegerGraphSupport 1 4 → Nat)
       simp [rawCliqueBlockBound,integerAgeLowerAt,hAt]
     rw [hRaw,integerGraphAgeCanonical_clip_pred_at 1 4 F hF,
       hAt]
-    decide
 
 /-- A visible auxiliary event on one occupied selected class is
 exactly a unit reduction, with its entire block positive on that

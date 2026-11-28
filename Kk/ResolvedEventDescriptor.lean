@@ -14,6 +14,8 @@ The raw event edge table itself supplies the positive column.
 
 namespace Kk
 
+set_option maxHeartbeats 400000
+
 /-- A surviving essential support has a unique preimage and remains
 the inclusion-minimal changed support of the restricted cover. -/
 theorem integerGraphAge_cover_restriction_descriptor {e d ell : Nat}
@@ -212,7 +214,6 @@ theorem ResolvedEventCertificate.aux_targetAge_zero_neutral {W : Set Nat} {r n :
 /-- Literal descriptor of a strict projected cover: the positive
 selected column is the unique minimal changed support, and the
 actual block length is forced by the new capacity of that support. -/
-set_option maxHeartbeats 2000000 in
 theorem ResolvedEventCertificate.cover_descriptor {W : Set Nat} {r n : Nat}
     {e : ResolvedEvent} (h : ResolvedEventCertificate W r e)
     (hKind : e.kind = .cover) (target : Fin n → Nat)
@@ -259,40 +260,41 @@ theorem ResolvedEventCertificate.cover_descriptor {W : Set Nat} {r n : Nat}
           (fun x hx i => hKeep x (target i) (Or.inl hx) (Or.inr (hTarget i)))).trans
           (funext (s.targetAge_pullback target hTarget (by decide)))
       have hPost : s.old ∪ Q.sort.toFinset = t.old := by
-        simp [t,ResolvedLiveStage.insertBlock]
+        change s.old ∪ Q.sort.toFinset = s.old ∪ Q
+        rw [Finset.sort_toFinset]
       have hNew : resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target =
           (fun U => t.oldAge (integerGraphSupportImage pi U)) := by
         rw [hPost]
         exact funext (t.targetAge_pullback target hTarget (by decide))
-      change resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target ≠
-        resolvedTargetAge t.edge 4 s.old target at hStrict
-      rw [hNew,hOld] at hStrict
+      have hStrict' : resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target ≠
+        resolvedTargetAge t.edge 4 s.old target := hStrict
+      rw [hNew,hOld] at hStrict'
       obtain ⟨U,hU,hBits,hDrop,hMin⟩ := integerGraphAge_cover_restriction_descriptor
-        pi hi (by decide) t.oldAge s.oldAge hCover T hChanged hMinimal hStrict
-      dsimp only
-      refine ⟨U,hCoverProjected,?_,?_,?_,?_⟩
-      · change resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target U <
-          resolvedTargetAge t.edge 4 s.old target U
+        pi hi (by decide) t.oldAge s.oldAge hCover T hChanged hMinimal hStrict'
+      have hDrop' : resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target U <
+          resolvedTargetAge t.edge 4 s.old target U := by
         rw [hNew,hOld]
         exact hDrop
-      · intro V hVU hNe
-        change resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target V =
-          resolvedTargetAge t.edge 4 s.old target V
+      have hMin' : ∀ V : IntegerGraphSupport n 4, V.1 ⊆ U.1 → V.1 ≠ U.1 →
+          resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target V =
+          resolvedTargetAge t.edge 4 s.old target V := by
+        intro V hVU hNe
         rw [hNew,hOld]
         exact hMin V hVU hNe
-      · change Q.sort.length = 3 -
-          resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target U
+      have hLen : Q.sort.length = 3 -
+          resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target U := by
         rw [Finset.length_sort,hNew]
         change Q.card = 3 - t.oldAge (integerGraphSupportImage pi U)
         rw [hU]
         change 4 = t.oldAge T + Q.card + 1 at hSize
         omega
-      · intro q hq i
+      have hCol : ∀ q ∈ Q.sort, ∀ i, t.edge q (target i) = decide (i ∈ U.1) := by
+        intro q hq i
         have hqQ : q ∈ Q := by simpa using hq
-        change t.edge q (target i) = decide (i ∈ U.1)
         rw [(s.insertBlock_live_bits Q T hPQ hQW hBudget q (target i) hqQ
           (hTarget i)).1]
         change decide (pi i ∈ T.1) = decide (i ∈ U.1)
         simp only [hBits i]
+      exact ⟨U,hCoverProjected,hDrop',hMin',hLen,hCol⟩
 
 end Kk

@@ -15,6 +15,8 @@ injective restriction.
 -/
 
 namespace Kk
+
+set_option maxHeartbeats 400000
 open SuccessorTree.V10
 
 theorem resolvedTargetAge_congr_on {n ell : Nat}
@@ -65,7 +67,6 @@ theorem ResolvedEventCertificate.marker_positive_same_old {W : Set Nat} {r : Nat
 /-- Project a real cover onto a list of representatives of distinct
 old-column classes. The complete old and new ages are the actual
 event tables, not merely raw constraints or declared profiles. -/
-set_option maxHeartbeats 2000000 in
 theorem ResolvedEventCertificate.cover_targetAge_cover_or_eq {W : Set Nat} {r n : Nat}
     {e : ResolvedEvent} (h : ResolvedEventCertificate W r e)
     (hKind : e.kind = .cover) (target : Fin n → Nat)
@@ -105,12 +106,21 @@ theorem ResolvedEventCertificate.cover_targetAge_cover_or_eq {W : Set Nat} {r n 
           (fun U => t.oldAge (integerGraphSupportImage pi U)) :=
         funext (t.targetAge_pullback target hTarget (by decide))
       have hPost : s.old ∪ Q.sort.toFinset = t.old := by
-        simp [t,ResolvedLiveStage.insertBlock]
-      change resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target =
-          resolvedTargetAge t.edge 4 s.old target ∨ _
-      rw [hPost,hOld,hNew]
-      exact integerGraphAge_cover_injective_pullback (e := n) (d := d) (ell := 4)
-        pi hi (by decide) t.oldAge s.oldAge hCover
+        change s.old ∪ Q.sort.toFinset = s.old ∪ Q
+        rw [Finset.sort_toFinset]
+      have hNew' : resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target =
+          (fun U => t.oldAge (integerGraphSupportImage pi U)) :=
+        (congrArg (fun P => resolvedTargetAge t.edge 4 P target) hPost).trans hNew
+      have hResult :
+          resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target =
+            resolvedTargetAge t.edge 4 s.old target ∨
+          AgeCover (IsIntegerGraphAge n 4)
+            (resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target)
+            (resolvedTargetAge t.edge 4 s.old target) := by
+        rw [hNew',hOld]
+        exact integerGraphAge_cover_injective_pullback (e := n) (d := d) (ell := 4)
+          pi hi (by decide) t.oldAge s.oldAge hCover
+      exact hResult
 
 /-- Equal endpoint ages at an event imply equality at every intermediate
 old pool. A partially inserted omitted block has no hidden age change. -/
