@@ -4020,3 +4020,37 @@ import Kk
 #print axioms Kk.nativeNonedge_code_geometry
 #check @Kk.resolvedFairEvent_auxiliary_pastCode_zero
 #print axioms Kk.resolvedFairEvent_auxiliary_pastCode_zero
+
+-- Literal actual retained word and equal-history source code comparison.
+#check @Kk.NonedgeHistory.chronologicalBlocks_indexing
+#print axioms Kk.NonedgeHistory.chronologicalBlocks_indexing
+#check @Kk.NativeDescriptorMatches.auxiliary
+#print axioms Kk.NativeDescriptorMatches.auxiliary
+#check @Kk.resolvedFairRetainedPositions_interval_iff
+#print axioms Kk.resolvedFairRetainedPositions_interval_iff
+#check @Kk.diaryList_get_cast
+#print axioms Kk.diaryList_get_cast
+#check @Kk.nativeNonedge_exists_wordRealization_of_local
+#print axioms Kk.nativeNonedge_exists_wordRealization_of_local
+#check @Kk.nativeWordTarget_left
+#print axioms Kk.nativeWordTarget_left
+#check @Kk.nativeWordTarget_right
+#print axioms Kk.nativeWordTarget_right
+#check @Kk.nativeWordTarget_code_descriptor
+#print axioms Kk.nativeWordTarget_code_descriptor
+#check @Kk.nativeNonedge_localDescriptor_match
+#print axioms Kk.nativeNonedge_localDescriptor_match
+#check @Kk.nativeNonedge_exists_wordRealization
+#print axioms Kk.nativeNonedge_exists_wordRealization
+#check @Kk.nativeWordTarget_survivor
+#print axioms Kk.nativeWordTarget_survivor
+#check @Kk.nativeWordTarget_first
+#print axioms Kk.nativeWordTarget_first
+#check @Kk.nativeNonedge_selectedCode_mem
+#print axioms Kk.nativeNonedge_selectedCode_mem
+#check @Kk.RetainedWordRealization.code_label_occurs
+#print axioms Kk.RetainedWordRealization.code_label_occurs
+#check @Kk.nativeWord_orientations_eq
+#print axioms Kk.nativeWord_orientations_eq
+#check @Kk.nativeNonedge_equalHistory_codes
+#print axioms Kk.nativeNonedge_equalHistory_codes

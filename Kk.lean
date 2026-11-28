@@ -582,6 +582,10 @@ import Kk.NonedgeDecodedChronology
 
 import Kk.NonedgeNativeGeometry
 
+import Kk.NonedgeWordRealization
+import Kk.NonedgeActualWord
+import Kk.NonedgeHistorySources
+
 /-!
 The counting project imports the verified successor-tree library.
 No local replacement of the Ramsey theorem is assumed.

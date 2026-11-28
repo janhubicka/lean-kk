@@ -108,10 +108,12 @@ theorem nativeNonedge_localDescriptor_match
     rw [hState,hEvent] at hD
     have he : D = ⟨1,some (!b),(false,false)⟩ := by
       cases hb : b
-      · rw [hb] at hD
-        exact (Option.some.inj hD).symm
-      · rw [hb] at hD
-        exact (Option.some.inj hD).symm
+      · have h : some (⟨1,some true,(false,false)⟩ : DiaryBlock) = some D := by
+          simpa only [hb] using hD
+        exact (Option.some.inj h).symm
+      · have h : some (⟨1,some false,(false,false)⟩ : DiaryBlock) = some D := by
+          simpa only [hb] using hD
+        exact (Option.some.inj h).symm
     rw [he]
     exact nativeWordTarget_code_descriptor s0 i j hij hn b false
   by_cases hd : k = d
@@ -151,9 +153,10 @@ theorem nativeNonedge_localDescriptor_match
         have hMem := resolvedFairEvent_position_in_block s0 k x hx hy
         have hPost : resolvedFairEventVertex s0 x ∈ (resolvedFairEvent s0 k).postOld :=
           Finset.mem_union.mpr (Or.inr (List.mem_toFinset.mpr hMem))
-        rw [resolvedFairEvent_column_interval s0 k x i hx hy hkc.le] at hI
+        have hINative := hI
+        rw [resolvedFairEvent_column_interval s0 k x i hx hy hkc.le] at hINative
         rw [resolvedFairEvent_column_interval s0 k x j hx hy (hkc.trans hcd).le]
-        exact (hCols _ hPost).symm.trans hI
+        exact (hCols _ hPost).symm.trans hINative
       have hAll (r : Bool) :
           resolvedFairEventEdge s0 x (resolvedFairEventCodePosition s0 (target r)) = true := by
         rcases hB r with h | h

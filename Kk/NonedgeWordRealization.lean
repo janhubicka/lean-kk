@@ -53,7 +53,7 @@ theorem chronologicalBlocks_indexing (f : Nat → Option DiaryBlock) (k n : Nat)
           let g' : Fin ((chronologicalBlocks f (k+1) n).length+1) → Nat :=
             Fin.cases k g
           have hLater (a : Fin (chronologicalBlocks f (k+1) n).length) : k < g a :=
-            (hRange (g a)).mp ⟨a,rfl⟩ |>.1
+            ((hRange (g a)).mp ⟨a,rfl⟩).1
           refine ⟨g',?_,?_,?_⟩
           · intro a b hab
             revert hab
@@ -169,6 +169,12 @@ theorem resolvedFairRetainedPositions_interval_iff
     exact (resolvedFairRetainedPositions_mem_iff s0 keep j x).mpr
       ⟨Nat.lt_succ_iff.mp hx,by rw [hi]; exact hKeep⟩
 
+theorem diaryList_get_cast (A B : List DiaryBlock) (h : A = B)
+    (a : Fin B.length) :
+    A.get (Fin.cast (congrArg List.length h).symm a) = B.get a := by
+  subst B
+  rfl
+
 /-- The complete retained-word realization follows from a local
 descriptor match at every visible event. The only local hypothesis
 is literal geometry, not source-code equality or graph equality. -/
@@ -196,10 +202,8 @@ theorem nativeNonedge_exists_wordRealization_of_local
   have hInc : StrictMono occ := fun a b h => hMono h
   have hDesc (a : Fin word.length) : f (occ a) = some (word.get a) := by
     have h := hWord (Fin.cast hLen.symm a)
-    have hGet : (chronologicalBlocks f 0 n).get (Fin.cast hLen.symm a) = word.get a := by
-      generalize he : chronologicalBlocks f 0 n = l at hEq hLen ⊢
-      subst l
-      rfl
+    have hGet : (chronologicalBlocks f 0 n).get (Fin.cast hLen.symm a) = word.get a :=
+      diaryList_get_cast _ _ hEq a
     exact h.trans (congrArg some hGet)
   have hOccRange (k : Nat) : (∃ a, occ a = k) ↔
       k ≤ resolvedFairCodingEvent s0 j ∧ f k ≠ none := by
