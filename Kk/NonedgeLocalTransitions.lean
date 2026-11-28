@@ -14,6 +14,8 @@ coding includes the MIXED support, not just its singleton capacity.
 namespace Kk.NonedgeHistory
 open NonedgeProfileBridge
 
+set_option maxHeartbeats 2000000
+
 theorem markerPairClip_canonical (p : Bounds) (hp : IsProfile p)
     (right : Bool) :
     integerGraphAgeCanonical 2 4
@@ -98,7 +100,7 @@ theorem equalColumns_pairAge (E : Nat → Nat → Bool)
     omega
   have hUpper : B leftSupport ≤ F leftSupport := by
     let a := B leftSupport
-    let z := weightsOfPair a 0 (by change a+0 ≤ 3; omega)
+    let z := weightsOfPair a 0 (by simpa [a] using hBcap)
     have hz : WitnessRespects integerCliqueOnSupport B z := by
       intro T
       rw [hRaw T leftSupport]
@@ -125,6 +127,8 @@ end Kk.NonedgeHistory
 
 namespace Kk
 open NonedgeProfileBridge
+
+set_option maxHeartbeats 2000000
 
 /-- Every actual genuine split of two equal old columns, oriented
 negative then positive, has exactly the machine's split profile. -/
@@ -256,8 +260,17 @@ theorem ResolvedLiveStage.saturatedCode_independent_joint {d : Nat}
       intro x hx y hy hxy
       exact False.elim (hxy ((Finset.mem_singleton.mp hx).trans (Finset.mem_singleton.mp hy).symm))
     have hh := resolvedActualAge_count_le s.edge W sort ({v} : Finset Nat)
-      (by decide) (by intro x hx; exact (Finset.mem_singleton.mp hx).symm ▸ hv) hClique U
-    simpa [hU] using hh
+      (by simp) (by intro x hx; exact (Finset.mem_singleton.mp hx).symm ▸ hv) hClique U
+    have hf : ({v} : Finset Nat).filter (fun x => sort x ∈ U.1) = {v} := by
+      ext x
+      simp only [Finset.mem_filter,Finset.mem_singleton]
+      constructor
+      · exact And.left
+      · intro hx
+        subst x
+        exact ⟨rfl,by rw [hU]; simp⟩
+    rw [hf,Finset.card_singleton] at hh
+    exact hh
   apply Nat.le_antisymm
   · obtain ⟨C,hSmall,hMem,hClique,hCard⟩ :=
       resolvedActualAge_attained_supported s.edge W sort (by decide) T
@@ -275,7 +288,8 @@ theorem ResolvedLiveStage.saturatedCode_independent_joint {d : Nat}
           have hEdge := hClique r hrC x hx (Ne.symm he)
           rw [hConst x (hMem x hx).1 v hv hXV,hNonedge] at hEdge
           cases hEdge
-      exact (by simpa using Finset.card_le_card hSub : C.card ≤ 1) |>.trans hOne
+      have hSmallC : C.card ≤ 1 := by simpa using Finset.card_le_card hSub
+      exact hSmallC.trans hOne
     · have hUall : ∀ x ∈ C, sort x ∈ U.1 := by
         intro x hx
         have hX := (hMem x hx).2
@@ -322,7 +336,8 @@ theorem ResolvedEventCertificate.nonedge_code_left_profile {W : Set Nat} {r : Na
   cases h with
   | marker => simp at hKind
   | cover => simp at hKind
-  | @code d sort s hr hSat hExact hSingleton hConst =>
+  | code s hr hSat hExact hSingleton hConst =>
+      rename_i d sort
       let target : Fin 2 → Nat := ![r,v]
       have ht : ∀ i, target i ∈ W := by
         intro i

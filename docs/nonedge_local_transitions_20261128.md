@@ -91,3 +91,7 @@ Actual saturated survivor neutrality was previously proved.
   build is still running; do not count these as verified or trigger
   repeated competing workflow runs.
 
+
+## Integration repair
+
+A completed focused job of the preceding head (run 46152481970) reported the PairSupportKind derived Fintype transparency error, a deterministic elaboration timeout at the cover projection endpoint, the semireducible age rewrite, and a singleton-cardinality proof with a local free variable. This batch replaces the finite enumeration instance by an explicit three-element finset, supplies all cover restriction arguments, uses a typed equality directly instead of the failing rewrite, and proves the singleton filter equality explicitly. No new exact-head verification is claimed.

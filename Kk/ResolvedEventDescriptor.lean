@@ -212,6 +212,7 @@ theorem ResolvedEventCertificate.aux_targetAge_zero_neutral {W : Set Nat} {r n :
 /-- Literal descriptor of a strict projected cover: the positive
 selected column is the unique minimal changed support, and the
 actual block length is forced by the new capacity of that support. -/
+set_option maxHeartbeats 2000000 in
 theorem ResolvedEventCertificate.cover_descriptor {W : Set Nat} {r n : Nat}
     {e : ResolvedEvent} (h : ResolvedEventCertificate W r e)
     (hKind : e.kind = .cover) (target : Fin n → Nat)
@@ -238,7 +239,8 @@ theorem ResolvedEventCertificate.cover_descriptor {W : Set Nat} {r n : Nat}
   cases h with
   | marker => simp at hKind
   | code => simp at hKind
-  | @cover d sort s Q T hPQ hQW hBudget hCover hChanged hMinimal hSize hExact =>
+  | cover s Q T hPQ hQW hBudget hCover hChanged hMinimal hSize hExact =>
+      rename_i d sort
       let t := s.insertBlock Q T hPQ hQW hBudget
       let pi : Fin n → Fin d := fun i => sort (target i)
       have hKeep := s.insertBlock_preserves_live Q T hPQ hQW hBudget

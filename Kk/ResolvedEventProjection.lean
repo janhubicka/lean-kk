@@ -65,6 +65,7 @@ theorem ResolvedEventCertificate.marker_positive_same_old {W : Set Nat} {r : Nat
 /-- Project a real cover onto a list of representatives of distinct
 old-column classes. The complete old and new ages are the actual
 event tables, not merely raw constraints or declared profiles. -/
+set_option maxHeartbeats 2000000 in
 theorem ResolvedEventCertificate.cover_targetAge_cover_or_eq {W : Set Nat} {r n : Nat}
     {e : ResolvedEvent} (h : ResolvedEventCertificate W r e)
     (hKind : e.kind = .cover) (target : Fin n → Nat)
@@ -108,7 +109,8 @@ theorem ResolvedEventCertificate.cover_targetAge_cover_or_eq {W : Set Nat} {r n 
       change resolvedTargetAge t.edge 4 (s.old ∪ Q.sort.toFinset) target =
           resolvedTargetAge t.edge 4 s.old target ∨ _
       rw [hPost,hOld,hNew]
-      exact integerGraphAge_cover_injective_pullback pi hi (by decide) _ _ hCover
+      exact integerGraphAge_cover_injective_pullback (e := n) (d := d) (ell := 4)
+        pi hi (by decide) t.oldAge s.oldAge hCover
 
 /-- Equal endpoint ages at an event imply equality at every intermediate
 old pool. A partially inserted omitted block has no hidden age change. -/
@@ -123,8 +125,7 @@ theorem resolvedTargetAge_neutral_between {n ell : Nat}
     (fun p i => E p (target i))
   funext U
   apply Nat.le_antisymm (h1 U)
-  rw [← hEq]
-  exact h2 U
+  exact (congrFun hEq U).symm.le.trans (h2 U)
 
 /-- A noncoding event is an isolated clique with a uniform selected
 column. Its effect on all canonical witnesses is exactly one support
@@ -195,8 +196,17 @@ theorem ResolvedLiveStage.saturatedCode_singleton_capacity {d : Nat}
       intro x hx y hy hxy
       exact False.elim (hxy ((Finset.mem_singleton.mp hx).trans (Finset.mem_singleton.mp hy).symm))
     have hCount := resolvedActualAge_count_le s.edge W sort ({r} : Finset Nat)
-      (by decide) (by intro x hx; exact (Finset.mem_singleton.mp hx).symm ▸ hr) hSingle T
-    simpa [hT] using hCount
+      (by simp) (by intro x hx; exact (Finset.mem_singleton.mp hx).symm ▸ hr) hSingle T
+    have hf : ({r} : Finset Nat).filter (fun x => sort x ∈ T.1) = {r} := by
+      ext x
+      simp only [Finset.mem_filter,Finset.mem_singleton]
+      constructor
+      · exact And.left
+      · intro hx
+        subst x
+        exact ⟨rfl,by rw [hT]; simp⟩
+    rw [hf,Finset.card_singleton] at hCount
+    exact hCount
 
 /-- The original selected-only moving front already satisfies both
 local tests at any real coding coordinate, without the extra cap. -/

@@ -13,9 +13,16 @@ support and the forced clique size of a genuine age cover.
 
 namespace Kk.NonedgeHistory
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
 inductive PairSupportKind where
   | left | right | joint
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype PairSupportKind where
+  elems := {.left, .right, .joint}
+  complete := by intro x; cases x <;> simp
 
 def PairSupportKind.valAt (t : PairSupportKind) (p : Bounds) : Nat :=
   match t with
