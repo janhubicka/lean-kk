@@ -164,13 +164,18 @@ theorem nativeNonedge_firstSplit_geometry
     have he : y = p := by omega
     subst y
     have hb : b = !(resolvedFairEventEdge s0 p (resolvedFairEventCodePosition s0 i)) := rfl
+    change (resolvedFairEventEdge s0 p (resolvedFairEventCodePosition s0 (if b then i else j)),
+      resolvedFairEventEdge s0 p (resolvedFairEventCodePosition s0 (if b then j else i))) =
+      (false,true)
     cases hi : resolvedFairEventEdge s0 p (resolvedFairEventCodePosition s0 i) <;>
       cases hj : resolvedFairEventEdge s0 p (resolvedFairEventCodePosition s0 j)
     · exact False.elim (hne (hi.trans hj.symm))
     · have hb' : b = true := by rw [hb,hi]; rfl
-      simp only [hb',ite_true,hi,hj]
+      rw [hb']
+      exact Prod.ext hi hj
     · have hb' : b = false := by rw [hb,hi]; rfl
-      simp only [hb',Bool.false_eq_true,ite_false,hi,hj]
+      rw [hb']
+      exact Prod.ext hj hi
     · exact False.elim (hne (hi.trans hj.symm))
 
 /-- A selected coding occurrence consists of its actual singleton
@@ -202,13 +207,19 @@ theorem nativeNonedge_code_geometry
   intro x hx0 hx1
   have he : x = resolvedFairEventCodePosition s0 v := by
     change x = resolvedFairEventBoundary s0 k
+    change resolvedFairEventBoundary s0 k ≤ x at hx0
+    change x < resolvedFairEventBoundary s0 (k+1) at hx1
+    rw [hEnd] at hx1
     omega
   rw [he]
-  rcases hv with rfl | rfl
-  · rw [resolvedFairEventEdge_loops,resolvedFairEventEdge_originals,hn]
-  · rw [resolvedFairEventEdge_loops,resolvedFairEventEdge_sym s0
-      (resolvedFairEventCodePosition s0 j) (resolvedFairEventCodePosition s0 i),
-      resolvedFairEventEdge_originals,hn]
+  rcases hv with hv | hv
+  · rw [hv]
+    exact Prod.ext (resolvedFairEventEdge_loops s0 _)
+      ((resolvedFairEventEdge_originals s0 i j).trans hn)
+  · rw [hv]
+    exact Prod.ext ((resolvedFairEventEdge_sym s0 _ _).trans
+      ((resolvedFairEventEdge_originals s0 i j).trans hn))
+      (resolvedFairEventEdge_loops s0 _)
 
 /-- The column into an already coded terminal is zero on every
 later auxiliary block. -/
