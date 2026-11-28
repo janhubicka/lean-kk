@@ -3806,3 +3806,41 @@ import Kk
 #print axioms Kk.ResolvedLiveStage.saturatedCode_independent_joint
 #check @Kk.ResolvedEventCertificate.nonedge_code_left_profile
 #print axioms Kk.ResolvedEventCertificate.nonedge_code_left_profile
+
+-- Unary phases, actual first split, retained block reconstruction and trace assembly.
+#check @Kk.unaryDiarySupport_unique
+#print axioms Kk.unaryDiarySupport_unique
+#check @Kk.unaryDiaryAge_eq_iff
+#print axioms Kk.unaryDiaryAge_eq_iff
+#check @Kk.unaryDiaryMarker_clip
+#print axioms Kk.unaryDiaryMarker_clip
+#check @Kk.ResolvedEventCertificate.unary_aux_descriptor
+#print axioms Kk.ResolvedEventCertificate.unary_aux_descriptor
+#check @Kk.ResolvedEventCertificate.unary_code_capacity
+#print axioms Kk.ResolvedEventCertificate.unary_code_capacity
+#check @Kk.resolvedFairEvent_original_live_le
+#print axioms Kk.resolvedFairEvent_original_live_le
+#check @Kk.resolvedFairEvent_index_lt_code
+#print axioms Kk.resolvedFairEvent_index_lt_code
+#check @Kk.resolvedFairEvent_column_at
+#print axioms Kk.resolvedFairEvent_column_at
+#check @Kk.resolvedFairEvent_oldColumns_iff
+#print axioms Kk.resolvedFairEvent_oldColumns_iff
+#check @Kk.ResolvedEventCertificate.code_columns_distinct
+#print axioms Kk.ResolvedEventCertificate.code_columns_distinct
+#check @Kk.resolvedFairEvent_firstCode_columns_distinct
+#print axioms Kk.resolvedFairEvent_firstCode_columns_distinct
+#check @Kk.resolvedFairEvent_firstSplit
+#print axioms Kk.resolvedFairEvent_firstSplit
+#check @Kk.resolvedFairEvent_firstSplit_unique
+#print axioms Kk.resolvedFairEvent_firstSplit_unique
+#check @Kk.resolvedFairEventEdge_same_block
+#print axioms Kk.resolvedFairEventEdge_same_block
+#check @Kk.resolvedRetainedTables_eq_of_blocks_and_columns
+#print axioms Kk.resolvedRetainedTables_eq_of_blocks_and_columns
+#check @Kk.resolvedRetainedCodes_eq_of_blocks_and_columns
+#print axioms Kk.resolvedRetainedCodes_eq_of_blocks_and_columns
+#check @Kk.NonedgeHistory.accepts_visibleEvents
+#print axioms Kk.NonedgeHistory.accepts_visibleEvents
+#check @Kk.NonedgeHistory.visibleEvents_length_le_measure
+#print axioms Kk.NonedgeHistory.visibleEvents_length_le_measure
