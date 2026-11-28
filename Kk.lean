@@ -565,6 +565,9 @@ import Kk.NonedgeChronologicalSplit
 import Kk.ResolvedRetainedTable
 import Kk.NonedgeTraceAssembly
 
+import Kk.NonedgePhaseParser
+import Kk.NonedgeNativeParser
+
 /-!
 The counting project imports the verified successor-tree library.
 No local replacement of the Ramsey theorem is assumed.

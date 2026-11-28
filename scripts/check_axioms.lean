@@ -3844,3 +3844,39 @@ import Kk
 #print axioms Kk.NonedgeHistory.accepts_visibleEvents
 #check @Kk.NonedgeHistory.visibleEvents_length_le_measure
 #print axioms Kk.NonedgeHistory.visibleEvents_length_le_measure
+
+-- Explicit phase parser and actual native age steps.
+#check @Kk.NonedgeHistory.phaseState_initial
+#print axioms Kk.NonedgeHistory.phaseState_initial
+#check @Kk.NonedgeHistory.phaseState_done
+#print axioms Kk.NonedgeHistory.phaseState_done
+#check @Kk.NonedgeHistory.phaseEvent_step
+#print axioms Kk.NonedgeHistory.phaseEvent_step
+#check @Kk.NonedgeHistory.phaseEvents_accepted
+#print axioms Kk.NonedgeHistory.phaseEvents_accepted
+#check @Kk.nativePreAge_is_age
+#print axioms Kk.nativePreAge_is_age
+#check @Kk.nativePreAge_succ_eq_postAge
+#print axioms Kk.nativePreAge_succ_eq_postAge
+#check @Kk.resolvedFairEvent_code_eq_roundCode
+#print axioms Kk.resolvedFairEvent_code_eq_roundCode
+#check @Kk.nativeCode_neutral
+#print axioms Kk.nativeCode_neutral
+#check @Kk.capacity_diaryReadRank
+#print axioms Kk.capacity_diaryReadRank
+#check @Kk.diaryReadRank_capacity
+#print axioms Kk.diaryReadRank_capacity
+#check @Kk.diaryReadBounds_toAge
+#print axioms Kk.diaryReadBounds_toAge
+#check @Kk.diaryReadBounds_valid
+#print axioms Kk.diaryReadBounds_valid
+#check @Kk.nativeUnaryRank_initial
+#print axioms Kk.nativeUnaryRank_initial
+#check @Kk.nativeUnaryRank_step
+#print axioms Kk.nativeUnaryRank_step
+#check @Kk.nativeUnaryRank_last
+#print axioms Kk.nativeUnaryRank_last
+#check @Kk.nativePairProfile_spec
+#print axioms Kk.nativePairProfile_spec
+#check @Kk.nativePairProfile_step
+#print axioms Kk.nativePairProfile_step
