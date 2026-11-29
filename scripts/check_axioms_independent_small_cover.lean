@@ -1,6 +1,7 @@
 import Kk.IndependentSmallCoverSearch
 import Kk.IndependentSmallCertificate
 import Kk.IndependentSmallAgeDictionary
+import Kk.IndependentSmallTransitionDictionary
 
 #print axioms Kk.independentSmallClip_strict
 #print axioms Kk.independentSmall_lower_below_clip
@@ -64,3 +65,44 @@ import Kk.IndependentSmallAgeDictionary
 #print axioms Kk.IndependentSmall.readAge_isAge_iff
 #check @Kk.IndependentSmall.legal_readAge
 #print axioms Kk.IndependentSmall.legal_readAge
+
+#check @Kk.IndependentSmall.profileLE_iff_ageLe
+#print axioms Kk.IndependentSmall.profileLE_iff_ageLe
+#check @Kk.IndependentSmall.profileLT_iff_ageLt
+#print axioms Kk.IndependentSmall.profileLT_iff_ageLt
+#check @Kk.IndependentSmall.readAge_clipRaw
+#print axioms Kk.IndependentSmall.readAge_clipRaw
+#check @Kk.IndependentSmall.readAge_clip
+#print axioms Kk.IndependentSmall.readAge_clip
+#check @Kk.IndependentSmall.mem_clips_iff
+#print axioms Kk.IndependentSmall.mem_clips_iff
+#check @Kk.IndependentSmall.mem_clips_length
+#print axioms Kk.IndependentSmall.mem_clips_length
+#check @Kk.IndependentSmall.mem_clips_iff_realClip
+#print axioms Kk.IndependentSmall.mem_clips_iff_realClip
+#check @Kk.IndependentSmall.mem_covers_iff
+#print axioms Kk.IndependentSmall.mem_covers_iff
+#check @Kk.IndependentSmall.mem_covers_iff_ageCover
+#print axioms Kk.IndependentSmall.mem_covers_iff_ageCover
+#check @Kk.IndependentSmall.realCover_exists_table
+#print axioms Kk.IndependentSmall.realCover_exists_table
+#check @Kk.IndependentSmall.supportMask_singleton
+#print axioms Kk.IndependentSmall.supportMask_singleton
+#check @Kk.IndependentSmall.supportMask_testBit
+#print axioms Kk.IndependentSmall.supportMask_testBit
+#check @Kk.IndependentSmall.supportMask_insert_eq
+#print axioms Kk.IndependentSmall.supportMask_insert_eq
+#check @Kk.IndependentSmall.codeReady_iff_real
+#print axioms Kk.IndependentSmall.codeReady_iff_real
+#check @Kk.IndependentSmall.deleteMap_eq_succAbove
+#print axioms Kk.IndependentSmall.deleteMap_eq_succAbove
+#check @Kk.IndependentSmall.supportMask_delete_image
+#print axioms Kk.IndependentSmall.supportMask_delete_image
+#check @Kk.IndependentSmall.readAge_codeProfile
+#print axioms Kk.IndependentSmall.readAge_codeProfile
+#check @Kk.IndependentSmall.supportMask_split_image
+#print axioms Kk.IndependentSmall.supportMask_split_image
+#check @Kk.IndependentSmall.supportMask_positive_singleton_iff
+#print axioms Kk.IndependentSmall.supportMask_positive_singleton_iff
+#check @Kk.IndependentSmall.readAge_splitProfile
+#print axioms Kk.IndependentSmall.readAge_splitProfile

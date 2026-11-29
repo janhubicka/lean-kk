@@ -40,15 +40,23 @@ def canonical (d : Nat) (p : Profile) : Profile :=
   (masks d).map (canonicalValue d p)
 
 def profileLE (q p : Profile) : Bool :=
-  (q.zip p).all (fun a => decide (a.1 ≤ a.2))
+  decide (q.length = p.length) &&
+    (List.range q.length).all (fun i =>
+      decide (capacity q (i+1) ≤ capacity p (i+1)))
 
 def profileLT (q p : Profile) : Bool :=
   decide (q ≠ p) && profileLE q p
 
+/-- A raw one-coordinate clip written on the entire valid mask list.
+On well-shaped tables this is exactly replacing the m-th entry. -/
+def clipRaw (d : Nat) (p : Profile) (m : Nat) : Profile :=
+  (masks d).map (fun n =>
+    if n = m then capacity p n - 1 else capacity p n)
+
 def clips (d : Nat) (p : Profile) : List Profile :=
   ((masks d).filterMap (fun m =>
     if 1 < capacity p m then
-      some (canonical d (p.set (m-1) (capacity p m-1)))
+      some (canonical d (clipRaw d p m))
     else none)).eraseDups
 
 def covers (d : Nat) (p : Profile) : List Profile :=
