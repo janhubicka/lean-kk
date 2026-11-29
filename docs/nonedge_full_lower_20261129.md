@@ -1,0 +1,23 @@
+# Realization of the entire ordinary nonedge history
+
+## Predecessor check and repairs
+
+The root build 46205633641 at 0d181d9 compiled the complete split, target orientation, interval chronology and physical first-code bridge, as well as the sharp unconditional upper bound. Its only failed module was NonedgeLowerRecord. Its two visible-event goals need to rewrite the guard before replacing the new rank/profile. Increase the local kernel-decision recursion limit for the fixed accepted default history, and eliminate the dependent accepted-word conditional explicitly before applying subtype extensionality. The final unary induction and all new global results still require the integrated build.
+
+## Pair-phase induction
+
+Keep a labelled finished pair of actual source and target coding nodes. Their two labels are the negative and positive split branches, while a separate first index specifies which codes first. Both source and target coding indices increase in this chosen order; their image relation and nonadjacency are explicit fields. This avoids silently identifying source or target chronological order with lexicographic branch order.
+
+If the next event is a lowerPair cover, the checked compatible-cover theorem gives simultaneous true source/target checkpoints of the required lower age, with actual rank-large fibres. The full chronological pair age between these checkpoints contributes exactly the requested cover event. Apply the induction hypothesis at the new checkpoint; the exact prefix-extension and interval-concatenation lemmas preserve the first interval even when the final two coding types have different levels.
+
+If the next event codes branch j, the checked legal pair-code theorem produces the actual first source code, target pre-code tuple of the unchanged old age, and rank-large survivor checkpoint with zero bits to the first source and target originals. The previously written final unary induction returns the actual second source and target codes with the precise accepted unary suffix. The final target pre-code pair and the labelled code endpoints agree on all earlier prefixes, so the pair interval before the first code is empty. The pre-code survivor has the same rank as the later compatible survivor checkpoint, so the unary interval from the first code plus one to that checkpoint is empty. Thereafter the final unary induction gives the desired suffix, with the last coding event included. Thus no invisible extra events are counted.
+
+## Before-split induction
+
+At a unary lowerOne, use the actual compatible rank drop and concatenate its single event with the induction hypothesis, preserving all earlier bits of the eventual first code. At a split, construct the actual ordered compatible source/target pair and use the real target first-difference geometry. At the split coordinate the common unary prefix has unchanged rank; after reading the separating bit the exact split profile holds. That profile also holds at the later compatible pair checkpoint, hence no intermediate pair age changes. Invoke the pair-phase induction there. The resulting actual target code endpoints have the same first difference because they extend the real post-split types. Their chronological order and their lex orientation are handled separately. The before-split unary interval is empty, the split contributes precisely one event, and the pair-phase word is unchanged.
+
+At the roots, the explicit left-dense Henson model supplies the rank-two-large actual source coding fibre for every induced embedding. The two unary roots have rank two. Apply the before-split induction to the unbounded accepted history, and read the actual finite word from the resulting genuine target coding nodes. Their first/last coding order determines the unordered pair; the real target first difference identifies the negative and positive labels in the deterministic physical record. Consequently each accepted history occurs in every induced self-copy of the explicit model, with no use of the upper resolved schedule. The already checked finite enumeration and independent upper theorem would then imply the unconditional ordinary nonedge BRD equality, transported to every Henson model by the existing universality theorem.
+
+## Scope and verification
+
+All new Lean results are candidates until the integrated exact-head build and strict transitive-axiom gate. In particular, the final degree theorem must not be described as verified merely because its declaration is written. No manuscript validation markers have been promoted. No new axiom, sorry, or hypothesis asserting that a history is unavoidable is introduced.

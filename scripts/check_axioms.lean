@@ -3666,3 +3666,615 @@ import Kk
 #print axioms Kk.resolvedFairEvent_inverseSource_code
 #check @Kk.oneGap_inverseSources_eq_of_graph
 #print axioms Kk.oneGap_inverseSources_eq_of_graph
+
+-- Neutral finite cap, actual selected-only envelope and original pairs.
+#check @Kk.neutralPrefixGraph_positive
+#print axioms Kk.neutralPrefixGraph_positive
+#check @Kk.neutralPrefixGraph_avoids
+#print axioms Kk.neutralPrefixGraph_avoids
+#check @Kk.neutralPrefixGraph_padded_agree
+#print axioms Kk.neutralPrefixGraph_padded_agree
+#check @Kk.neutralPrefixGraph_padded_zero_right
+#print axioms Kk.neutralPrefixGraph_padded_zero_right
+#check @Kk.neutralPrefixGraph_prefixCode_eq
+#print axioms Kk.neutralPrefixGraph_prefixCode_eq
+#check @Kk.resolvedNeutralCapPlan_old_iff
+#print axioms Kk.resolvedNeutralCapPlan_old_iff
+#check @Kk.resolvedNeutralCapPlan_bound
+#print axioms Kk.resolvedNeutralCapPlan_bound
+#check @Kk.resolvedNeutralCapPlan_top
+#print axioms Kk.resolvedNeutralCapPlan_top
+#check @Kk.resolvedNeutralCapOldPool_role
+#print axioms Kk.resolvedNeutralCapOldPool_role
+#check @Kk.resolvedNeutralCapFront_bound
+#print axioms Kk.resolvedNeutralCapFront_bound
+#check @Kk.resolvedNeutralCapGraph_avoids
+#print axioms Kk.resolvedNeutralCapGraph_avoids
+#check @Kk.resolvedNeutralCapType_level
+#print axioms Kk.resolvedNeutralCapType_level
+#check @Kk.resolvedNeutralCap_envelope
+#print axioms Kk.resolvedNeutralCap_envelope
+#check @Kk.resolvedNeutralCap_actualPair
+#print axioms Kk.resolvedNeutralCap_actualPair
+
+-- Actual event projection and finite profile block descriptors.
+#check @Kk.integerGraphSupportImage_injective
+#print axioms Kk.integerGraphSupportImage_injective
+#check @Kk.integerGraphSupportImage_exists_of_subset
+#print axioms Kk.integerGraphSupportImage_exists_of_subset
+#check @Kk.integerCliquePushforward_image_mass_eq
+#print axioms Kk.integerCliquePushforward_image_mass_eq
+#check @Kk.integerAgeRestrictionExtensionRaw_image
+#print axioms Kk.integerAgeRestrictionExtensionRaw_image
+#check @Kk.integerGraphAge_restriction_lift_between
+#print axioms Kk.integerGraphAge_restriction_lift_between
+#check @Kk.integerGraphAge_cover_injective_pullback
+#print axioms Kk.integerGraphAge_cover_injective_pullback
+#check @Kk.integerGraphAge_cover_restriction_strict_iff
+#print axioms Kk.integerGraphAge_cover_restriction_strict_iff
+#check @Kk.resolvedTargetAge_congr_on
+#print axioms Kk.resolvedTargetAge_congr_on
+#check @Kk.ResolvedEventCertificate.cover_no_split
+#print axioms Kk.ResolvedEventCertificate.cover_no_split
+#check @Kk.ResolvedEventCertificate.marker_positive_same_old
+#print axioms Kk.ResolvedEventCertificate.marker_positive_same_old
+#check @Kk.ResolvedEventCertificate.cover_targetAge_cover_or_eq
+#print axioms Kk.ResolvedEventCertificate.cover_targetAge_cover_or_eq
+#check @Kk.resolvedTargetAge_neutral_between
+#print axioms Kk.resolvedTargetAge_neutral_between
+#check @Kk.ResolvedEventCertificate.aux_targetAge_clip
+#print axioms Kk.ResolvedEventCertificate.aux_targetAge_clip
+#check @Kk.ResolvedLiveStage.saturatedCode_singleton_capacity
+#print axioms Kk.ResolvedLiveStage.saturatedCode_singleton_capacity
+#check @Kk.resolvedNeutralCapFront_code_neutral
+#print axioms Kk.resolvedNeutralCapFront_code_neutral
+#check @Kk.NonedgeHistory.essentialPairSupport_minimal_unique
+#print axioms Kk.NonedgeHistory.essentialPairSupport_minimal_unique
+#check @Kk.NonedgeHistory.essentialPairSupport_unit
+#print axioms Kk.NonedgeHistory.essentialPairSupport_unit
+#check @Kk.NonedgeHistory.pairCoverBlockSize_bounds
+#print axioms Kk.NonedgeHistory.pairCoverBlockSize_bounds
+#check @Kk.NonedgeHistory.markerPairClip_profile
+#print axioms Kk.NonedgeHistory.markerPairClip_profile
+#check @Kk.NonedgeHistory.markerPairClip_cover_or_eq
+#print axioms Kk.NonedgeHistory.markerPairClip_cover_or_eq
+#check @Kk.NonedgeHistory.rank_capacity_clip_two
+#print axioms Kk.NonedgeHistory.rank_capacity_clip_two
+#check @Kk.NonedgeHistory.markerPairClip_feasible
+#print axioms Kk.NonedgeHistory.markerPairClip_feasible
+#check @Kk.NonedgeHistory.markerUnaryClip_cover_or_eq
+#print axioms Kk.NonedgeHistory.markerUnaryClip_cover_or_eq
+
+-- Chronological selected-only retention and actual inverse sources.
+#check @Kk.resolvedTargetAge_reindex
+#print axioms Kk.resolvedTargetAge_reindex
+#check @Kk.resolvedFairEventBoundary_bounds
+#print axioms Kk.resolvedFairEventBoundary_bounds
+#check @Kk.resolvedFairEvent_postOld_eq_next
+#print axioms Kk.resolvedFairEvent_postOld_eq_next
+#check @Kk.resolvedFairEventBoundary_pre_image
+#print axioms Kk.resolvedFairEventBoundary_pre_image
+#check @Kk.resolvedFairEventBoundary_post_image
+#print axioms Kk.resolvedFairEventBoundary_post_image
+#check @Kk.resolvedFairEvent_later_original_live
+#print axioms Kk.resolvedFairEvent_later_original_live
+#check @Kk.resolvedFairEvent_targetAge_transport
+#print axioms Kk.resolvedFairEvent_targetAge_transport
+#check @Kk.resolvedFairEvent_cover_projection
+#print axioms Kk.resolvedFairEvent_cover_projection
+#check @Kk.resolvedFairEvent_cover_no_split
+#print axioms Kk.resolvedFairEvent_cover_no_split
+#check @Kk.resolvedDiaryAuxNeutral_member
+#print axioms Kk.resolvedDiaryAuxNeutral_member
+#check @Kk.resolvedDiaryKeep_selected_address
+#print axioms Kk.resolvedDiaryKeep_selected_address
+#check @Kk.resolvedDiaryKeep_local_tests
+#print axioms Kk.resolvedDiaryKeep_local_tests
+#check @Kk.resolvedDiarySelection_envelope
+#print axioms Kk.resolvedDiarySelection_envelope
+#check @Kk.resolvedDiarySelection_sources
+#print axioms Kk.resolvedDiarySelection_sources
+
+-- Literal selected event descriptors and nonedge local transition formulas.
+#check @Kk.integerGraphAge_cover_restriction_descriptor
+#print axioms Kk.integerGraphAge_cover_restriction_descriptor
+#check @Kk.ResolvedEventCertificate.preOld_live_valid
+#print axioms Kk.ResolvedEventCertificate.preOld_live_valid
+#check @Kk.ResolvedEventCertificate.postOld_live_free
+#print axioms Kk.ResolvedEventCertificate.postOld_live_free
+#check @Kk.resolvedTargetAge_is_age_of_live
+#print axioms Kk.resolvedTargetAge_is_age_of_live
+#check @Kk.ResolvedEventCertificate.preTargetAge_is_age
+#print axioms Kk.ResolvedEventCertificate.preTargetAge_is_age
+#check @Kk.ResolvedEventCertificate.auxPostTargetAge_is_age
+#print axioms Kk.ResolvedEventCertificate.auxPostTargetAge_is_age
+#check @Kk.ResolvedEventCertificate.aux_targetAge_zero_neutral
+#print axioms Kk.ResolvedEventCertificate.aux_targetAge_zero_neutral
+#check @Kk.ResolvedEventCertificate.cover_descriptor
+#print axioms Kk.ResolvedEventCertificate.cover_descriptor
+#check @Kk.NonedgeHistory.markerPairClip_canonical
+#print axioms Kk.NonedgeHistory.markerPairClip_canonical
+#check @Kk.NonedgeHistory.splitProfile_canonical
+#print axioms Kk.NonedgeHistory.splitProfile_canonical
+#check @Kk.NonedgeHistory.equalColumns_pairAge
+#print axioms Kk.NonedgeHistory.equalColumns_pairAge
+#check @Kk.ResolvedEventCertificate.nonedge_first_split
+#print axioms Kk.ResolvedEventCertificate.nonedge_first_split
+#check @Kk.ResolvedEventCertificate.nonedge_marker_after_split
+#print axioms Kk.ResolvedEventCertificate.nonedge_marker_after_split
+#check @Kk.ResolvedLiveStage.saturatedCode_independent_joint
+#print axioms Kk.ResolvedLiveStage.saturatedCode_independent_joint
+#check @Kk.ResolvedEventCertificate.nonedge_code_left_profile
+#print axioms Kk.ResolvedEventCertificate.nonedge_code_left_profile
+
+-- Unary phases, actual first split, retained block reconstruction and trace assembly.
+#check @Kk.unaryDiarySupport_unique
+#print axioms Kk.unaryDiarySupport_unique
+#check @Kk.unaryDiaryAge_eq_iff
+#print axioms Kk.unaryDiaryAge_eq_iff
+#check @Kk.unaryDiaryMarker_clip
+#print axioms Kk.unaryDiaryMarker_clip
+#check @Kk.ResolvedEventCertificate.unary_aux_descriptor
+#print axioms Kk.ResolvedEventCertificate.unary_aux_descriptor
+#check @Kk.ResolvedEventCertificate.unary_code_capacity
+#print axioms Kk.ResolvedEventCertificate.unary_code_capacity
+#check @Kk.resolvedFairEvent_original_live_le
+#print axioms Kk.resolvedFairEvent_original_live_le
+#check @Kk.resolvedFairEvent_index_lt_code
+#print axioms Kk.resolvedFairEvent_index_lt_code
+#check @Kk.resolvedFairEvent_column_at
+#print axioms Kk.resolvedFairEvent_column_at
+#check @Kk.resolvedFairEvent_oldColumns_iff
+#print axioms Kk.resolvedFairEvent_oldColumns_iff
+#check @Kk.ResolvedEventCertificate.code_columns_distinct
+#print axioms Kk.ResolvedEventCertificate.code_columns_distinct
+#check @Kk.resolvedFairEvent_firstCode_columns_distinct
+#print axioms Kk.resolvedFairEvent_firstCode_columns_distinct
+#check @Kk.resolvedFairEvent_firstSplit
+#print axioms Kk.resolvedFairEvent_firstSplit
+#check @Kk.resolvedFairEvent_firstSplit_unique
+#print axioms Kk.resolvedFairEvent_firstSplit_unique
+#check @Kk.resolvedFairEventEdge_same_block
+#print axioms Kk.resolvedFairEventEdge_same_block
+#check @Kk.resolvedRetainedTables_eq_of_blocks_and_columns
+#print axioms Kk.resolvedRetainedTables_eq_of_blocks_and_columns
+#check @Kk.resolvedRetainedCodes_eq_of_blocks_and_columns
+#print axioms Kk.resolvedRetainedCodes_eq_of_blocks_and_columns
+#check @Kk.NonedgeHistory.accepts_visibleEvents
+#print axioms Kk.NonedgeHistory.accepts_visibleEvents
+#check @Kk.NonedgeHistory.visibleEvents_length_le_measure
+#print axioms Kk.NonedgeHistory.visibleEvents_length_le_measure
+
+-- Explicit phase parser and actual native age steps.
+#check @Kk.NonedgeHistory.phaseState_initial
+#print axioms Kk.NonedgeHistory.phaseState_initial
+#check @Kk.NonedgeHistory.phaseState_done
+#print axioms Kk.NonedgeHistory.phaseState_done
+#check @Kk.NonedgeHistory.phaseEvent_step
+#print axioms Kk.NonedgeHistory.phaseEvent_step
+#check @Kk.NonedgeHistory.phaseEvents_accepted
+#print axioms Kk.NonedgeHistory.phaseEvents_accepted
+#check @Kk.nativePreAge_is_age
+#print axioms Kk.nativePreAge_is_age
+#check @Kk.nativePreAge_succ_eq_postAge
+#print axioms Kk.nativePreAge_succ_eq_postAge
+#check @Kk.resolvedFairEvent_code_eq_roundCode
+#print axioms Kk.resolvedFairEvent_code_eq_roundCode
+#check @Kk.nativeCode_neutral
+#print axioms Kk.nativeCode_neutral
+#check @Kk.capacity_diaryReadRank
+#print axioms Kk.capacity_diaryReadRank
+#check @Kk.diaryReadRank_capacity
+#print axioms Kk.diaryReadRank_capacity
+#check @Kk.diaryReadBounds_toAge
+#print axioms Kk.diaryReadBounds_toAge
+#check @Kk.diaryReadBounds_valid
+#print axioms Kk.diaryReadBounds_valid
+#check @Kk.nativeUnaryRank_initial
+#print axioms Kk.nativeUnaryRank_initial
+#check @Kk.nativeUnaryRank_step
+#print axioms Kk.nativeUnaryRank_step
+#check @Kk.nativeUnaryRank_last
+#print axioms Kk.nativeUnaryRank_last
+#check @Kk.nativePairProfile_spec
+#print axioms Kk.nativePairProfile_spec
+#check @Kk.nativePairProfile_step
+#print axioms Kk.nativePairProfile_step
+
+-- Actual chronological nonedge history and its phase interfaces.
+#check @Kk.nativePreAge_reindex
+#print axioms Kk.nativePreAge_reindex
+#check @Kk.nativeUnaryRank_eq_pair_left
+#print axioms Kk.nativeUnaryRank_eq_pair_left
+#check @Kk.nativeUnaryRank_eq_pair_right
+#print axioms Kk.nativeUnaryRank_eq_pair_right
+#check @Kk.nativePairProfile_swap
+#print axioms Kk.nativePairProfile_swap
+#check @Kk.nativePairProfile_split
+#print axioms Kk.nativePairProfile_split
+#check @Kk.nativePairProfile_code_first
+#print axioms Kk.nativePairProfile_code_first
+#check @Kk.nativeNonedgeSplitPosition_spec
+#print axioms Kk.nativeNonedgeSplitPosition_spec
+#check @Kk.nativeNonedge_distinct_after_split
+#print axioms Kk.nativeNonedge_distinct_after_split
+#check @Kk.nativeNonedgeEvents_accepted
+#print axioms Kk.nativeNonedgeEvents_accepted
+#check @Kk.nativeNonedgeHistory
+#print axioms Kk.nativeNonedgeHistory
+
+-- Deterministic history decoder, actual pair descriptors, and native retention tests.
+#check @Kk.NonedgeHistory.decodeBlocks_length
+#print axioms Kk.NonedgeHistory.decodeBlocks_length
+#check @Kk.NonedgeHistory.decodeBlock_size_of_step
+#print axioms Kk.NonedgeHistory.decodeBlock_size_of_step
+#check @Kk.NonedgeHistory.decodeBlocks_size
+#print axioms Kk.NonedgeHistory.decodeBlocks_size
+#check @Kk.NonedgeHistory.decodeChronological_eq
+#print axioms Kk.NonedgeHistory.decodeChronological_eq
+#check @Kk.NonedgeHistory.supportOfKind_surjective
+#print axioms Kk.NonedgeHistory.supportOfKind_surjective
+#check @Kk.NonedgeHistory.supportOfKind_value
+#print axioms Kk.NonedgeHistory.supportOfKind_value
+#check @Kk.NonedgeHistory.supportOfKind_bits
+#print axioms Kk.NonedgeHistory.supportOfKind_bits
+#check @Kk.NonedgeHistory.minimalDrop_of_actual_support
+#print axioms Kk.NonedgeHistory.minimalDrop_of_actual_support
+#check @Kk.NonedgeHistory.markerPairClip_strict_descriptor
+#print axioms Kk.NonedgeHistory.markerPairClip_strict_descriptor
+#check @Kk.ResolvedEventCertificate.nonedge_pair_aux_descriptor
+#print axioms Kk.ResolvedEventCertificate.nonedge_pair_aux_descriptor
+#check @Kk.resolvedTargetAge_eq_of_same_range
+#print axioms Kk.resolvedTargetAge_eq_of_same_range
+#check @Kk.resolvedFairEvent_block_position
+#print axioms Kk.resolvedFairEvent_block_position
+#check @Kk.resolvedFairEvent_position_in_block
+#print axioms Kk.resolvedFairEvent_position_in_block
+#check @Kk.resolvedDiaryAuxNeutral_native_iff
+#print axioms Kk.resolvedDiaryAuxNeutral_native_iff
+
+-- Exact chronological visibility and native neutrality tests.
+#check @Kk.resolvedTargetAge_duplicate_pair
+#print axioms Kk.resolvedTargetAge_duplicate_pair
+#check @Kk.nativeUnaryRank_eq_iff
+#print axioms Kk.nativeUnaryRank_eq_iff
+#check @Kk.nativePairProfile_eq_iff
+#print axioms Kk.nativePairProfile_eq_iff
+#check @Kk.resolvedDiaryKeep_aux_iff
+#print axioms Kk.resolvedDiaryKeep_aux_iff
+#check @Kk.resolvedDiaryFuture_pair_before
+#print axioms Kk.resolvedDiaryFuture_pair_before
+#check @Kk.resolvedDiaryFuture_pair_after
+#print axioms Kk.resolvedDiaryFuture_pair_after
+#check @Kk.nativeNonedge_columns_before_split
+#print axioms Kk.nativeNonedge_columns_before_split
+#check @Kk.nativeNonedge_before_split_neutral_iff
+#print axioms Kk.nativeNonedge_before_split_neutral_iff
+#check @Kk.nativeNonedge_pair_neutral_iff
+#print axioms Kk.nativeNonedge_pair_neutral_iff
+#check @Kk.nativeNonedge_after_code_neutral_iff
+#print axioms Kk.nativeNonedge_after_code_neutral_iff
+#check @Kk.nativeNonedge_split_not_neutral
+#print axioms Kk.nativeNonedge_split_not_neutral
+#check @Kk.nativeNonedge_phaseEvent_visible_iff
+#print axioms Kk.nativeNonedge_phaseEvent_visible_iff
+
+-- Normalized coordinates for literal retained block words.
+#check @Kk.diaryWordSize_positive
+#print axioms Kk.diaryWordSize_positive
+#check @Kk.RetainedWordRealization.word_positive
+#print axioms Kk.RetainedWordRealization.word_positive
+#check @Kk.RetainedWordRealization.wordOffset_lt
+#print axioms Kk.RetainedWordRealization.wordOffset_lt
+#check @Kk.RetainedWordRealization.position_bounds
+#print axioms Kk.RetainedWordRealization.position_bounds
+#check @Kk.RetainedWordRealization.position_event
+#print axioms Kk.RetainedWordRealization.position_event
+#check @Kk.RetainedWordRealization.position_strictMono
+#print axioms Kk.RetainedWordRealization.position_strictMono
+#check @Kk.RetainedWordRealization.position_at
+#print axioms Kk.RetainedWordRealization.position_at
+#check @Kk.RetainedWordRealization.position_range
+#print axioms Kk.RetainedWordRealization.position_range
+#check @Kk.RetainedWordRealization.position_coding_iff
+#print axioms Kk.RetainedWordRealization.position_coding_iff
+#check @Kk.RetainedWordRealization.graph_eq
+#print axioms Kk.RetainedWordRealization.graph_eq
+#check @Kk.RetainedWordRealization.finiteCode_eq_finsetCode
+#print axioms Kk.RetainedWordRealization.finiteCode_eq_finsetCode
+#check @Kk.RetainedWordRealization.fullCode_eq
+#print axioms Kk.RetainedWordRealization.fullCode_eq
+#check @Kk.RetainedWordRealization.codingPrefix_eq
+#print axioms Kk.RetainedWordRealization.codingPrefix_eq
+
+-- Actual chronological transition certificate and descriptor decoder.
+#check @Kk.nativeNonedgeTrace_correct
+#print axioms Kk.nativeNonedgeTrace_correct
+#check @Kk.NonedgeHistory.decodeBlock_before_survivor_irrelevant
+#print axioms Kk.NonedgeHistory.decodeBlock_before_survivor_irrelevant
+#check @Kk.NonedgeHistory.decodeBlocks_survivor_irrelevant_before
+#print axioms Kk.NonedgeHistory.decodeBlocks_survivor_irrelevant_before
+#check @Kk.NonedgeHistory.decodeChronological_fixed_survivor
+#print axioms Kk.NonedgeHistory.decodeChronological_fixed_survivor
+#check @Kk.NonedgeHistory.chronologicalBlocks_congr
+#print axioms Kk.NonedgeHistory.chronologicalBlocks_congr
+#check @Kk.NonedgeHistory.phaseEvent_survivor
+#print axioms Kk.NonedgeHistory.phaseEvent_survivor
+#check @Kk.nativeNonedge_decodedWord
+#print axioms Kk.nativeNonedge_decodedWord
+
+-- Native literal geometry and fixed-survivor decoder.
+#check @Kk.NonedgeHistory.next_survivor_same_if_afterCode
+#print axioms Kk.NonedgeHistory.next_survivor_same_if_afterCode
+#check @Kk.resolvedFairEvent_interval_index
+#print axioms Kk.resolvedFairEvent_interval_index
+#check @Kk.resolvedFairEvent_column_interval
+#print axioms Kk.resolvedFairEvent_column_interval
+#check @Kk.nativeUnaryRank_strict_geometry
+#print axioms Kk.nativeUnaryRank_strict_geometry
+#check @Kk.nativePairProfile_strict_geometry
+#print axioms Kk.nativePairProfile_strict_geometry
+#check @Kk.nativeNonedge_firstSplit_geometry
+#print axioms Kk.nativeNonedge_firstSplit_geometry
+#check @Kk.nativeNonedge_code_geometry
+#print axioms Kk.nativeNonedge_code_geometry
+#check @Kk.resolvedFairEvent_auxiliary_pastCode_zero
+#print axioms Kk.resolvedFairEvent_auxiliary_pastCode_zero
+
+-- Literal actual retained word and equal-history source code comparison.
+#check @Kk.NonedgeHistory.chronologicalBlocks_indexing
+#print axioms Kk.NonedgeHistory.chronologicalBlocks_indexing
+#check @Kk.NativeDescriptorMatches.auxiliary
+#print axioms Kk.NativeDescriptorMatches.auxiliary
+#check @Kk.resolvedFairRetainedPositions_interval_iff
+#print axioms Kk.resolvedFairRetainedPositions_interval_iff
+#check @Kk.diaryList_get_cast
+#print axioms Kk.diaryList_get_cast
+#check @Kk.nativeNonedge_exists_wordRealization_of_local
+#print axioms Kk.nativeNonedge_exists_wordRealization_of_local
+#check @Kk.nativeWordTarget_left
+#print axioms Kk.nativeWordTarget_left
+#check @Kk.nativeWordTarget_right
+#print axioms Kk.nativeWordTarget_right
+#check @Kk.nativeWordTarget_code_descriptor
+#print axioms Kk.nativeWordTarget_code_descriptor
+#check @Kk.nativeNonedge_localDescriptor_match
+#print axioms Kk.nativeNonedge_localDescriptor_match
+#check @Kk.nativeNonedge_exists_wordRealization
+#print axioms Kk.nativeNonedge_exists_wordRealization
+#check @Kk.nativeWordTarget_survivor
+#print axioms Kk.nativeWordTarget_survivor
+#check @Kk.nativeWordTarget_first
+#print axioms Kk.nativeWordTarget_first
+#check @Kk.nativeNonedge_selectedCode_mem
+#print axioms Kk.nativeNonedge_selectedCode_mem
+#check @Kk.RetainedWordRealization.code_label_occurs
+#print axioms Kk.RetainedWordRealization.code_label_occurs
+#check @Kk.nativeWord_orientations_eq
+#print axioms Kk.nativeWord_orientations_eq
+#check @Kk.nativeNonedge_equalHistory_codes
+#print axioms Kk.nativeNonedge_equalHistory_codes
+
+-- Sharp 24-history palette and ordinary Henson nonedge upper bound.
+#check @Kk.finiteIndexedGPlus_sources_colour_bound
+#print axioms Kk.finiteIndexedGPlus_sources_colour_bound
+#check @Kk.NativeNonedgePair.exists_common_source
+#print axioms Kk.NativeNonedgePair.exists_common_source
+#check @Kk.NativeNonedgePair.equal_history_sourceCode
+#print axioms Kk.NativeNonedgePair.equal_history_sourceCode
+#check @Kk.nativeNonedge_history_orbits
+#print axioms Kk.nativeNonedge_history_orbits
+#check @Kk.nativeNonedge_GPlus_colour_bound24
+#print axioms Kk.nativeNonedge_GPlus_colour_bound24
+#check @Kk.gPlusHensonEdge_avoids
+#print axioms Kk.gPlusHensonEdge_avoids
+#check @Kk.gPlusHensonGraph_free
+#print axioms Kk.gPlusHensonGraph_free
+#check @Kk.gPlusHensonGraph_adj_iff
+#print axioms Kk.gPlusHensonGraph_adj_iff
+#check @Kk.boolAdj_finite_clique_bound
+#print axioms Kk.boolAdj_finite_clique_bound
+#check @Kk.NonedgeBRD.NonedgeCopy.exists_increasing_pair
+#print axioms Kk.NonedgeBRD.NonedgeCopy.exists_increasing_pair
+#check @Kk.NonedgeBRD.degreeLE24_of_successor_diaries
+#print axioms Kk.NonedgeBRD.degreeLE24_of_successor_diaries
+
+-- Direct lower bound: exact chronological cover and unary rank thresholds.
+#check @Kk.ageCover_antitone_threshold
+#print axioms Kk.ageCover_antitone_threshold
+#check @Kk.ageCover_antitone_one_strict_change
+#print axioms Kk.ageCover_antitone_one_strict_change
+#check @Kk.HensonOneType.prefixRank_antitone
+#print axioms Kk.HensonOneType.prefixRank_antitone
+#check @Kk.HensonOneType.prefixRank_eq_of_extension
+#print axioms Kk.HensonOneType.prefixRank_eq_of_extension
+#check @Kk.HensonOneType.prefixRank_unit_drop_threshold
+#print axioms Kk.HensonOneType.prefixRank_unit_drop_threshold
+
+-- Actual compatible source singleton cover and numeric checkpoint synchronization.
+#check @Kk.lowerPhysical_rawSingleton_rank
+#print axioms Kk.lowerPhysical_rawSingleton_rank
+#check @Kk.lowerPhysical_singleton_rank
+#print axioms Kk.lowerPhysical_singleton_rank
+#check @Kk.lowerPhysical_front_injective_of_extension
+#print axioms Kk.lowerPhysical_front_injective_of_extension
+#check @Kk.lowerPhysical_other_raw_unchanged
+#print axioms Kk.lowerPhysical_other_raw_unchanged
+#check @Kk.lowerPhysical_singleton_cover_of_private_refinement
+#print axioms Kk.lowerPhysical_singleton_cover_of_private_refinement
+#check @Kk.lowerPhysical_sync_checkpoint
+#print axioms Kk.lowerPhysical_sync_checkpoint
+#check @Kk.lowerPhysical_compatible_singleton_cover
+#print axioms Kk.lowerPhysical_compatible_singleton_cover
+
+-- Complete compatible ordinary cover checkpoints.
+#check @Kk.lowerPhysical_raw_eq_column
+#print axioms Kk.lowerPhysical_raw_eq_column
+#check @Kk.lowerPhysical_front_of_columns
+#print axioms Kk.lowerPhysical_front_of_columns
+#check @Kk.lowerPhysical_compatible_sameSingleton_cover
+#print axioms Kk.lowerPhysical_compatible_sameSingleton_cover
+#check @Kk.lowerPhysical_compatible_cover
+#print axioms Kk.lowerPhysical_compatible_cover
+
+-- Compatible nonedge split endpoints and actual target split geometry.
+#check @Kk.lowerPhysical_rank_add_capacity
+#print axioms Kk.lowerPhysical_rank_add_capacity
+#check @Kk.lowerPhysical_rank_le_one_of_mem
+#print axioms Kk.lowerPhysical_rank_le_one_of_mem
+#check @Kk.lowerPhysical_pair_joint_pool
+#print axioms Kk.lowerPhysical_pair_joint_pool
+#check @Kk.lowerPhysical_nested_pair_split_age
+#print axioms Kk.lowerPhysical_nested_pair_split_age
+#check @Kk.lowerPhysical_isolated_same_rank_daughter
+#print axioms Kk.lowerPhysical_isolated_same_rank_daughter
+#check @Kk.lowerPhysical_compatible_split
+#print axioms Kk.lowerPhysical_compatible_split
+#check @Kk.lowerPhysical_lex_or_reverse
+#print axioms Kk.lowerPhysical_lex_or_reverse
+#check @Kk.lowerPhysical_rank_two_not_lex_later
+#print axioms Kk.lowerPhysical_rank_two_not_lex_later
+#check @Kk.lowerPhysical_target_split_geometry
+#print axioms Kk.lowerPhysical_target_split_geometry
+
+-- Ordered split, genuine chronological prefixes and legal actual pair code.
+#check @Kk.lowerPhysical_swap_zero
+#print axioms Kk.lowerPhysical_swap_zero
+#check @Kk.lowerPhysical_swap_one
+#print axioms Kk.lowerPhysical_swap_one
+#check @Kk.lowerPhysical_split_swap_invariant
+#print axioms Kk.lowerPhysical_split_swap_invariant
+#check @Kk.lowerPhysical_swap_split_age
+#print axioms Kk.lowerPhysical_swap_split_age
+#check @Kk.lowerPhysical_compatible_ordered_split
+#print axioms Kk.lowerPhysical_compatible_ordered_split
+#check @Kk.lowerPhysical_prefixAge_is_age
+#print axioms Kk.lowerPhysical_prefixAge_is_age
+#check @Kk.lowerPhysical_prefixAge_antitone
+#print axioms Kk.lowerPhysical_prefixAge_antitone
+#check @Kk.lowerPhysical_prefixFront_eq_of_extension
+#print axioms Kk.lowerPhysical_prefixFront_eq_of_extension
+#check @Kk.lowerPhysical_prefixAge_eq_of_extension
+#print axioms Kk.lowerPhysical_prefixAge_eq_of_extension
+#check @Kk.lowerPhysical_prefixAge_constant
+#print axioms Kk.lowerPhysical_prefixAge_constant
+#check @Kk.lowerPhysical_prefixAge_cover
+#print axioms Kk.lowerPhysical_prefixAge_cover
+#check @Kk.lowerPhysical_pairCodeReady_left
+#print axioms Kk.lowerPhysical_pairCodeReady_left
+#check @Kk.lowerPhysical_pairCodeReady_right
+#print axioms Kk.lowerPhysical_pairCodeReady_right
+#check @Kk.lowerPhysical_pairCode_erasure
+#print axioms Kk.lowerPhysical_pairCode_erasure
+#check @Kk.lowerPhysical_pairCode_singleton
+#print axioms Kk.lowerPhysical_pairCode_singleton
+#check @Kk.lowerPhysical_pairCode_survivor
+#print axioms Kk.lowerPhysical_pairCode_survivor
+#check @Kk.lowerPhysical_compatible_pair_code
+#print axioms Kk.lowerPhysical_compatible_pair_code
+
+-- Ordinary target record and exact chronological interval words.
+#check @Kk.lowerPhysical_prefixRank_extension
+#print axioms Kk.lowerPhysical_prefixRank_extension
+#check @Kk.lowerPhysical_readRank_extension
+#print axioms Kk.lowerPhysical_readRank_extension
+#check @Kk.lowerPhysical_readAge_is_age
+#print axioms Kk.lowerPhysical_readAge_is_age
+#check @Kk.lowerPhysical_readAge_antitone
+#print axioms Kk.lowerPhysical_readAge_antitone
+#check @Kk.lowerPhysical_readAge_extension
+#print axioms Kk.lowerPhysical_readAge_extension
+#check @Kk.lowerPhysical_readBounds_toAge
+#print axioms Kk.lowerPhysical_readBounds_toAge
+#check @Kk.lowerPhysical_readBounds_extension
+#print axioms Kk.lowerPhysical_readBounds_extension
+#check @Kk.lowerPhysical_visibleEvents_append
+#print axioms Kk.lowerPhysical_visibleEvents_append
+#check @Kk.lowerPhysical_visibleEvents_congr
+#print axioms Kk.lowerPhysical_visibleEvents_congr
+#check @Kk.lowerPhysical_visibleEvents_none
+#print axioms Kk.lowerPhysical_visibleEvents_none
+#check @Kk.lowerPhysical_visibleEvents_one
+#print axioms Kk.lowerPhysical_visibleEvents_one
+#check @Kk.lowerPhysical_unaryEvents_extension
+#print axioms Kk.lowerPhysical_unaryEvents_extension
+#check @Kk.lowerPhysical_pairEvents_extension
+#print axioms Kk.lowerPhysical_pairEvents_extension
+#check @Kk.lowerPhysical_unaryEvents_drop
+#print axioms Kk.lowerPhysical_unaryEvents_drop
+#check @Kk.lowerPhysical_unaryEvents_constant
+#print axioms Kk.lowerPhysical_unaryEvents_constant
+#check @Kk.lowerPhysical_pairEvents_cover
+#print axioms Kk.lowerPhysical_pairEvents_cover
+#check @Kk.lowerPhysical_pairEvents_constant
+#print axioms Kk.lowerPhysical_pairEvents_constant
+#check @Kk.lowerPhysical_compatible_unary_drop
+#print axioms Kk.lowerPhysical_compatible_unary_drop
+#check @Kk.lowerPhysical_compatible_last_code
+#print axioms Kk.lowerPhysical_compatible_last_code
+#check @Kk.lowerPhysical_firstDifference_eq
+#print axioms Kk.lowerPhysical_firstDifference_eq
+#check @Kk.lowerPhysical_traceWord_left
+#print axioms Kk.lowerPhysical_traceWord_left
+#check @Kk.lowerPhysical_traceWord_right
+#print axioms Kk.lowerPhysical_traceWord_right
+#check @Kk.lowerPhysical_historyOfCodes_eq
+#print axioms Kk.lowerPhysical_historyOfCodes_eq
+#check @Kk.NonedgeBRD.lowerPhysical_originalCode_eq
+#print axioms Kk.NonedgeBRD.lowerPhysical_originalCode_eq
+#check @Kk.NonedgeBRD.lowerPhysical_increasing_pair_unique
+#print axioms Kk.NonedgeBRD.lowerPhysical_increasing_pair_unique
+#check @Kk.NonedgeBRD.lowerPhysical_nonedgeRecord_of_codes
+#print axioms Kk.NonedgeBRD.lowerPhysical_nonedgeRecord_of_codes
+
+-- Exact chronological concatenation and complete compatible final unary suffix.
+#check @Kk.lowerPhysical_unaryEvents_join
+#print axioms Kk.lowerPhysical_unaryEvents_join
+#check @Kk.lowerPhysical_pairEvents_join
+#print axioms Kk.lowerPhysical_pairEvents_join
+#check @Kk.lowerPhysical_unaryEvents_constant_interval
+#print axioms Kk.lowerPhysical_unaryEvents_constant_interval
+#check @Kk.lowerPhysical_accepts_done_nil
+#print axioms Kk.lowerPhysical_accepts_done_nil
+#check @Kk.lowerPhysical_realize_afterCode
+#print axioms Kk.lowerPhysical_realize_afterCode
+#check @Kk.lowerPhysical_pair_cover_changed_support
+#print axioms Kk.lowerPhysical_pair_cover_changed_support
+
+-- Complete physical pair-phase induction.
+#check @Kk.lowerPhysical_other_ne
+#print axioms Kk.lowerPhysical_other_ne
+#check @Kk.lowerPhysical_other_zero
+#print axioms Kk.lowerPhysical_other_zero
+#check @Kk.lowerPhysical_other_one
+#print axioms Kk.lowerPhysical_other_one
+#check @Kk.lowerPhysical_two_cases
+#print axioms Kk.lowerPhysical_two_cases
+#check @Kk.LowerPhysicalFinishedPair.wordFrom_join
+#print axioms Kk.LowerPhysicalFinishedPair.wordFrom_join
+#check @Kk.lowerPhysical_realize_pairCode
+#print axioms Kk.lowerPhysical_realize_pairCode
+#check @Kk.lowerPhysical_realize_pair
+#print axioms Kk.lowerPhysical_realize_pair
+
+-- Complete ordinary nonedge realization and exact big Ramsey degree.
+#check @Kk.LowerPhysicalFinishedPair.splitAt_of_post
+#print axioms Kk.LowerPhysicalFinishedPair.splitAt_of_post
+#check @Kk.LowerPhysicalFinishedPair.splitAt_first_lt
+#print axioms Kk.LowerPhysicalFinishedPair.splitAt_first_lt
+#check @Kk.LowerPhysicalFinishedPair.traceFrom_zero_eq_reader
+#print axioms Kk.LowerPhysicalFinishedPair.traceFrom_zero_eq_reader
+#check @Kk.lowerPhysical_realize_split
+#print axioms Kk.lowerPhysical_realize_split
+#check @Kk.lowerPhysical_realize_beforeSplit
+#print axioms Kk.lowerPhysical_realize_beforeSplit
+#check @Kk.lowerPhysical_realize_history
+#print axioms Kk.lowerPhysical_realize_history
+#check @Kk.NonedgeBRD.lowerPhysical_historiesOccur_constructed
+#print axioms Kk.NonedgeBRD.lowerPhysical_historiesOccur_constructed
+#check @Kk.NonedgeBRD.lowerPhysical_unavoidable24_constructed
+#print axioms Kk.NonedgeBRD.lowerPhysical_unavoidable24_constructed
+#check @Kk.NonedgeBRD.degreeEq24_constructed_of_successor_diaries
+#print axioms Kk.NonedgeBRD.degreeEq24_constructed_of_successor_diaries
+#check @Kk.NonedgeBRD.degreeEq24_of_successor_diaries
+#print axioms Kk.NonedgeBRD.degreeEq24_of_successor_diaries

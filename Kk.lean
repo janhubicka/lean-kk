@@ -549,6 +549,57 @@ import Kk.ResolvedFairActualPalette
 
 import Kk.OneGapInverseSource
 
+import Kk.ResolvedNeutralCap
+
+import Kk.IntegerAgeCoverRestriction
+import Kk.ResolvedEventProjection
+import Kk.NonedgeDiaryBlock
+
+import Kk.ResolvedDiaryRetention
+
+import Kk.ResolvedEventDescriptor
+import Kk.NonedgeLocalTransitions
+
+import Kk.NonedgeUnaryTransitions
+import Kk.NonedgeChronologicalSplit
+import Kk.ResolvedRetainedTable
+import Kk.NonedgeTraceAssembly
+
+import Kk.NonedgePhaseParser
+import Kk.NonedgeNativeParser
+
+import Kk.NonedgeActualHistory
+
+import Kk.NonedgeBlockDecoder
+import Kk.NonedgeActualBlockDescriptor
+import Kk.ResolvedNativeRetention
+
+import Kk.NonedgeVisibility
+
+import Kk.NonedgeWordCoordinates
+
+import Kk.NonedgeDecodedChronology
+
+import Kk.NonedgeNativeGeometry
+
+import Kk.NonedgeWordRealization
+import Kk.NonedgeActualWord
+import Kk.NonedgeHistorySources
+
+import Kk.NonedgeSharpPalette
+import Kk.NonedgeSharpUpper
+
+import Kk.NonedgeLowerCoverThreshold
+
+import Kk.NonedgeLowerCompatibleCover
+import Kk.NonedgeLowerJointCover
+import Kk.NonedgeLowerSplit
+import Kk.NonedgeLowerChronology
+import Kk.NonedgeLowerRecord
+import Kk.NonedgeLowerSuffix
+import Kk.NonedgeLowerPair
+import Kk.NonedgeLowerComplete
+
 /-!
 The counting project imports the verified successor-tree library.
 No local replacement of the Ramsey theorem is assumed.
