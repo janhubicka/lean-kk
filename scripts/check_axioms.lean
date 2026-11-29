@@ -4278,3 +4278,47 @@ import Kk
 #print axioms Kk.NonedgeBRD.degreeEq24_constructed_of_successor_diaries
 #check @Kk.NonedgeBRD.degreeEq24_of_successor_diaries
 #print axioms Kk.NonedgeBRD.degreeEq24_of_successor_diaries
+
+-- Exact independent-set finite-machine certificate (not yet the BRD bridge).
+#check @Kk.independentSmallClip_strict
+#print axioms Kk.independentSmallClip_strict
+#check @Kk.independentSmall_lower_below_clip
+#print axioms Kk.independentSmall_lower_below_clip
+#check @Kk.independentSmall_cover_iff_maximal_clip
+#print axioms Kk.independentSmall_cover_iff_maximal_clip
+#check @Kk.IndependentSmall.nil_mem_histories
+#print axioms Kk.IndependentSmall.nil_mem_histories
+#check @Kk.IndependentSmall.cons_mem_histories
+#print axioms Kk.IndependentSmall.cons_mem_histories
+#check @Kk.IndependentSmall.mem_histories_iff
+#print axioms Kk.IndependentSmall.mem_histories_iff
+#check @Kk.IndependentSmall.countFuel_eq_card
+#print axioms Kk.IndependentSmall.countFuel_eq_card
+#check @Kk.IndependentSmall.measure_pos_of_not_terminal
+#print axioms Kk.IndependentSmall.measure_pos_of_not_terminal
+#check @Kk.IndependentSmall.countFuel_eq_lookup
+#print axioms Kk.IndependentSmall.countFuel_eq_lookup
+#check @Kk.IndependentSmall.accepts_length_le_measure
+#print axioms Kk.IndependentSmall.accepts_length_le_measure
+#check @Kk.IndependentSmall.mem_histories_measure_iff
+#print axioms Kk.IndependentSmall.mem_histories_measure_iff
+#check @Kk.IndependentSmall.history_card_eq_lookup
+#print axioms Kk.IndependentSmall.history_card_eq_lookup
+#check @Kk.IndependentSmall.tripleCertificate_good
+#print axioms Kk.IndependentSmall.tripleCertificate_good
+#check @Kk.IndependentSmall.initial1_in_certificate
+#print axioms Kk.IndependentSmall.initial1_in_certificate
+#check @Kk.IndependentSmall.initial2_in_certificate
+#print axioms Kk.IndependentSmall.initial2_in_certificate
+#check @Kk.IndependentSmall.initial3_in_certificate
+#print axioms Kk.IndependentSmall.initial3_in_certificate
+#check @Kk.IndependentSmall.independent1_history_card
+#print axioms Kk.IndependentSmall.independent1_history_card
+#check @Kk.IndependentSmall.independent2_history_card
+#print axioms Kk.IndependentSmall.independent2_history_card
+#check @Kk.IndependentSmall.independent3_history_card
+#print axioms Kk.IndependentSmall.independent3_history_card
+#check @Kk.IndependentSmall.independent3_split_subtotals
+#print axioms Kk.IndependentSmall.independent3_split_subtotals
+#check @Kk.IndependentSmall.independent2_split_subtotals
+#print axioms Kk.IndependentSmall.independent2_split_subtotals
