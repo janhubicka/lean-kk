@@ -4226,3 +4226,17 @@ import Kk
 #print axioms Kk.NonedgeBRD.lowerPhysical_increasing_pair_unique
 #check @Kk.NonedgeBRD.lowerPhysical_nonedgeRecord_of_codes
 #print axioms Kk.NonedgeBRD.lowerPhysical_nonedgeRecord_of_codes
+
+-- Exact chronological concatenation and complete compatible final unary suffix.
+#check @Kk.lowerPhysical_unaryEvents_join
+#print axioms Kk.lowerPhysical_unaryEvents_join
+#check @Kk.lowerPhysical_pairEvents_join
+#print axioms Kk.lowerPhysical_pairEvents_join
+#check @Kk.lowerPhysical_unaryEvents_constant_interval
+#print axioms Kk.lowerPhysical_unaryEvents_constant_interval
+#check @Kk.lowerPhysical_accepts_done_nil
+#print axioms Kk.lowerPhysical_accepts_done_nil
+#check @Kk.lowerPhysical_realize_afterCode
+#print axioms Kk.lowerPhysical_realize_afterCode
+#check @Kk.lowerPhysical_pair_cover_changed_support
+#print axioms Kk.lowerPhysical_pair_cover_changed_support

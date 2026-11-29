@@ -364,7 +364,7 @@ theorem lowerPhysical_compatible_last_code
     k4_actual_target_code_prefix_of_actual_fibre Esrc Etgt hAvoid e v x hF
       (hRank.trans hR)
   have hp := hPastX past (Finset.mem_singleton_self past)
-  have hE : Etgt (e past) y.level = false := by rw [hY]; exact hp.2.2.1
+  have hE : Etgt (e past) y.level = false := by rw [hY]; exact hp.2.2.2.1
   exact ⟨x,y,hUX,hVY,hF.1,hYC,hY,by rw [hY]; exact hCut,hp.1,hp.2.1,hE,hYR,
     lowerPhysical_unaryEvents_constant v y hVY ((hRank.trans hR).trans hYR.symm)⟩
 

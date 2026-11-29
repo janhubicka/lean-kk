@@ -211,24 +211,14 @@ instance (p : Bounds) (j : Fin 2) : Decidable (lowerPhysical_pairCodeReady p j) 
 theorem lowerPhysical_pairCodeReady_left (p : Bounds) (r : Rank)
     (h : next (.pair p) .codeLeft = some (.afterCode r)) :
     lowerPhysical_pairCodeReady p 0 ∧ r = p.2.1 := by
-  unfold next at h
-  split at h
-  · rename_i hp
-    have he := Option.some.inj h
-    cases he
-    exact ⟨by simpa [lowerPhysical_pairCodeReady] using hp,rfl⟩
-  · contradiction
+  revert p r
+  decide
 
 theorem lowerPhysical_pairCodeReady_right (p : Bounds) (r : Rank)
     (h : next (.pair p) .codeRight = some (.afterCode r)) :
     lowerPhysical_pairCodeReady p 1 ∧ r = p.1 := by
-  unfold next at h
-  split at h
-  · rename_i hp
-    have he := Option.some.inj h
-    cases he
-    exact ⟨by simpa [lowerPhysical_pairCodeReady] using hp,rfl⟩
-  · contradiction
+  revert p r
+  decide
 
 /-- The entire legal erasure equation follows from the finite
 code predicate, not an extra premise about the mixed support. -/
