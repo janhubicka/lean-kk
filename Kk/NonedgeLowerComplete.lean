@@ -190,7 +190,7 @@ theorem lowerPhysical_realize_beforeSplit
               hLV.trans hVs,hSplit,?_⟩
             unfold LowerPhysicalFinishedPair.traceFrom at hWord ⊢
             rw [hLen,lowerPhysical_visibleEvents_append,hIdx,hEarlier]
-            simpa only [List.append_assoc,List.singleton_append,hWord]
+            exact congrArg (List.cons (.lowerOne q)) hWord
           · simp [Accepts,next,hs] at hAccept
       | split =>
           have hTail : Accepts (.pair (splitProfile r)) es := by
@@ -251,7 +251,8 @@ theorem lowerPhysical_historiesOccur_constructed :
     (normalized_avoidance_iff_cliqueFree G 4 (by decide)).mpr constructedHenson4_cliqueFree
   have hInduced : ∀ a b, a ≠ b → E a b = E (f a) (f b) := by
     intro a b _
-    simp [E,boolAdj,f.map_adj_iff]
+    change boolAdj constructedHenson4 a b = boolAdj constructedHenson4 (f a) (f b)
+    simp only [boolAdj,f.map_adj_iff]
   obtain ⟨R,hWord⟩ := lowerPhysical_realize_history E E hAvoid
     constructedHenson4_leftDense hAvoid f f.injective hInduced history
   let a := (R.src R.first).level
@@ -270,6 +271,7 @@ theorem lowerPhysical_historiesOccur_constructed :
     change ({a,b} : Finset Nat).map f.toEmbedding = _
     rw [R.imageLevel R.first,R.imageLevel (lowerPhysical_other R.first)]
     simp [a,b]
+  change lowerPhysical_nonedgeRecord G constructedHenson4_cliqueFree (NonedgeCopy.map f A) = history
   rw [lowerPhysical_nonedgeRecord_of_codes G constructedHenson4_cliqueFree
     (NonedgeCopy.map f A) (R.tgt R.first) (R.tgt (lowerPhysical_other R.first))
     R.targetLt (R.tgtCoding R.first) (R.tgtCoding (lowerPhysical_other R.first)) hPair]

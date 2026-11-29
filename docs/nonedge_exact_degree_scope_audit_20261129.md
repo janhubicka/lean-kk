@@ -36,3 +36,13 @@ A focused static inspection of the history-count, upper, chronology, record, suf
 Require a successful exact-head integrated build, all 1,890 expected standard-only transitive-axiom reports, source coverage, and confirmation of the exact checked tree before merging and promoting a nonedge-degree validation marker. The frozen black main manuscript is unchanged. Even a successful nonedge gate will not establish the full general K_ell diary characterization or the independent three-vertex count; those remain separate validation targets.
 
 This note is a source-level mathematical/scope audit of the candidate proof. The final lower-bound composition is not yet certified by the kernel. Do not mark the exact degree as verified until the exact-head checks establish it.
+
+## Final composition repair after f04fa89
+
+The completed [root run 46210199275](https://github.com/janhubicka/lean-kk/actions/runs/46210199275) at f04fa89a50ee187eb19e0af88b098ad665270528 successfully compiled NonedgeLowerPair, in addition to NonedgeLowerRecord, NonedgeLowerSuffix, the entire earlier actual geometric construction, and NonedgeSharpUpper. The only reported compiler errors are three local elaboration failures in NonedgeLowerComplete. They are repaired as follows:
+
+- Line 193: the induction step has exactly the old accepted suffix prefixed by one event. Rather than normalize the two list append expressions with different simp normal forms, apply congrArg (List.cons (.lowerOne q)) to the actual induction equality. The two lists are definitionally equal to the original concatenations because append recurses on its left argument.
+- Line 254: explicitly change the Boolean adjacency identity to the same constructedHenson4 graph at both endpoints, then use the induced embedding's map_adj_iff. The previous simp left a definitional equality between the local graph alias and the actual graph.
+- Line 273: beta-reduce the surjectivity witness goal explicitly to lowerPhysical_nonedgeRecord G ... (NonedgeCopy.map f A) = history before invoking the checked reader identity.
+
+No theorem statement, record, numerical count, geometric construction or assumption changes. All fifteen predecessor workflows have finished before the single update. Source coverage passed. The final strict transitive-axiom audit is still pending; this is not yet a certified equality. No frozen main manuscript edits or promoted markers.
