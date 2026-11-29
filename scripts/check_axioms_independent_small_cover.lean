@@ -1,0 +1,5 @@
+import Kk.IndependentSmallCoverSearch
+
+#print axioms Kk.independentSmallClip_strict
+#print axioms Kk.independentSmall_lower_below_clip
+#print axioms Kk.independentSmall_cover_iff_maximal_clip
