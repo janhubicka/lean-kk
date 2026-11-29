@@ -154,15 +154,18 @@ theorem cons_mem_histories (n : Nat) (s : State) (a : Step) (es : List Step) :
       ¬ Terminal s ∧ a ∈ outgoing s ∧ es ∈ histories n a.next := by
   by_cases h : Terminal s
   · simp [histories,h]
-  · simp only [histories,if_neg h,not_false_eq_true,true_and,Finset.mem_biUnion,
-      Finset.mem_image,List.cons.injEq]
+  · rw [histories,if_neg h]
     constructor
-    · rintro ⟨b,hb,z,hz,hba,hze⟩
+    · intro he
+      obtain ⟨b,hb,hmem⟩ := Finset.mem_biUnion.mp he
+      obtain ⟨z,hz,hEq⟩ := Finset.mem_image.mp hmem
+      have hbEq := (List.cons.inj hEq).1
+      have hzEq := (List.cons.inj hEq).2
       subst b
       subst z
-      exact ⟨hb,hz⟩
-    · rintro ⟨ha,hes⟩
-      exact ⟨a,ha,es,hes,rfl,rfl⟩
+      exact ⟨h,hb,hz⟩
+    · rintro ⟨_,ha,hes⟩
+      exact Finset.mem_biUnion.mpr ⟨a,ha,Finset.mem_image.mpr ⟨es,hes,rfl⟩⟩
 
 theorem mem_histories_iff (n : Nat) (s : State) (es : List Step) :
     es ∈ histories n s ↔ Accepts s es ∧ es.length ≤ n := by
@@ -279,10 +282,9 @@ def historyFintype (cert : Certificate) (hc : Good cert)
 theorem history_card_eq_lookup (cert : Certificate) (hc : Good cert)
     (s : State) (hs : s ∈ states cert) :
     @Fintype.card (History s) (historyFintype cert hc s hs) = lookup cert s := by
-  change @Fintype.card (History s)
-    (Fintype.ofFinset (histories (measure s) s) (mem_histories_measure_iff cert hc s hs)) = _
-  rw [Fintype.card_ofFinset]
-  exact (countFuel_eq_card (measure s) s).symm.trans
-    (countFuel_eq_lookup cert hc (measure s) s hs le_rfl)
+  exact (Fintype.card_ofFinset (histories (measure s) s)
+    (mem_histories_measure_iff cert hc s hs)).trans
+      ((countFuel_eq_card (measure s) s).symm.trans
+        (countFuel_eq_lookup cert hc (measure s) s hs le_rfl))
 
 end Kk.IndependentSmall
