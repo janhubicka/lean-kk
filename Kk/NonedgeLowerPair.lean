@@ -106,7 +106,7 @@ theorem lowerPhysical_realize_pairCode
     · rw [hXo]; exact hUW.trans hWZ
   have hPY (i : Fin 2) : pre i ≤ Y i := by
     rcases lowerPhysical_two_cases i j with rfl | rfl
-    · rw [hYj]; exact le_refl _
+    · rw [hYj]
     · rw [hYo]; exact hPL.trans hTY
   have hVY (i : Fin 2) : v i ≤ Y i := (hP i).2.trans (hPY i)
   let R : LowerPhysicalFinishedPair Esrc Etgt e :=
