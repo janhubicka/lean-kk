@@ -217,7 +217,7 @@ def RowGood (cert : Certificate) (s : State) : Prop :=
   Legal s ∧
   (lookup cert s = if Terminal s then 1 else
     (outgoing s).sum (fun a => lookup cert a.next)) ∧
-  ∀ a ∈ outgoing s, a.next ∈ states cert ∧ measure a.next < measure s
+  ∀ a ∈ outgoingList s, a.next ∈ states cert ∧ measure a.next < measure s
 
 instance (cert : Certificate) (s : State) : Decidable (RowGood cert s) := by
   unfold RowGood
@@ -252,7 +252,7 @@ theorem countFuel_eq_lookup (cert : Certificate) (hc : Good cert)
       · rw [countFuel,if_neg ht,hr.2.1,if_neg ht]
         apply Finset.sum_congr rfl
         intro a ha
-        obtain ⟨haS,haM⟩ := hr.2.2 a ha
+        obtain ⟨haS,haM⟩ := hr.2.2 a (by simpa only [outgoing,List.mem_toFinset] using ha)
         exact ih a.next haS (by omega)
 
 theorem accepts_length_le_measure (cert : Certificate) (hc : Good cert)
@@ -262,7 +262,7 @@ theorem accepts_length_le_measure (cert : Certificate) (hc : Good cert)
   | nil => simp
   | cons a es ih =>
       have hh : ¬ Terminal s ∧ a ∈ outgoing s ∧ Accepts a.next es := h
-      obtain ⟨haS,haM⟩ := (hc s hs).2.2 a hh.2.1
+      obtain ⟨haS,haM⟩ := (hc s hs).2.2 a (by simpa only [outgoing,List.mem_toFinset] using hh.2.1)
       have hlen := ih a.next haS hh.2.2
       simp only [List.length_cons]
       omega

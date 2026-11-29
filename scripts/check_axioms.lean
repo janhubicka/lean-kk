@@ -4322,3 +4322,45 @@ import Kk
 #print axioms Kk.IndependentSmall.independent3_split_subtotals
 #check @Kk.IndependentSmall.independent2_split_subtotals
 #print axioms Kk.IndependentSmall.independent2_split_subtotals
+
+-- Actual integer-age dictionary for independent-small computation.
+#check @Kk.IndependentSmall.supportMask_image
+#print axioms Kk.IndependentSmall.supportMask_image
+#check @Kk.IndependentSmall.supportMask_injective
+#print axioms Kk.IndependentSmall.supportMask_injective
+#check @Kk.IndependentSmall.encodeWeight_image
+#print axioms Kk.IndependentSmall.encodeWeight_image
+#check @Kk.IndependentSmall.mass_encodeWeight
+#print axioms Kk.IndependentSmall.mass_encodeWeight
+#check @Kk.IndependentSmall.supportMask_mem
+#print axioms Kk.IndependentSmall.supportMask_mem
+#check @Kk.IndependentSmall.supportMask_surj
+#print axioms Kk.IndependentSmall.supportMask_surj
+#check @Kk.IndependentSmall.encodeWeight_mem
+#print axioms Kk.IndependentSmall.encodeWeight_mem
+#check @Kk.IndependentSmall.encodeWeight_surj
+#print axioms Kk.IndependentSmall.encodeWeight_surj
+#check @Kk.IndependentSmall.feasible_encodeWeight_iff
+#print axioms Kk.IndependentSmall.feasible_encodeWeight_iff
+#check @Kk.IndependentSmall.maxList_le_iff
+#print axioms Kk.IndependentSmall.maxList_le_iff
+#check @Kk.IndependentSmall.canonicalValue_eq
+#print axioms Kk.IndependentSmall.canonicalValue_eq
+#check @Kk.IndependentSmall.capacity_map_masks
+#print axioms Kk.IndependentSmall.capacity_map_masks
+#check @Kk.IndependentSmall.canonical_length
+#print axioms Kk.IndependentSmall.canonical_length
+#check @Kk.IndependentSmall.readAge_canonical
+#print axioms Kk.IndependentSmall.readAge_canonical
+#check @Kk.IndependentSmall.readAge_injective_of_length
+#print axioms Kk.IndependentSmall.readAge_injective_of_length
+#check @Kk.IndependentSmall.encodeAge_length
+#print axioms Kk.IndependentSmall.encodeAge_length
+#check @Kk.IndependentSmall.readAge_encodeAge
+#print axioms Kk.IndependentSmall.readAge_encodeAge
+#check @Kk.IndependentSmall.readAge_bounds
+#print axioms Kk.IndependentSmall.readAge_bounds
+#check @Kk.IndependentSmall.readAge_isAge_iff
+#print axioms Kk.IndependentSmall.readAge_isAge_iff
+#check @Kk.IndependentSmall.legal_readAge
+#print axioms Kk.IndependentSmall.legal_readAge

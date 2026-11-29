@@ -601,6 +601,7 @@ import Kk.NonedgeLowerPair
 import Kk.NonedgeLowerComplete
 import Kk.IndependentSmallCoverSearch
 import Kk.IndependentSmallCertificate
+import Kk.IndependentSmallAgeDictionary
 
 /-!
 The counting project imports the verified successor-tree library.
