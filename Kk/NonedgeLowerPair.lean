@@ -170,8 +170,7 @@ theorem lowerPhysical_realize_pairCode
     [lowerPhysical_codeEvent j] ++
     visibleEvents (lowerPhysical_unaryEvent y) (e x.level+1) (y.level-(e x.level+1)) ++
     [.codeLast] = _
-  rw [hPair,List.nil_append,List.append_assoc,hWord]
-  rfl
+  rw [hPair,List.nil_append,List.append_assoc,hWord] <;> rfl
 
 /-- Complete pair-phase induction for every accepted continuation,
 using only actual compatible fronts, not a supplied realization. -/
@@ -216,8 +215,7 @@ theorem lowerPhysical_realize_pair
               (fun i => (hV i).2.1) p q hc hVS hVS'
             refine ⟨R,fun i => (hU i).2.trans (hUR i),
               fun i => (hV i).2.1.trans (hVR i),?_⟩
-            rw [R.wordFrom_join V hVR mt H hCut (fun i => (hV i).1),hInterval,hWord]
-            rfl
+            rw [R.wordFrom_join V hVR mt H hCut (fun i => (hV i).1),hInterval,hWord] <;> rfl
           · simp [Accepts,next,hc] at hAccept
       | codeLeft =>
           by_cases hCode : IsProfile p ∧ leftCapacity p = 1 ∧

@@ -4256,3 +4256,25 @@ import Kk
 #print axioms Kk.lowerPhysical_realize_pairCode
 #check @Kk.lowerPhysical_realize_pair
 #print axioms Kk.lowerPhysical_realize_pair
+
+-- Complete ordinary nonedge realization and exact big Ramsey degree.
+#check @Kk.LowerPhysicalFinishedPair.splitAt_of_post
+#print axioms Kk.LowerPhysicalFinishedPair.splitAt_of_post
+#check @Kk.LowerPhysicalFinishedPair.splitAt_first_lt
+#print axioms Kk.LowerPhysicalFinishedPair.splitAt_first_lt
+#check @Kk.LowerPhysicalFinishedPair.traceFrom_zero_eq_reader
+#print axioms Kk.LowerPhysicalFinishedPair.traceFrom_zero_eq_reader
+#check @Kk.lowerPhysical_realize_split
+#print axioms Kk.lowerPhysical_realize_split
+#check @Kk.lowerPhysical_realize_beforeSplit
+#print axioms Kk.lowerPhysical_realize_beforeSplit
+#check @Kk.lowerPhysical_realize_history
+#print axioms Kk.lowerPhysical_realize_history
+#check @Kk.NonedgeBRD.lowerPhysical_historiesOccur_constructed
+#print axioms Kk.NonedgeBRD.lowerPhysical_historiesOccur_constructed
+#check @Kk.NonedgeBRD.lowerPhysical_unavoidable24_constructed
+#print axioms Kk.NonedgeBRD.lowerPhysical_unavoidable24_constructed
+#check @Kk.NonedgeBRD.degreeEq24_constructed_of_successor_diaries
+#print axioms Kk.NonedgeBRD.degreeEq24_constructed_of_successor_diaries
+#check @Kk.NonedgeBRD.degreeEq24_of_successor_diaries
+#print axioms Kk.NonedgeBRD.degreeEq24_of_successor_diaries

@@ -118,8 +118,7 @@ theorem lowerPhysical_realize_afterCode
             refine ⟨x,y,hU.trans hUX,hV.trans hVY,hXC,hYC,hY,hPastX,hAfter,
               hEsrc,hEtgt,hYR,?_⟩
             rw [lowerPhysical_unaryEvents_join V y hVY v.level hV.1,
-              hWord,List.append_assoc,hSuffix]
-            rfl
+              hWord,List.append_assoc,hSuffix] <;> rfl
           · simp [Accepts,next,hs] at hAccept
       | codeLast =>
           by_cases hs : capacity r = 1
@@ -131,8 +130,7 @@ theorem lowerPhysical_realize_afterCode
               lowerPhysical_compatible_last_code (e past) Esrc Etgt hAvoid e he hInduced
                 u v hZero hRank hLarge past (fun _ => hPast)
             refine ⟨x,y,hUX,hVY,hXC,hYC,hY,hPastX,hAfter,hEsrc,hEtgt,hYR,?_⟩
-            rw [hEmpty,hNil]
-            rfl
+            rw [hEmpty,hNil] <;> rfl
           · simp [Accepts,next,hs] at hAccept
       | lowerPair q => simp [Accepts,next] at hAccept
       | split => simp [Accepts,next] at hAccept
