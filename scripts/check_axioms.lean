@@ -4136,3 +4136,39 @@ import Kk
 #print axioms Kk.lowerPhysical_rank_two_not_lex_later
 #check @Kk.lowerPhysical_target_split_geometry
 #print axioms Kk.lowerPhysical_target_split_geometry
+
+-- Ordered split, genuine chronological prefixes and legal actual pair code.
+#check @Kk.lowerPhysical_swap_zero
+#print axioms Kk.lowerPhysical_swap_zero
+#check @Kk.lowerPhysical_swap_one
+#print axioms Kk.lowerPhysical_swap_one
+#check @Kk.lowerPhysical_split_swap_invariant
+#print axioms Kk.lowerPhysical_split_swap_invariant
+#check @Kk.lowerPhysical_swap_split_age
+#print axioms Kk.lowerPhysical_swap_split_age
+#check @Kk.lowerPhysical_compatible_ordered_split
+#print axioms Kk.lowerPhysical_compatible_ordered_split
+#check @Kk.lowerPhysical_prefixAge_is_age
+#print axioms Kk.lowerPhysical_prefixAge_is_age
+#check @Kk.lowerPhysical_prefixAge_antitone
+#print axioms Kk.lowerPhysical_prefixAge_antitone
+#check @Kk.lowerPhysical_prefixFront_eq_of_extension
+#print axioms Kk.lowerPhysical_prefixFront_eq_of_extension
+#check @Kk.lowerPhysical_prefixAge_eq_of_extension
+#print axioms Kk.lowerPhysical_prefixAge_eq_of_extension
+#check @Kk.lowerPhysical_prefixAge_constant
+#print axioms Kk.lowerPhysical_prefixAge_constant
+#check @Kk.lowerPhysical_prefixAge_cover
+#print axioms Kk.lowerPhysical_prefixAge_cover
+#check @Kk.lowerPhysical_pairCodeReady_left
+#print axioms Kk.lowerPhysical_pairCodeReady_left
+#check @Kk.lowerPhysical_pairCodeReady_right
+#print axioms Kk.lowerPhysical_pairCodeReady_right
+#check @Kk.lowerPhysical_pairCode_erasure
+#print axioms Kk.lowerPhysical_pairCode_erasure
+#check @Kk.lowerPhysical_pairCode_singleton
+#print axioms Kk.lowerPhysical_pairCode_singleton
+#check @Kk.lowerPhysical_pairCode_survivor
+#print axioms Kk.lowerPhysical_pairCode_survivor
+#check @Kk.lowerPhysical_compatible_pair_code
+#print axioms Kk.lowerPhysical_compatible_pair_code

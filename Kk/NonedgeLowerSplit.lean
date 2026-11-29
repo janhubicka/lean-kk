@@ -228,7 +228,9 @@ theorem lowerPhysical_compatible_split
       exact (congrArg (fun x : HensonOneType 4 Esrc => x.neighbours) h).symm
     · exfalso
       apply hne
-      exact congrArg (fun x : HensonOneType 4 Esrc => x.neighbours) h
+      change z = a at h
+      have hh := congrArg (fun x : HensonOneType 4 Esrc => x.neighbours) h
+      exact hh
     · rfl
   have hRanks (i : Fin 2) : rank (V0 i) = rank (U0 i) := by
     fin_cases i
@@ -357,9 +359,11 @@ theorem lowerPhysical_target_split_geometry
     (rank_restrictPrefix_eq_of_endpoint_eq v (w 0) (hExt 0)
       (hRank.trans hLeft.symm) (p+1) (by omega) (hLe 0)).trans hLeft
   have hRR : rank (post 1) = min r.val 1 := by
-    have h1 := rank_antitone (hPostExt 1)
-    have h2 := rank_antitone (hPostTo 1)
+    have h1 : rank (post 1) ≤ rank v := rank_antitone (hPostExt 1)
+    have h2 : rank (w 1) ≤ rank (post 1) := rank_antitone (hPostTo 1)
     have h3 := lowerPhysical_rank_le_one_of_mem (post 1) p hPos
+    rw [hRank] at h1
+    rw [hRight] at h2
     omega
   have hSub : (post 0).neighbours ⊆ (post 1).neighbours := by
     intro x hx
