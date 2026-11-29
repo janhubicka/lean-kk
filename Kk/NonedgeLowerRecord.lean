@@ -217,7 +217,8 @@ theorem lowerPhysical_unaryEvents_drop {E : Nat → Nat → Bool}
       have hh : prefixRank w c = prefixRank w (c+1) :=
         congrArg (fun z : Rank => z.val) he
       omega
-    simp [lowerPhysical_unaryEvent,hNe,hRead]
+    unfold lowerPhysical_unaryEvent
+    rw [if_neg hNe,hRead]
   · intro k hk hlt hne
     have hEq : prefixRank w (k+1) = prefixRank w k := by
       by_contra hn
@@ -276,7 +277,8 @@ theorem lowerPhysical_pairEvents_cover {E : Nat → Nat → Bool}
       rw [lowerPhysical_readBounds_toAge,lowerPhysical_readBounds_toAge,
         hBefore,hAfter] at h
       exact hCover.strict h.symm
-    simp [lowerPhysical_pairEvent,hNe,hRead]
+    unfold lowerPhysical_pairEvent
+    rw [if_neg hNe,hRead]
   · intro k hk hlt hne
     have hEq : lowerPhysical_readAge w (k+1) = lowerPhysical_readAge w k := by
       by_contra hn
@@ -432,6 +434,8 @@ theorem lowerPhysical_traceWord_right {E : Nat → Nat → Bool}
     (fun h => h0 (h.mp h1))
   simp [lowerPhysical_traceWord,hs,h1]
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 def lowerPhysical_defaultHistory : History :=
   ⟨[.lowerOne 1,.lowerOne 0,.split,.codeLeft,.codeLast],
     (mem_nonedgeHistories_iff _).mp (by decide)⟩
@@ -448,8 +452,9 @@ theorem lowerPhysical_historyOfCodes_eq {E : Nat → Nat → Bool}
     lowerPhysical_historyOfCodes a b = history := by
   classical
   have hAccept : Accepts initialState (lowerPhysical_traceWord a b) := by rw [h]; exact history.property
-  apply Subtype.ext
-  simp [lowerPhysical_historyOfCodes,hAccept,h]
+  unfold lowerPhysical_historyOfCodes
+  rw [dif_pos hAccept]
+  exact Subtype.ext h
 
 end Kk
 

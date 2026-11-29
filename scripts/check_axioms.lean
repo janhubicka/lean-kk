@@ -4240,3 +4240,19 @@ import Kk
 #print axioms Kk.lowerPhysical_realize_afterCode
 #check @Kk.lowerPhysical_pair_cover_changed_support
 #print axioms Kk.lowerPhysical_pair_cover_changed_support
+
+-- Complete physical pair-phase induction.
+#check @Kk.lowerPhysical_other_ne
+#print axioms Kk.lowerPhysical_other_ne
+#check @Kk.lowerPhysical_other_zero
+#print axioms Kk.lowerPhysical_other_zero
+#check @Kk.lowerPhysical_other_one
+#print axioms Kk.lowerPhysical_other_one
+#check @Kk.lowerPhysical_two_cases
+#print axioms Kk.lowerPhysical_two_cases
+#check @Kk.LowerPhysicalFinishedPair.wordFrom_join
+#print axioms Kk.LowerPhysicalFinishedPair.wordFrom_join
+#check @Kk.lowerPhysical_realize_pairCode
+#print axioms Kk.lowerPhysical_realize_pairCode
+#check @Kk.lowerPhysical_realize_pair
+#print axioms Kk.lowerPhysical_realize_pair
