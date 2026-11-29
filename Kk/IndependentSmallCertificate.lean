@@ -184,46 +184,74 @@ def tripleCertificate : Certificate :=
   rows13
 
 private theorem rows0_good : ∀ s ∈ states rows0, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows0).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows1_good : ∀ s ∈ states rows1, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows1).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows2_good : ∀ s ∈ states rows2, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows2).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows3_good : ∀ s ∈ states rows3, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows3).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows4_good : ∀ s ∈ states rows4, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows4).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows5_good : ∀ s ∈ states rows5, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows5).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows6_good : ∀ s ∈ states rows6, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows6).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows7_good : ∀ s ∈ states rows7, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows7).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows8_good : ∀ s ∈ states rows8, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows8).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows9_good : ∀ s ∈ states rows9, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows9).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows10_good : ∀ s ∈ states rows10, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows10).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows11_good : ∀ s ∈ states rows11, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows11).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows12_good : ∀ s ∈ states rows12, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows12).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 private theorem rows13_good : ∀ s ∈ states rows13, RowGood tripleCertificate s := by
-  decide
+  have hc : (states rows13).all (rowCheck tripleCertificate) = true := by decide
+  intro s hs
+  exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
 /-- The finite certificate is closed and satisfies the exact recurrence.
 The chunks keep the kernel proof independent of one huge reduction. -/

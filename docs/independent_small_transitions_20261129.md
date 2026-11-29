@@ -64,3 +64,50 @@ kernel check. In particular the three-sort infinite BRD is not yet
 proved. The prior exact nonedge result is unchanged. No manuscript
 marker is promoted. The full counting certificate is retained and
 must pass again after the well-shaped table implementation refinements.
+
+## Exact predecessor CI and explicit Boolean checker
+
+The completed root run 46305487854 at 6c581c8 repeated the RowGood
+Decidable synthesis failure even after replacing the finset quantifier
+by a bounded list quantifier. No other source error was reported; the
+dependent dictionary and certificate were not successfully checked.
+The replacement rowCheck computes each of the three conditions
+separately, with a literal Boolean all over outgoingList. The theorem
+rowCheck_iff connects it to the exact original mathematical RowGood
+predicate (which is unchanged). Each of the fourteen certificate chunks
+now checks an explicit Boolean all and transfers its result by this
+proved equivalence. No classical decidability or native_decide is used
+for the computation. The numeric recurrence and closed certificate
+are unchanged. Also use classical locally only in the proof comparing
+the computational maximum with the repository's noncomputable finite
+supremum. This is not a classical decision procedure for the counter.
+
+## Arbitrary-position split geometry: next mathematical step
+
+Duplicate just the chosen source parent, refine one daughter privately,
+and zero-pad every other source sort. At nonmaximal parent rank use an
+isolated same-rank extension; at maximal rank use the compatible unit
+rank-drop transport. All nonsingleton common old-neighbour pools equal
+their old image-support pools because at least one sort in each such
+support is zero-padded, including a support containing both daughters.
+The only possible raw change is the positive daughter singleton. The
+existing exact free-split restriction and canonicalization pullback
+results therefore identify the full source age. Synchronize the entire
+front with actual target fibres. Swap the two daughter labels together
+in source and target if the true target order requires it; at maximal
+rank the negative branch is forced, while at lower ranks the split
+profile is invariant under exchanging daughters. All other relative
+orders survive because their old target prefixes already separate them.
+
+At the first true target disagreement of the two daughters, keep one
+representative per old parent, choosing the negative daughter. The
+restriction of the final split age to these representatives equals the
+old age, so the old-to-pre-split interval is constant by antitonicity.
+Immediately after the split the full age is at most the pullback of the
+old age with the positive singleton capped at two: any extra positive
+bits on other sorts can only add further constraints. It is at least
+the final split endpoint age by antitonicity. Once the explicit split
+formula is shown canonical, these two comparisons give exactly that
+formula, regardless of the other bits at the target pivot. Thus no
+hidden age changes occur on either side. This is a proposed extension
+of the verified two-terminal argument, not yet a Lean theorem.

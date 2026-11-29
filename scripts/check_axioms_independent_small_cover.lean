@@ -106,3 +106,6 @@ import Kk.IndependentSmallTransitionDictionary
 #print axioms Kk.IndependentSmall.supportMask_positive_singleton_iff
 #check @Kk.IndependentSmall.readAge_splitProfile
 #print axioms Kk.IndependentSmall.readAge_splitProfile
+
+#check @Kk.IndependentSmall.rowCheck_iff
+#print axioms Kk.IndependentSmall.rowCheck_iff

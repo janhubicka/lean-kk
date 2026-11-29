@@ -227,9 +227,22 @@ def RowGood (cert : Certificate) (s : State) : Prop :=
     (outgoing s).sum (fun a => lookup cert a.next)) ∧
   ∀ a ∈ outgoingList s, a.next ∈ states cert ∧ measure a.next < measure s
 
-instance (cert : Certificate) (s : State) : Decidable (RowGood cert s) := by
-  unfold RowGood
-  infer_instance
+/-- The certificate checker is explicitly computable; its correctness
+does not depend on typeclass inference finding a decision procedure
+for an entire bounded quantified proposition. -/
+def rowCheck (cert : Certificate) (s : State) : Bool :=
+  decide (Legal s) &&
+    (decide (lookup cert s = if Terminal s then 1 else
+      (outgoing s).sum (fun a => lookup cert a.next)) &&
+      (outgoingList s).all (fun a =>
+        decide (a.next ∈ states cert) && decide (measure a.next < measure s)))
+
+theorem rowCheck_iff (cert : Certificate) (s : State) :
+    rowCheck cert s = true ↔ RowGood cert s := by
+  simp only [rowCheck,RowGood,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true]
+
+instance (cert : Certificate) (s : State) : Decidable (RowGood cert s) :=
+  decidable_of_iff (rowCheck cert s = true) (rowCheck_iff cert s)
 
 def Good (cert : Certificate) : Prop :=
   ∀ s ∈ states cert, RowGood cert s

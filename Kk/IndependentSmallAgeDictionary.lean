@@ -106,12 +106,14 @@ supremum for an arbitrary raw table. -/
 theorem canonicalValue_eq (d : Nat) (hd : d ≤ 3) (p : Profile) (T : Support d) :
     canonicalValue d p (supportMask d T) =
       integerGraphAgeCanonical d 4 (readAge d p) T := by
+  classical
   apply le_antisymm
   · unfold canonicalValue
     rw [maxList_le_iff]
     intro x hx
     obtain ⟨n,hn,rfl⟩ := List.mem_map.mp hx
-    have hnW : n ∈ weights d := (List.mem_filter.mp hn).1
+    have hnW : n ∈ weights d := (List.mem_filter.mp (show n ∈ (weights d).filter
+      (fun w => (masks d).all (fun m => decide (mass d w m ≤ capacity p m))) from hn)).1
     obtain ⟨w,hw⟩ := encodeWeight_surj d hd n hnW
     subst n
     rw [mass_encodeWeight d hd w T]

@@ -116,12 +116,11 @@ theorem mem_covers_iff (d : Nat) (p q : Profile) :
     intro r hr he
     have hAny : (clips d p).any (fun r => profileLT q r) = true :=
       List.any_eq_true.mpr ⟨r,hr,he⟩
-    rw [hAny] at hmax
-    contradiction
+    simpa [hAny] using hmax
   · rintro ⟨hq,hmax⟩
     refine ⟨hq,?_⟩
     cases hAny : (clips d p).any (fun r => profileLT q r)
-    · rfl
+    · simp [hAny]
     · obtain ⟨r,hr,he⟩ := List.any_eq_true.mp hAny
       exact False.elim (hmax r hr he)
 
