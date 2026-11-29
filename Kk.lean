@@ -595,6 +595,7 @@ import Kk.NonedgeLowerCompatibleCover
 import Kk.NonedgeLowerJointCover
 import Kk.NonedgeLowerSplit
 import Kk.NonedgeLowerChronology
+import Kk.NonedgeLowerRecord
 
 /-!
 The counting project imports the verified successor-tree library.

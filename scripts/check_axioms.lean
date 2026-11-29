@@ -4172,3 +4172,57 @@ import Kk
 #print axioms Kk.lowerPhysical_pairCode_survivor
 #check @Kk.lowerPhysical_compatible_pair_code
 #print axioms Kk.lowerPhysical_compatible_pair_code
+
+-- Ordinary target record and exact chronological interval words.
+#check @Kk.lowerPhysical_prefixRank_extension
+#print axioms Kk.lowerPhysical_prefixRank_extension
+#check @Kk.lowerPhysical_readRank_extension
+#print axioms Kk.lowerPhysical_readRank_extension
+#check @Kk.lowerPhysical_readAge_is_age
+#print axioms Kk.lowerPhysical_readAge_is_age
+#check @Kk.lowerPhysical_readAge_antitone
+#print axioms Kk.lowerPhysical_readAge_antitone
+#check @Kk.lowerPhysical_readAge_extension
+#print axioms Kk.lowerPhysical_readAge_extension
+#check @Kk.lowerPhysical_readBounds_toAge
+#print axioms Kk.lowerPhysical_readBounds_toAge
+#check @Kk.lowerPhysical_readBounds_extension
+#print axioms Kk.lowerPhysical_readBounds_extension
+#check @Kk.lowerPhysical_visibleEvents_append
+#print axioms Kk.lowerPhysical_visibleEvents_append
+#check @Kk.lowerPhysical_visibleEvents_congr
+#print axioms Kk.lowerPhysical_visibleEvents_congr
+#check @Kk.lowerPhysical_visibleEvents_none
+#print axioms Kk.lowerPhysical_visibleEvents_none
+#check @Kk.lowerPhysical_visibleEvents_one
+#print axioms Kk.lowerPhysical_visibleEvents_one
+#check @Kk.lowerPhysical_unaryEvents_extension
+#print axioms Kk.lowerPhysical_unaryEvents_extension
+#check @Kk.lowerPhysical_pairEvents_extension
+#print axioms Kk.lowerPhysical_pairEvents_extension
+#check @Kk.lowerPhysical_unaryEvents_drop
+#print axioms Kk.lowerPhysical_unaryEvents_drop
+#check @Kk.lowerPhysical_unaryEvents_constant
+#print axioms Kk.lowerPhysical_unaryEvents_constant
+#check @Kk.lowerPhysical_pairEvents_cover
+#print axioms Kk.lowerPhysical_pairEvents_cover
+#check @Kk.lowerPhysical_pairEvents_constant
+#print axioms Kk.lowerPhysical_pairEvents_constant
+#check @Kk.lowerPhysical_compatible_unary_drop
+#print axioms Kk.lowerPhysical_compatible_unary_drop
+#check @Kk.lowerPhysical_compatible_last_code
+#print axioms Kk.lowerPhysical_compatible_last_code
+#check @Kk.lowerPhysical_firstDifference_eq
+#print axioms Kk.lowerPhysical_firstDifference_eq
+#check @Kk.lowerPhysical_traceWord_left
+#print axioms Kk.lowerPhysical_traceWord_left
+#check @Kk.lowerPhysical_traceWord_right
+#print axioms Kk.lowerPhysical_traceWord_right
+#check @Kk.lowerPhysical_historyOfCodes_eq
+#print axioms Kk.lowerPhysical_historyOfCodes_eq
+#check @Kk.NonedgeBRD.lowerPhysical_originalCode_eq
+#print axioms Kk.NonedgeBRD.lowerPhysical_originalCode_eq
+#check @Kk.NonedgeBRD.lowerPhysical_increasing_pair_unique
+#print axioms Kk.NonedgeBRD.lowerPhysical_increasing_pair_unique
+#check @Kk.NonedgeBRD.lowerPhysical_nonedgeRecord_of_codes
+#print axioms Kk.NonedgeBRD.lowerPhysical_nonedgeRecord_of_codes
