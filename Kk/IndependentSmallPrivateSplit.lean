@@ -55,8 +55,7 @@ theorem k4_canonical_singleton_cap_two (d : Nat)
       rw [hPred] at hClip
       change integerGraphAgeCanonical d 4 B J = 2 at hClip
       rw [hClip]
-      change min (F J) 2 ≤ (2 : Nat)
-      exact min_le_right _ _
+      simp [B,integerAgeLowerAt]
     · have hBT : B T = F T := by simp [B,integerAgeLowerAt,hTJ]
       rw [hBT]
       by_cases hj : j ∈ T.1

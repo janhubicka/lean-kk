@@ -268,7 +268,7 @@ private theorem rows_append_good (a b : Certificate)
 The chunks keep the kernel proof independent of one huge reduction. -/
 theorem tripleCertificate_good : Good tripleCertificate := by
   show ∀ s ∈ states tripleCertificate, RowGood tripleCertificate s
-  exact rows_append_good _ _ rows0_good (rows_append_good _ _ rows1_good (rows_append_good _ _ rows2_good (rows_append_good _ _ rows3_good (rows_append_good _ _ rows4_good (rows_append_good _ _ rows5_good (rows_append_good _ _ rows6_good (rows_append_good _ _ rows7_good (rows_append_good _ _ rows8_good (rows_append_good _ _ rows9_good (rows_append_good _ _ rows10_good (rows_append_good _ _ rows11_good (rows_append_good _ _ rows12_good (rows13_good)))))))))))))
+  exact rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows_append_good _ _ (rows0_good) rows1_good) rows2_good) rows3_good) rows4_good) rows5_good) rows6_good) rows7_good) rows8_good) rows9_good) rows10_good) rows11_good) rows12_good) rows13_good
 
 theorem initial1_in_certificate : initial 1 ∈ states tripleCertificate :=
   (statePresent_iff tripleCertificate (initial 1)).mp (by decide)

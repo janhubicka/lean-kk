@@ -140,7 +140,7 @@ theorem capacity_map_masks (d : Nat) (hd : d ≤ 3) (f : Nat → Nat)
   have hlt : i < 2^d-1 := List.mem_range.mp hi
   have hPow : 2^d-1 ≤ 7 := by interval_cases d <;> decide
   have hi7 : i < 7 := by omega
-  interval_cases i <;> interval_cases d <;> norm_num at hlt ⊢ <;> first | rfl | omega
+  interval_cases i <;> interval_cases d <;> norm_num at hlt ⊢ <;> (first | rfl | omega)
 
 theorem canonical_length (d : Nat) (p : Profile) :
     (canonical d p).length = 2^d-1 := by

@@ -4,6 +4,7 @@ import Kk.IndependentSmallAgeDictionary
 import Kk.IndependentSmallTransitionDictionary
 import Kk.IndependentSmallPrivateSplit
 import Kk.IndependentSmallCompatibleSplit
+import Kk.IndependentSmallSplitChronology
 
 #print axioms Kk.independentSmallClip_strict
 #print axioms Kk.independentSmall_lower_below_clip
@@ -129,3 +130,16 @@ import Kk.IndependentSmallCompatibleSplit
 #print axioms Kk.lowerPhysical_same_child_parent
 #check @Kk.lowerPhysical_compatible_front_split
 #print axioms Kk.lowerPhysical_compatible_front_split
+
+#check @Kk.lowerPhysical_readAge_map
+#print axioms Kk.lowerPhysical_readAge_map
+#check @Kk.lowerPhysical_readAge_agree_below
+#print axioms Kk.lowerPhysical_readAge_agree_below
+#check @Kk.lowerPhysical_readAge_positive_singleton_le_two
+#print axioms Kk.lowerPhysical_readAge_positive_singleton_le_two
+#check @Kk.lowerPhysical_supportImage_section
+#print axioms Kk.lowerPhysical_supportImage_section
+#check @Kk.lowerPhysical_supportImage_avoids
+#print axioms Kk.lowerPhysical_supportImage_avoids
+#check @Kk.lowerPhysical_target_front_split_intervals
+#print axioms Kk.lowerPhysical_target_front_split_intervals
