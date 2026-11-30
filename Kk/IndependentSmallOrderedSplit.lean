@@ -68,7 +68,7 @@ theorem lowerPhysical_split_age_swap {d n : Nat}
     funext T
     by_cases h : T = J
     · subst T
-      simp only [D,integerAgeLowerAt,if_pos rfl,Nat.min_eq_left hCJ]
+      simp [D,integerAgeLowerAt,Nat.min_eq_left hCJ]
     · simp [D,integerAgeLowerAt,h]
   change (fun T => D (integerGraphSupportImage (Equiv.swap a b) T)) = D
   rw [hD]

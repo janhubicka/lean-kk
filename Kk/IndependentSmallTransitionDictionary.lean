@@ -25,16 +25,16 @@ theorem profileLE_iff_ageLe (d : Nat) (hd : d ≤ 3) (q p : Profile)
   constructor
   · intro h T
     obtain ⟨i,hi,hEq⟩ := List.mem_map.mp (supportMask_mem d hd T)
-    have hiq : i ∈ List.range q.length := by
-      rw [hq]
+    have hip : i ∈ List.range p.length := by
+      rw [hp]
       exact hi
-    have hh := h i hiq
+    have hh := h i hip
     change capacity q (supportMask d T) ≤ capacity p (supportMask d T)
     rw [← hEq]
     exact hh
   · intro h i hi
     have hm : i+1 ∈ masks d := List.mem_map.mpr
-      ⟨i,by rwa [hq] at hi,rfl⟩
+      ⟨i,by rwa [hp] at hi,rfl⟩
     obtain ⟨T,hT⟩ := supportMask_surj d hd (i+1) hm
     have hh := h T
     change capacity q (supportMask d T) ≤ capacity p (supportMask d T) at hh
@@ -60,7 +60,7 @@ theorem readAge_clipRaw (d : Nat) (hd : d ≤ 3) (p : Profile) (S : Support d) :
   rw [capacity_map_masks d hd _ _ (supportMask_mem d hd T)]
   by_cases he : T = S
   · subst T
-    simp only [if_pos rfl,integerAgeLowerAt]
+    simp only [integerAgeLowerAt,if_pos rfl,if_true]
     omega
   · have hm : supportMask d T ≠ supportMask d S :=
       fun h => he (supportMask_injective d hd T S h)
@@ -237,12 +237,14 @@ theorem codeReady_iff_real (d : Nat) (hd : d ≤ 3) (p : Profile) (j : Fin d) :
 theorem deleteMap_eq_succAbove (d : Nat) (hd : d+1 ≤ 3) :
     ∀ (j : Fin (d+1)) (i : Fin d),
       deleteMap j.val i.val = (Fin.succAboveEmb j i).val := by
+  have hd' : d ≤ 2 := by omega
   interval_cases d <;> decide
 
 theorem supportMask_delete_image (d : Nat) (hd : d+1 ≤ 3) :
     ∀ (j : Fin (d+1)) (T : Support d),
       imageMask (d+1) d (deleteMap j.val) (supportMask d T) =
         supportMask (d+1) (trackFMapSupport (Fin.succAboveEmb j) T) := by
+  have hd' : d ≤ 2 := by omega
   interval_cases d <;> decide
 
 theorem readAge_codeProfile (d : Nat) (hd : d+1 ≤ 3) (p : Profile)
@@ -274,12 +276,14 @@ theorem supportMask_split_image (d : Nat) (hd : d+1 ≤ 3) :
     ∀ (j : Fin d) (T : Support (d+1)),
       imageMask d (d+1) (splitMap j.val) (supportMask (d+1) T) =
         supportMask d (integerGraphSupportImage (collapseSort d j) T) := by
+  have hd' : d ≤ 2 := by omega
   interval_cases d <;> decide
 
 theorem supportMask_positive_singleton_iff (d : Nat) (hd : d+1 ≤ 3) :
     ∀ (j : Fin d) (T : Support (d+1)),
       supportMask (d+1) T = 2^(j.val+1) ↔
         T = trackFSingletonSupport (d+1) 4 (positiveDaughter d j) (by decide) := by
+  have hd' : d ≤ 2 := by omega
   interval_cases d <;> decide
 
 /-- The literal ordered split formula in the manuscript, on every
@@ -292,8 +296,11 @@ theorem readAge_splitProfile (d : Nat) (hd : d+1 ≤ 3) (p : Profile) (j : Fin d
         else readAge d p (integerGraphSupportImage (collapseSort d j) T) := by
   funext T
   unfold readAge splitProfile
-  rw [capacity_map_masks (d+1) hd _ _ (supportMask_mem (d+1) hd T),
-    supportMask_positive_singleton_iff d hd j T,
-    supportMask_singleton,supportMask_split_image d hd j T]
+  rw [capacity_map_masks (d+1) hd _ _ (supportMask_mem (d+1) hd T)]
+  have he := supportMask_positive_singleton_iff d hd j T
+  by_cases h : T = trackFSingletonSupport (d+1) 4 (positiveDaughter d j) (by decide)
+  · simp only [if_pos (he.mpr h),if_pos h,supportMask_singleton]
+  · simp only [if_neg (fun hm => h (he.mp hm)),if_neg h,
+      supportMask_split_image d hd j T]
 
 end Kk.IndependentSmall

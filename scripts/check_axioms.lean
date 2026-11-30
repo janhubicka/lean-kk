@@ -4457,3 +4457,15 @@ import Kk
 #print axioms Kk.lowerPhysical_compatible_ordered_front_split
 #check @Kk.lowerPhysical_compatible_chronological_front_split
 #print axioms Kk.lowerPhysical_compatible_chronological_front_split
+
+-- Actual repeatable compatible checkpoint with independent past.
+#check @Kk.independentPastZeros_refine
+#print axioms Kk.independentPastZeros_refine
+#check @Kk.independentPast_insert
+#print axioms Kk.independentPast_insert
+#check @Kk.independentSmall_codeReady_erasure
+#print axioms Kk.independentSmall_codeReady_erasure
+#check @Kk.lowerPhysical_readAge_zero_cut
+#print axioms Kk.lowerPhysical_readAge_zero_cut
+#check @Kk.independentCheckpoint_code
+#print axioms Kk.independentCheckpoint_code
