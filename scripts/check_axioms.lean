@@ -4443,3 +4443,17 @@ import Kk
 #print axioms Kk.lowerPhysical_supportImage_avoids
 #check @Kk.lowerPhysical_target_front_split_intervals
 #print axioms Kk.lowerPhysical_target_front_split_intervals
+
+-- Actual target-oriented compatible split and chronology.
+#check @Kk.lowerPhysical_parent_swap
+#print axioms Kk.lowerPhysical_parent_swap
+#check @Kk.lowerPhysical_supportImage_parent_swap
+#print axioms Kk.lowerPhysical_supportImage_parent_swap
+#check @Kk.lowerPhysical_split_age_swap
+#print axioms Kk.lowerPhysical_split_age_swap
+#check @Kk.lowerPhysical_target_sorted_after_split
+#print axioms Kk.lowerPhysical_target_sorted_after_split
+#check @Kk.lowerPhysical_compatible_ordered_front_split
+#print axioms Kk.lowerPhysical_compatible_ordered_front_split
+#check @Kk.lowerPhysical_compatible_chronological_front_split
+#print axioms Kk.lowerPhysical_compatible_chronological_front_split
