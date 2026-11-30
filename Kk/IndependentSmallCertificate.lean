@@ -274,7 +274,8 @@ theorem tripleCertificate_good : Good tripleCertificate := by
   · exact rows12_good s h12
   · exact rows13_good s h13
 
-theorem initial1_in_certificate : initial 1 ∈ states tripleCertificate := by decide
+theorem initial1_in_certificate : initial 1 ∈ states tripleCertificate :=
+  (statePresent_iff tripleCertificate (initial 1)).mp (by decide)
 
 /-- Cardinality of the complete unbounded history language, with no
 assumed history-length bound or supplied successor list. -/
@@ -285,7 +286,8 @@ theorem independent1_history_card :
   rw [history_card_eq_lookup]
   decide
 
-theorem initial2_in_certificate : initial 2 ∈ states tripleCertificate := by decide
+theorem initial2_in_certificate : initial 2 ∈ states tripleCertificate :=
+  (statePresent_iff tripleCertificate (initial 2)).mp (by decide)
 
 /-- Cardinality of the complete unbounded history language, with no
 assumed history-length bound or supplied successor list. -/
@@ -296,7 +298,8 @@ theorem independent2_history_card :
   rw [history_card_eq_lookup]
   decide
 
-theorem initial3_in_certificate : initial 3 ∈ states tripleCertificate := by decide
+theorem initial3_in_certificate : initial 3 ∈ states tripleCertificate :=
+  (statePresent_iff tripleCertificate (initial 3)).mp (by decide)
 
 /-- Cardinality of the complete unbounded history language, with no
 assumed history-length bound or supplied successor list. -/

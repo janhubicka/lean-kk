@@ -603,6 +603,7 @@ import Kk.IndependentSmallCoverSearch
 import Kk.IndependentSmallCertificate
 import Kk.IndependentSmallAgeDictionary
 import Kk.IndependentSmallTransitionDictionary
+import Kk.IndependentSmallPrivateSplit
 
 /-!
 The counting project imports the verified successor-tree library.

@@ -221,6 +221,22 @@ def states (cert : Certificate) : List State := cert.map Prod.fst
 def lookup (cert : Certificate) (s : State) : Nat :=
   ((cert.find? (fun row => decide (row.1 = s))).map Prod.snd).getD 0
 
+/-- Explicit equality search avoids a missing inferred decision
+procedure for membership in the computed list of states. -/
+def statePresent (cert : Certificate) (s : State) : Bool :=
+  (states cert).any (fun t => decide (t = s))
+
+theorem statePresent_iff (cert : Certificate) (s : State) :
+    statePresent cert s = true ↔ s ∈ states cert := by
+  rw [statePresent,List.any_eq_true]
+  constructor
+  · rintro ⟨t,ht,he⟩
+    have h : t = s := of_decide_eq_true he
+    subst t
+    exact ht
+  · intro h
+    exact ⟨s,h,by simp⟩
+
 def RowGood (cert : Certificate) (s : State) : Prop :=
   Legal s ∧
   (lookup cert s = if Terminal s then 1 else
@@ -235,11 +251,12 @@ def rowCheck (cert : Certificate) (s : State) : Bool :=
     (decide (lookup cert s = if Terminal s then 1 else
       (outgoing s).sum (fun a => lookup cert a.next)) &&
       (outgoingList s).all (fun a =>
-        decide (a.next ∈ states cert) && decide (measure a.next < measure s)))
+        statePresent cert a.next && decide (measure a.next < measure s)))
 
 theorem rowCheck_iff (cert : Certificate) (s : State) :
     rowCheck cert s = true ↔ RowGood cert s := by
-  simp only [rowCheck,RowGood,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true]
+  simp only [rowCheck,RowGood,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,
+    statePresent_iff]
 
 instance (cert : Certificate) (s : State) : Decidable (RowGood cert s) :=
   decidable_of_iff (rowCheck cert s = true) (rowCheck_iff cert s)

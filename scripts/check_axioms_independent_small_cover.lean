@@ -2,6 +2,7 @@ import Kk.IndependentSmallCoverSearch
 import Kk.IndependentSmallCertificate
 import Kk.IndependentSmallAgeDictionary
 import Kk.IndependentSmallTransitionDictionary
+import Kk.IndependentSmallPrivateSplit
 
 #print axioms Kk.independentSmallClip_strict
 #print axioms Kk.independentSmall_lower_below_clip
@@ -109,3 +110,14 @@ import Kk.IndependentSmallTransitionDictionary
 
 #check @Kk.IndependentSmall.rowCheck_iff
 #print axioms Kk.IndependentSmall.rowCheck_iff
+
+#check @Kk.IndependentSmall.statePresent_iff
+#print axioms Kk.IndependentSmall.statePresent_iff
+#check @Kk.k4_canonical_singleton_cap_two
+#print axioms Kk.k4_canonical_singleton_cap_two
+#check @Kk.k4_singleton_cap_two_is_age
+#print axioms Kk.k4_singleton_cap_two_is_age
+#check @Kk.lowerPhysical_private_split_pool
+#print axioms Kk.lowerPhysical_private_split_pool
+#check @Kk.lowerPhysical_private_split_age
+#print axioms Kk.lowerPhysical_private_split_age
