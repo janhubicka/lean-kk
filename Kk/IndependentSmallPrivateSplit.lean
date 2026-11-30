@@ -55,6 +55,7 @@ theorem k4_canonical_singleton_cap_two (d : Nat)
       rw [hPred] at hClip
       change integerGraphAgeCanonical d 4 B J = 2 at hClip
       rw [hClip]
+      change min (F J) 2 ≤ (2 : Nat)
       exact min_le_right _ _
     · have hBT : B T = F T := by simp [B,integerAgeLowerAt,hTJ]
       rw [hBT]
@@ -77,7 +78,7 @@ theorem k4_canonical_singleton_cap_two (d : Nat)
           change Finset.univ.sum (fun i : Fin d =>
             (if i = j then (2 : Nat) else 0)+(if i = k then 1 else 0)) = 3
           simp [Finset.sum_add_distrib,Finset.sum_ite_eq']
-        let w : IntegerCliqueWeights d 4 := ⟨a,by rw [hSum]; decide⟩
+        let w : IntegerCliqueWeights d 4 := ⟨a,by rw [hSum]⟩
         have hMass (U : IntegerGraphSupport d 4) :
             integerCliqueOnSupport w U =
               (if j ∈ U.1 then 2 else 0)+(if k ∈ U.1 then 1 else 0) := by
@@ -89,7 +90,14 @@ theorem k4_canonical_singleton_cap_two (d : Nat)
           rw [hMass]
           by_cases hUJ : U = J
           · subst U
-            simp [B,integerAgeLowerAt,J,trackFSingletonSupport,hkj,hMax]
+            have hBJ : B J = 2 := by
+              change integerAgeLowerAt d 4 F J 2 J = 2
+              simp only [integerAgeLowerAt,if_pos rfl,hMax]
+              decide
+            rw [hBJ]
+            change (if j ∈ ({j} : Finset (Fin d)) then 2 else 0) +
+              (if k ∈ ({j} : Finset (Fin d)) then 1 else 0) ≤ 2
+            simp [hkj]
           · have hBU : B U = F U := by simp [B,integerAgeLowerAt,hUJ]
             rw [hBU]
             by_cases hju : j ∈ U.1

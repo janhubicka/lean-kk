@@ -253,26 +253,22 @@ private theorem rows13_good : ∀ s ∈ states rows13, RowGood tripleCertificate
   intro s hs
   exact (rowCheck_iff tripleCertificate s).mp (List.all_eq_true.mp hc s hs)
 
+private theorem rows_append_good (a b : Certificate)
+    (ha : ∀ s ∈ states a, RowGood tripleCertificate s)
+    (hb : ∀ s ∈ states b, RowGood tripleCertificate s) :
+    ∀ s ∈ states (a ++ b), RowGood tripleCertificate s := by
+  intro s hs
+  have hmem : s ∈ states a ++ states b := by
+    simpa only [states,List.map_append] using hs
+  rcases List.mem_append.mp hmem with h | h
+  · exact ha s h
+  · exact hb s h
+
 /-- The finite certificate is closed and satisfies the exact recurrence.
 The chunks keep the kernel proof independent of one huge reduction. -/
 theorem tripleCertificate_good : Good tripleCertificate := by
-  intro s hs
-  simp only [states,tripleCertificate,List.map_append,List.mem_append] at hs
-  rcases hs with h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 | h9 | h10 | h11 | h12 | h13
-  · exact rows0_good s h0
-  · exact rows1_good s h1
-  · exact rows2_good s h2
-  · exact rows3_good s h3
-  · exact rows4_good s h4
-  · exact rows5_good s h5
-  · exact rows6_good s h6
-  · exact rows7_good s h7
-  · exact rows8_good s h8
-  · exact rows9_good s h9
-  · exact rows10_good s h10
-  · exact rows11_good s h11
-  · exact rows12_good s h12
-  · exact rows13_good s h13
+  show ∀ s ∈ states tripleCertificate, RowGood tripleCertificate s
+  exact rows_append_good _ _ rows0_good (rows_append_good _ _ rows1_good (rows_append_good _ _ rows2_good (rows_append_good _ _ rows3_good (rows_append_good _ _ rows4_good (rows_append_good _ _ rows5_good (rows_append_good _ _ rows6_good (rows_append_good _ _ rows7_good (rows_append_good _ _ rows8_good (rows_append_good _ _ rows9_good (rows_append_good _ _ rows10_good (rows_append_good _ _ rows11_good (rows_append_good _ _ rows12_good (rows13_good)))))))))))))
 
 theorem initial1_in_certificate : initial 1 ∈ states tripleCertificate :=
   (statePresent_iff tripleCertificate (initial 1)).mp (by decide)

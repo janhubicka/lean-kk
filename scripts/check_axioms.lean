@@ -4421,3 +4421,11 @@ import Kk
 #print axioms Kk.lowerPhysical_private_split_pool
 #check @Kk.lowerPhysical_private_split_age
 #print axioms Kk.lowerPhysical_private_split_age
+
+-- Arbitrary finite compatible split endpoints.
+#check @Kk.lowerPhysical_compatible_private_daughter
+#print axioms Kk.lowerPhysical_compatible_private_daughter
+#check @Kk.lowerPhysical_same_child_parent
+#print axioms Kk.lowerPhysical_same_child_parent
+#check @Kk.lowerPhysical_compatible_front_split
+#print axioms Kk.lowerPhysical_compatible_front_split

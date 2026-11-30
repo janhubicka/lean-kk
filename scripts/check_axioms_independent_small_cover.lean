@@ -3,6 +3,7 @@ import Kk.IndependentSmallCertificate
 import Kk.IndependentSmallAgeDictionary
 import Kk.IndependentSmallTransitionDictionary
 import Kk.IndependentSmallPrivateSplit
+import Kk.IndependentSmallCompatibleSplit
 
 #print axioms Kk.independentSmallClip_strict
 #print axioms Kk.independentSmall_lower_below_clip
@@ -121,3 +122,10 @@ import Kk.IndependentSmallPrivateSplit
 #print axioms Kk.lowerPhysical_private_split_pool
 #check @Kk.lowerPhysical_private_split_age
 #print axioms Kk.lowerPhysical_private_split_age
+
+#check @Kk.lowerPhysical_compatible_private_daughter
+#print axioms Kk.lowerPhysical_compatible_private_daughter
+#check @Kk.lowerPhysical_same_child_parent
+#print axioms Kk.lowerPhysical_same_child_parent
+#check @Kk.lowerPhysical_compatible_front_split
+#print axioms Kk.lowerPhysical_compatible_front_split
