@@ -151,7 +151,8 @@ theorem independentCheckpoint_code
   let f : Fin d ↪ Fin (d+1) := Fin.succAboveEmb j
   have hTOne := hReady.1
   have hTrank := lowerPhysical_singleton_rank (d+1) C.mt Etgt C.tgt C.tgtLevel j
-  change lowerPhysical_readAge C.tgt C.mt _ = rank (C.tgt j)+1 at hTrank
+  change lowerPhysical_readAge C.tgt C.mt
+    (trackFSingletonSupport (d+1) 4 j (by decide)) = rank (C.tgt j)+1 at hTrank
   have hZeroT : rank (C.tgt j) = 0 := by rw [hTOne] at hTrank; omega
   have hZeroS : rank (C.src j) = 0 := (C.ranks j).symm.trans hZeroT
   have hL : RankLargeness.Large rank

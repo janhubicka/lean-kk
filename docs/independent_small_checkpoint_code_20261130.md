@@ -72,3 +72,23 @@ still needs the event trace defined on the eventual terminal codes,
 initial checkpoint and exact small-width transition instantiations.
 The upper transfer is a separate task. No manuscript marker or
 merged nonedge theorem is modified. New declarations await CI.
+
+## Common checkpoint transition adapters
+
+The second module IndependentSmallCheckpointTransitions supplies a
+candidate genuine root with no previous codes, the exact one-change
+cover checkpoint, and the actual ordered split checkpoint at either
+legal small-width position. The latter uses exhaustive finite label
+checks on the collapse and section maps, and proves the literal
+computed split profile equals the full mathematical clipped pullback.
+All three transitions now share the same structure containing the
+past set, ages, actual compatible fibres and target lex order. No
+new past-zero hypotheses are postulated after a cover or split.
+
+These are local realization endpoints; the remaining history induction
+must preserve the projection from terminal branches to old live sorts
+and reconstruct a deterministic chronological reader from the actual
+terminal codes. It must not merely construct a path of compatible
+checkpoints chosen using the prescribed history, since unavoidability
+requires a single coloring independent of those choices. All new
+proofs await CI; no claim of the integrated exact triple degree.

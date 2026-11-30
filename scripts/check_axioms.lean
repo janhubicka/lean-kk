@@ -4469,3 +4469,15 @@ import Kk
 #print axioms Kk.lowerPhysical_readAge_zero_cut
 #check @Kk.independentCheckpoint_code
 #print axioms Kk.independentCheckpoint_code
+
+-- Root, cover and split instantiations with one checkpoint invariant.
+#check @Kk.independentCheckpoint_root
+#print axioms Kk.independentCheckpoint_root
+#check @Kk.independentCheckpoint_cover
+#print axioms Kk.independentCheckpoint_cover
+#check @Kk.IndependentSmall.orderedSplit_label_data
+#print axioms Kk.IndependentSmall.orderedSplit_label_data
+#check @Kk.IndependentSmall.readAge_splitProfile_clipped
+#print axioms Kk.IndependentSmall.readAge_splitProfile_clipped
+#check @Kk.independentCheckpoint_split
+#print axioms Kk.independentCheckpoint_split
