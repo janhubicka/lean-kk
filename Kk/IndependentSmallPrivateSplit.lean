@@ -92,8 +92,7 @@ theorem k4_canonical_singleton_cap_two (d : Nat)
           · subst U
             have hBJ : B J = 2 := by
               change integerAgeLowerAt d 4 F J 2 J = 2
-              simp only [integerAgeLowerAt,if_pos rfl,hMax]
-              decide
+              simp only [integerAgeLowerAt,if_pos rfl,hMax] <;> decide
             rw [hBJ]
             change (if j ∈ ({j} : Finset (Fin d)) then 2 else 0) +
               (if k ∈ ({j} : Finset (Fin d)) then 1 else 0) ≤ 2

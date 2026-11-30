@@ -69,19 +69,19 @@ theorem lowerPhysical_same_child_parent
   · exact (hu _).trans (hu _).symm
   · ext x
     by_cases hx : x < m
-    · have hi := (hExt i).2 x (by rw [hu]; exact hx)
-      have hj := (hExt j).2 x (by rw [hu]; exact hx)
+    · have hi := (hExt i).2 x (by rw [hu (pi i)]; exact hx)
+      have hj := (hExt j).2 x (by rw [hu (pi j)]; exact hx)
       rw [h] at hi
       exact hi.trans hj.symm
     · have hi : x ∉ (u (pi i)).neighbours := by
         intro hmem
         have hlt := (u (pi i)).below x hmem
-        rw [hu] at hlt
+        rw [hu (pi i)] at hlt
         exact hx hlt
       have hj : x ∉ (u (pi j)).neighbours := by
         intro hmem
         have hlt := (u (pi j)).below x hmem
-        rw [hu] at hlt
+        rw [hu (pi j)] at hlt
         exact hx hlt
       simp [hi,hj]
 
@@ -145,7 +145,7 @@ theorem lowerPhysical_compatible_front_split
   have hwLevel (i : Fin n) : (w i).level = z.level := by
     by_cases hi : i = b
     · subst i; rw [hwb]
-    · rw [hwOther i hi]; rfl
+    · rw [hwOther i hi] <;> rfl
   have hwExt (i : Fin n) : u (pi i) ≤ w i := by
     by_cases hi : i = b
     · subst i; rw [hwb]; exact hz
@@ -156,8 +156,7 @@ theorem lowerPhysical_compatible_front_split
     · rw [htOther i hi]
   have hwNeigh (i : Fin n) (hi : i ≠ b) :
       (w i).neighbours = (u (pi i)).neighbours := by
-    rw [hwOther i hi]
-    rfl
+    rw [hwOther i hi] <;> rfl
   have hwInj : Function.Injective w := by
     intro i j hij
     have hp := lowerPhysical_same_child_parent m u w pi hu hui hwExt i j hij
