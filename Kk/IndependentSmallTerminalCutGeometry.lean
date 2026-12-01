@@ -13,7 +13,7 @@ is used afterwards.
 namespace Kk
 open HensonOneType IndependentSmall
 
-def terminalCutFront {d : Nat} {E : Nat → Nat → Bool}
+abbrev terminalCutFront {d : Nat} {E : Nat → Nat → Bool}
     (w : Fin d → HensonOneType 4 E) (k : Nat)
     (hk : ∀ i, k ≤ (w i).level) : TerminalFront E :=
   ⟨d,fun i => restrictPrefix (w i) k (hk i)⟩
@@ -22,17 +22,18 @@ theorem terminalCutFront_le {d : Nat} {E : Nat → Nat → Bool}
     (w : Fin d → HensonOneType 4 E) (k : Nat)
     (hk : ∀ i, k ≤ (w i).level) (i : Fin d) :
     (terminalCutFront w k hk).nodes i ≤ w i :=
-  restrictPrefix_le _ _ _
+  restrictPrefix_le (w i) k (hk i)
 
 theorem terminalCutFront_age {d : Nat} {E : Nat → Nat → Bool}
     (w : Fin d → HensonOneType 4 E) (k : Nat)
     (hk : ∀ i, k ≤ (w i).level) :
     frontAgeTable (terminalCutFront w k hk) k =
       encodeAge d (lowerPhysical_readAge w k) := by
-  have h := lowerPhysical_readAge_extension (terminalCutFront w k hk).nodes
-    w (terminalCutFront_le w k hk) k (fun _ => le_refl _)
-  change encodeAge d (lowerPhysical_readAge (terminalCutFront w k hk).nodes k) = _
-  rw [← h]
+  let p : Fin d → HensonOneType 4 E := fun i => restrictPrefix (w i) k (hk i)
+  have h := lowerPhysical_readAge_extension p w
+    (fun i => restrictPrefix_le (w i) k (hk i)) k (fun _ => le_refl _)
+  change encodeAge d (lowerPhysical_readAge p k) = _
+  exact congrArg (encodeAge d) h.symm
 
 theorem terminal_lex_ne {E : Nat → Nat → Bool}
     {u v : HensonOneType 4 E} (h : lexBefore u v) : u ≠ v := by
@@ -118,7 +119,8 @@ theorem terminalCutFront_split_before_ext
   have hRep (i : Fin (d+1)) (hi : i ≠ b) : f (pi i) = i :=
     hPi _ _ (hAvoidB _) hi (hSection _)
   have hRepB : f (pi b) = a := by
-    rw [← hParent]
+    have hh : pi a = pi b := hParent
+    rw [← hh]
     exact hRep a hab
   intro i
   refine ⟨hk i,?_⟩
@@ -160,7 +162,10 @@ theorem terminalFrontAt_split_before
     terminalCutFront_split_before_ext hd j w k s hks hk hAgree i
   have hOld (i : Fin d) : u i ≤ F.nodes i := by
     have hh : u i ≤ w (f i) := by
-      simpa only [hSection i] using hExt (f i)
+      have hs : collapseSort d j (f i) = i := hSection i
+      have hh := hExt (f i)
+      rw [hs] at hh
+      exact hh
     exact le_restrictPrefix_of_le _ _ hh k
       (by rw [hu i]; exact hlk) (hk (f i))
   have hFS : IsTargetLexSorted d 4 E F.nodes :=

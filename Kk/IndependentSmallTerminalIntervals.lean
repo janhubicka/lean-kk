@@ -49,12 +49,17 @@ theorem terminalScan_cover {d : Nat}
     have hG : terminalFrontAt A (c+1) G := hAt (c+1) (by omega) (by omega)
     have hAge : frontAgeTable F c ≠ frontAgeTable G (c+1) := by
       intro hEq
+      have hFa : frontAgeTable F c = encodeAge d (lowerPhysical_readAge D.tgt c) :=
+        terminalCutFront_age D.tgt c _
+      have hGa : frontAgeTable G (c+1) = encodeAge d (lowerPhysical_readAge D.tgt (c+1)) :=
+        terminalCutFront_age D.tgt (c+1) _
+      rw [hFa,hGa] at hEq
       have hh := congrArg (readAge d) hEq
-      simp only [F,G,terminalCutFront_age,readAge_encodeAge d hd] at hh
+      simp only [readAge_encodeAge d hd] at hh
       exact ((hOnly c hcL hcR).mpr rfl) hh.symm
-    rw [terminalEvent_cover A c F G hF hG rfl hAge]
-    change some ⟨.cover,d,frontAgeTable (terminalCutFront D.tgt (c+1) _) (c+1)⟩ = _
-    rw [terminalCutFront_age]
+    have hGa : frontAgeTable G (c+1) = encodeAge d (lowerPhysical_readAge D.tgt (c+1)) :=
+      terminalCutFront_age D.tgt (c+1) _
+    simpa only [hGa] using terminalEvent_cover A c F G hF hG rfl hAge
   · intro k hk hkR hne
     have hr : k < D.mt := by omega
     have hAge : lowerPhysical_readAge D.tgt k =
@@ -91,7 +96,7 @@ theorem terminalScan_split {d : Nat}
     fun i => D.tgt (Fin.succAboveEmb (positiveDaughter d j) i)
   have hAtBefore (k : Nat) (hl : C.mt ≤ k) (hr : k ≤ c) :
       terminalFrontAt A k (terminalCutFront u k (fun i => by
-        change k ≤ (D.tgt _).level
+        change k ≤ (D.tgt (Fin.succAboveEmb (positiveDaughter d j) i)).level
         rw [D.tgtLevel]; omega)) :=
     terminalFrontAt_split_before A hd j C.tgt D.tgt C.mt k c hl hr
       C.tgtLevel (fun i => by rw [D.tgtLevel i]; omega)
@@ -104,7 +109,7 @@ theorem terminalScan_split {d : Nat}
       C.sorted hExt hAgree hNeg hPos hDesc
   apply scanObservations_one _ _ _ c _ hcL (by omega)
   · let F := terminalCutFront u c (fun i => by
-      change c ≤ (D.tgt _).level
+      change c ≤ (D.tgt (Fin.succAboveEmb (positiveDaughter d j) i)).level
       rw [D.tgtLevel]; omega)
     let G := terminalCutFront D.tgt (c+1) (fun i => by rw [D.tgtLevel i]; omega)
     have hF : terminalFrontAt A c F := hAtBefore c hcL le_rfl
@@ -114,10 +119,10 @@ theorem terminalScan_split {d : Nat}
         (fun i => by rw [D.tgtLevel i]; omega) hAgree
     have hLabel := terminalSplitLabel_duplicated c hd j F.nodes G.nodes
       hF.1 hF.2.1 hParent
-    rw [terminalEvent_split A c F G j.val hF hG rfl hLabel.1 hLabel.2]
-    change some ⟨.split j.val,d+1,
-      frontAgeTable (terminalCutFront D.tgt (c+1) _) (c+1)⟩ = _
-    rw [terminalCutFront_age,hAfter (c+1) le_rfl (by omega)]
+    have hGa : frontAgeTable G (c+1) = encodeAge (d+1) (lowerPhysical_readAge D.src D.ms) :=
+      (terminalCutFront_age D.tgt (c+1) _).trans
+        (congrArg (encodeAge (d+1)) (hAfter (c+1) le_rfl (by omega)))
+    simpa only [hGa] using terminalEvent_split A c F G j.val hF hG rfl hLabel.1 hLabel.2
   · intro k hk hkR hne
     have hr : k < D.mt := by omega
     rcases lt_or_gt_of_ne hne with hlt | hgt
@@ -208,9 +213,10 @@ theorem terminalScan_code {d : Nat}
         omega
     have hLabel := terminalCodeLabel_unique_terminal B c pre j
       (fun i => (hPre i).1) hF.2.1 (Finset.mem_insert_self _ _) hOnly
-    rw [terminalEvent_code B c F G j.val hF hG rfl hLabel.1 hLabel.2]
-    change some ⟨.code j.val,d,frontAgeTable (terminalCutFront D.tgt (c+1) _) (c+1)⟩ = _
-    rw [terminalCutFront_age,hAfter (c+1) le_rfl (by omega)]
+    have hGa : frontAgeTable G (c+1) = encodeAge d (lowerPhysical_readAge D.tgt D.mt) :=
+      (terminalCutFront_age D.tgt (c+1) _).trans
+        (congrArg (encodeAge d) (hAfter (c+1) le_rfl (by omega)))
+    simpa only [hGa] using terminalEvent_code B c F G j.val hF hG rfl hLabel.1 hLabel.2
   · intro k hk hkR hne
     have hr : k < D.mt := by omega
     rcases lt_or_gt_of_ne hne with hlt | hgt

@@ -4609,3 +4609,21 @@ import Kk
 #print axioms Kk.independentCheckpoint_terminal_trace
 #check @Kk.independent_root_terminal_observations
 #print axioms Kk.independent_root_terminal_observations
+
+-- Ordinary unordered independent-triple lower bound (candidate).
+#check @Kk.IndependentSmall.IndependentCopy.map_comp
+#print axioms Kk.IndependentSmall.IndependentCopy.map_comp
+#check @Kk.IndependentSmall.unavoidable_le_degree_bound
+#print axioms Kk.IndependentSmall.unavoidable_le_degree_bound
+#check @Kk.IndependentSmall.degreeLE_of_mutual_embeddings
+#print axioms Kk.IndependentSmall.degreeLE_of_mutual_embeddings
+#check @Kk.IndependentSmall.originalCodeSet_eq
+#print axioms Kk.IndependentSmall.originalCodeSet_eq
+#check @Kk.IndependentSmall.tripleHistoryOfWord_eq
+#print axioms Kk.IndependentSmall.tripleHistoryOfWord_eq
+#check @Kk.IndependentSmall.tripleHistoriesOccur_constructed
+#print axioms Kk.IndependentSmall.tripleHistoriesOccur_constructed
+#check @Kk.IndependentSmall.tripleUnavoidable_constructed
+#print axioms Kk.IndependentSmall.tripleUnavoidable_constructed
+#check @Kk.IndependentSmall.independentTriple_lower
+#print axioms Kk.IndependentSmall.independentTriple_lower

@@ -97,3 +97,32 @@ These are candidate proofs pending exact-head CI. The lower-bound map
 from graph copies to actual terminal sets and the sharp upper transfer
 still require integration. The verified numerical enumeration and
 nonedge theorem are unchanged.
+
+## Ordinary graph lower-bound candidate
+
+The next exact-head build passed the event module and reached the
+cut-front geometry. Four dependent elaboration failures were reported:
+the implicit restriction inequality, a width-dependent age rewrite,
+and two rewrites through local names for the daughter section. These
+are repaired by explicit witnesses and using the cut-front abbreviation
+so its width reduces during elaboration. The interval proofs now name
+their age equalities explicitly, avoiding transport through dependent
+widths.
+
+The new ordinary lower-bound module uses unordered independent subsets
+with cardinality three and all-pairs nonadjacency. The observation
+word of the canonical set of actual coding nodes is decoded to its
+unique accepted history if one exists, with an arbitrary default
+otherwise. The verified finite certificate supplies the bijection
+between accepted histories and Fin 120487. The root trace reconstruction
+is used separately for each history in each induced embedding. Its
+terminal completion supplies a genuine independent source triple;
+the image-level equation and uniqueness of original coding nodes
+identify the target terminal set with the actual image of that triple.
+Surjectivity of the single fixed colouring therefore follows, and
+the usual palette-cardinality argument yields the lower bound.
+Mutual induced embeddings transport the degree bound to any ordinary
+Henson graph.
+
+All new lower-bound theorems are candidates pending the exact-head
+kernel and axiom checks. The matching upper bound is not asserted.

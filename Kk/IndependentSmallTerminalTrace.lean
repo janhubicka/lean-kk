@@ -76,8 +76,7 @@ theorem independentCheckpoint_terminal_trace
         refine ⟨R',H,by omega,hBound,?_⟩
         change scanObservations (terminalEvent R.tgt) C.mt (H-C.mt) = _
         rw [scanObservations_interval_append _ C.mt D.mt H (by omega) hDH,
-          hInterval,hScan]
-        rfl
+          hInterval,hScan] <;> rfl
       · obtain ⟨hr,j,ha⟩ := hSplit
         subst a
         have hWidth : d+1 ≤ 3 := by
@@ -103,8 +102,7 @@ theorem independentCheckpoint_terminal_trace
         refine ⟨R',H,by omega,hBound,?_⟩
         change scanObservations (terminalEvent R.tgt) C.mt (H-C.mt) = _
         rw [scanObservations_interval_append _ C.mt D.mt H (by omega) hDH,
-          hInterval,hScan]
-        rfl
+          hInterval,hScan] <;> rfl
       · obtain ⟨j,hReady,ha⟩ := hCode
         subst a
         cases d with
@@ -149,8 +147,7 @@ theorem independentCheckpoint_terminal_trace
             · change scanObservations (terminalEvent (insert (pre j) R.tgt))
                 C.mt (H-C.mt) = _
               rw [scanObservations_interval_append _ C.mt D.mt H (by omega) hDH,
-                hInterval,hSuffix]
-              rfl
+                hInterval,hSuffix] <;> rfl
 
 /-- The actual terminal set itself determines the accepted word.
 The cut bound H is removed using neutrality of empty fronts. -/
