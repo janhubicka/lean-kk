@@ -69,13 +69,15 @@ theorem independentPast_insert
       Etgt (e p) (e x) = false ∧ Etgt (e x) (e p) = false) :
     independentPast Esrc Etgt e (insert x past) := by
   intro p hp q hq hne
-  rcases Finset.mem_insert.mp hp with rfl | hp
-  · rcases Finset.mem_insert.mp hq with rfl | hq
-    · exact False.elim (hne rfl)
-    · exact ⟨(hNew q hq).2.1,(hNew q hq).2.2.2⟩
-  · rcases Finset.mem_insert.mp hq with rfl | hq
-    · exact ⟨(hNew p hp).1,(hNew p hp).2.2.1⟩
-    · exact hOld p hp q hq hne
+  rcases Finset.mem_insert.mp hp with hpEq | hpOld
+  · subst p
+    rcases Finset.mem_insert.mp hq with hqEq | hqOld
+    · exact False.elim (hne hqEq.symm)
+    · exact ⟨(hNew q hqOld).2.1,(hNew q hqOld).2.2.2⟩
+  · rcases Finset.mem_insert.mp hq with hqEq | hqOld
+    · subst q
+      exact ⟨(hNew p hpOld).1,(hNew p hpOld).2.2.1⟩
+    · exact hOld p hpOld q hqOld hne
 
 /-- At the next code, the old finite table erasure criterion supplies
 the actual graph-age erasure equations required by the geometric proof. -/

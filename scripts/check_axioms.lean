@@ -4481,3 +4481,29 @@ import Kk
 #print axioms Kk.IndependentSmall.readAge_splitProfile_clipped
 #check @Kk.independentCheckpoint_split
 #print axioms Kk.independentCheckpoint_split
+
+-- Unique actual terminal-set front and chronological profile reader.
+#check @Kk.terminalDescends_map
+#print axioms Kk.terminalDescends_map
+#check @Kk.terminalDescends_empty
+#print axioms Kk.terminalDescends_empty
+#check @Kk.terminalDescends_level
+#print axioms Kk.terminalDescends_level
+#check @Kk.lowerPhysical_same_level_common_extension
+#print axioms Kk.lowerPhysical_same_level_common_extension
+#check @Kk.lowerPhysical_lex_asymm
+#print axioms Kk.lowerPhysical_lex_asymm
+#check @Kk.lowerPhysical_fin_bijection_labels
+#print axioms Kk.lowerPhysical_fin_bijection_labels
+#check @Kk.terminalDescends_unique_labels
+#print axioms Kk.terminalDescends_unique_labels
+#check @Kk.terminalFrontAt_unique
+#print axioms Kk.terminalFrontAt_unique
+#check @Kk.terminalFrontReader_eq
+#print axioms Kk.terminalFrontReader_eq
+#check @Kk.terminalFrontProfile_eq
+#print axioms Kk.terminalFrontProfile_eq
+#check @Kk.terminalFrontAt_interval
+#print axioms Kk.terminalFrontAt_interval
+#check @Kk.terminalDescends_insert_code
+#print axioms Kk.terminalDescends_insert_code
