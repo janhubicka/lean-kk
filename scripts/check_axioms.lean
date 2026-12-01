@@ -4507,3 +4507,17 @@ import Kk
 #print axioms Kk.terminalFrontAt_interval
 #check @Kk.terminalDescends_insert_code
 #print axioms Kk.terminalDescends_insert_code
+
+-- Backward actual terminal-set completion of the accepted word.
+#check @Kk.IndependentSmall.outgoing_cases
+#print axioms Kk.IndependentSmall.outgoing_cases
+#check @Kk.IndependentSmall.certificate_successor_present
+#print axioms Kk.IndependentSmall.certificate_successor_present
+#check @Kk.IndependentSmall.encodeAge_readAge
+#print axioms Kk.IndependentSmall.encodeAge_readAge
+#check @Kk.IndependentSmall.readAge_codeProfile_image
+#print axioms Kk.IndependentSmall.readAge_codeProfile_image
+#check @Kk.TerminalCompletion.frontAt
+#print axioms Kk.TerminalCompletion.frontAt
+#check @Kk.independentCheckpoint_terminal_completion
+#print axioms Kk.independentCheckpoint_terminal_completion

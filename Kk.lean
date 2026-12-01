@@ -610,6 +610,7 @@ import Kk.IndependentSmallOrderedSplit
 import Kk.IndependentSmallCheckpoint
 import Kk.IndependentSmallCheckpointTransitions
 import Kk.IndependentSmallTerminalFront
+import Kk.IndependentSmallTerminalCompletion
 
 /-!
 The counting project imports the verified successor-tree library.

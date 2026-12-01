@@ -83,3 +83,23 @@ the global reader reconstructs the prescribed labels and transitions,
 not merely existence of a final independent set. The sharp upper
 transfer is separate. All new code awaits CI. No manuscript marker
 or merged nonedge source is changed.
+
+## Implemented accepted-suffix completion
+
+IndependentSmallTerminalCompletion now defines the completion record,
+its empty, parent-map pullback and actual code-insertion constructors,
+and the theorem independentCheckpoint_terminal_completion. The proof
+inducts on the accepted word, explicitly decomposes the actual outgoing
+edge and uses certificate closure only to retain legal numerical states.
+Each genuine local transition supplies the next checkpoint. Backward
+gluing returns a fresh independent source set of cardinality
+width+remaining, its actual target terminal types with the exact image
+levels, and full two-sided coverage of the original live front.
+The frontAt theorem connects this to the unique terminal-set reader.
+
+This completes a candidate induction for terminal-set existence and
+occupancy, not the stronger trace equality. In particular the proof of
+whole-word unavoidability must still retain the event cut information
+and verify the reader at every intermediate cut; the present theorem's
+conclusion deliberately does not claim that. No upper transfer is
+asserted. These new sources await compilation and the strict gate.
