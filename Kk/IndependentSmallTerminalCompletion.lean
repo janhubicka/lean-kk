@@ -65,8 +65,7 @@ theorem readAge_codeProfile_image (d : Nat) (hd : d+1 ≤ 3)
     (p : Profile) (j : Fin (d+1)) :
     readAge d (codeProfile (d+1) p j.val) =
       fun T => readAge (d+1) p (integerGraphSupportImage (Fin.succAboveEmb j) T) := by
-  rw [readAge_codeProfile d hd p j]
-  rfl
+  rw [readAge_codeProfile d hd p j] <;> rfl
 
 end IndependentSmall
 

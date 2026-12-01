@@ -103,3 +103,25 @@ whole-word unavoidability must still retain the event cut information
 and verify the reader at every intermediate cut; the present theorem's
 conclusion deliberately does not claim that. No upper transfer is
 asserted. These new sources await compilation and the strict gate.
+
+## Next exact trace-equality interface
+
+Use the terminal set's unique front at each cut k and k+1. Define the
+observable transition by its actual width change, the entire canonical
+age table and the following structural label: a code is the unique
+actual terminal at level k and its index in the old front; a split is
+the unique old prefix with two extensions in the new front. For the
+constructed histories these structural cases cannot overlap: the
+local checkpoints ensure that the code interval has no split, the
+split interval has no code, and cover intervals have neither. A cover
+is then exactly the single strict full-age change at fixed width.
+The remaining split count in the finite state is determined by the
+number of future terminals minus live width, so it need not be an
+extra input to the observable reader. To prove recovery, strengthen
+the accepted-suffix induction to retain the literal event word read
+from the final completion, using the existing interval lemma and
+the first-disagreement split geometry to construct cut-front witnesses.
+When adding a code at level c, it is absent from every later active
+terminal filter, since those cuts are greater than c. Thus the
+recursive suffix's reader is unchanged. This is the planned stronger
+induction; the present terminal-completion theorem does not prove it.

@@ -30,9 +30,11 @@ theorem terminalDescends_map {d n : Nat} {E : Nat → Nat → Bool}
     obtain ⟨i,hi⟩ := h.1 x hx
     exact ⟨pi i,(hExt i).trans hi⟩
   · intro j
-    obtain ⟨i,rfl⟩ := hPi j
+    obtain ⟨i,hij⟩ := hPi j
     obtain ⟨x,hx,hi⟩ := h.2 i
-    exact ⟨x,hx,(hExt i).trans hi⟩
+    refine ⟨x,hx,?_⟩
+    rw [← hij]
+    exact (hExt i).trans hi
 
 theorem terminalDescends_empty {E : Nat → Nat → Bool}
     (w : Fin 0 → HensonOneType 4 E) :
@@ -74,7 +76,8 @@ theorem lowerPhysical_lex_asymm {E : Nat → Nat → Bool}
   obtain ⟨a,haU,haV,haAgree,haNeg,haPos⟩ := h
   rcases lt_trichotomy a b with hab | hab | hba
   · exact haNeg ((hbAgree a hab).mp haPos)
-  · exact haNeg (hab ▸ hbPos)
+  · rw [hab] at haNeg
+    exact haNeg hbPos
   · exact hbNeg ((haAgree b hba).mp hbPos)
 
 /-- A strictly ordered bijection between finite initial segments
