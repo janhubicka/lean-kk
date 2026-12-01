@@ -10,6 +10,8 @@ import Kk.IndependentSmallCheckpoint
 import Kk.IndependentSmallCheckpointTransitions
 import Kk.IndependentSmallTerminalFront
 import Kk.IndependentSmallTerminalCompletion
+import Kk.IndependentSmallTerminalEvents
+import Kk.IndependentSmallUpperSources
 
 #print axioms Kk.independentSmallClip_strict
 #print axioms Kk.independentSmall_lower_below_clip
@@ -221,3 +223,151 @@ import Kk.IndependentSmallTerminalCompletion
 #print axioms Kk.TerminalCompletion.frontAt
 #check @Kk.independentCheckpoint_terminal_completion
 #print axioms Kk.independentCheckpoint_terminal_completion
+
+#check @Kk.IndependentSmall.outgoing_remaining
+#print axioms Kk.IndependentSmall.outgoing_remaining
+#check @Kk.IndependentSmall.step_eq_of_observation
+#print axioms Kk.IndependentSmall.step_eq_of_observation
+#check @Kk.IndependentSmall.accepted_observations_injective
+#print axioms Kk.IndependentSmall.accepted_observations_injective
+#check @Kk.chosenLabel_eq
+#print axioms Kk.chosenLabel_eq
+#check @Kk.terminalEvent_of_fronts
+#print axioms Kk.terminalEvent_of_fronts
+#check @Kk.terminalEvent_neutral
+#print axioms Kk.terminalEvent_neutral
+#check @Kk.terminalEvent_cover
+#print axioms Kk.terminalEvent_cover
+#check @Kk.terminalEvent_split
+#print axioms Kk.terminalEvent_split
+#check @Kk.terminalEvent_code
+#print axioms Kk.terminalEvent_code
+#check @Kk.orderedSplit_adjacent_parent_unique
+#print axioms Kk.orderedSplit_adjacent_parent_unique
+#check @Kk.terminalSplitLabel_duplicated
+#print axioms Kk.terminalSplitLabel_duplicated
+#check @Kk.terminalCodeLabel_unique_terminal
+#print axioms Kk.terminalCodeLabel_unique_terminal
+#check @Kk.terminalFrontReader_congr_active
+#print axioms Kk.terminalFrontReader_congr_active
+#check @Kk.terminalEvent_congr_active
+#print axioms Kk.terminalEvent_congr_active
+#check @Kk.scanObservations_append
+#print axioms Kk.scanObservations_append
+#check @Kk.scanObservations_congr
+#print axioms Kk.scanObservations_congr
+#check @Kk.scanObservations_none
+#print axioms Kk.scanObservations_none
+#check @Kk.scanObservations_one
+#print axioms Kk.scanObservations_one
+
+#check @Kk.terminalCutFront_le
+#print axioms Kk.terminalCutFront_le
+#check @Kk.terminalCutFront_age
+#print axioms Kk.terminalCutFront_age
+#check @Kk.terminal_lex_ne
+#print axioms Kk.terminal_lex_ne
+#check @Kk.terminal_sorted_injective
+#print axioms Kk.terminal_sorted_injective
+#check @Kk.terminalFrontAt_of_descends
+#print axioms Kk.terminalFrontAt_of_descends
+#check @Kk.terminalFrontAt_cut_sorted
+#print axioms Kk.terminalFrontAt_cut_sorted
+#check @Kk.terminalFrontAt_cut_interval
+#print axioms Kk.terminalFrontAt_cut_interval
+#check @Kk.terminalCutFront_split_before_ext
+#print axioms Kk.terminalCutFront_split_before_ext
+#check @Kk.terminalFrontAt_split_before
+#print axioms Kk.terminalFrontAt_split_before
+#check @Kk.terminalFrontAt_split_after
+#print axioms Kk.terminalFrontAt_split_after
+#check @Kk.terminalCutFront_split_parent_ext
+#print axioms Kk.terminalCutFront_split_parent_ext
+#check @Kk.terminalEvent_insert_earlier
+#print axioms Kk.terminalEvent_insert_earlier
+
+-- Actual terminal trace: no assumed word equality.
+#check @Kk.scanObservations_interval_append
+#print axioms Kk.scanObservations_interval_append
+#check @Kk.terminalEvent_cut_neutral
+#print axioms Kk.terminalEvent_cut_neutral
+#check @Kk.terminalScan_cover
+#print axioms Kk.terminalScan_cover
+#check @Kk.terminalScan_split
+#print axioms Kk.terminalScan_split
+#check @Kk.terminalFrontAt_insert_earlier
+#print axioms Kk.terminalFrontAt_insert_earlier
+#check @Kk.terminalScan_code
+#print axioms Kk.terminalScan_code
+#check @Kk.terminalEvent_after_all
+#print axioms Kk.terminalEvent_after_all
+#check @Kk.terminalScan_extend
+#print axioms Kk.terminalScan_extend
+#check @Kk.terminalScan_root_eq_word
+#print axioms Kk.terminalScan_root_eq_word
+#check @Kk.independentCheckpoint_terminal_trace
+#print axioms Kk.independentCheckpoint_terminal_trace
+#check @Kk.independent_root_terminal_observations
+#print axioms Kk.independent_root_terminal_observations
+
+-- Ordinary unordered independent-triple lower bound (candidate).
+#check @Kk.IndependentSmall.IndependentCopy.map_comp
+#print axioms Kk.IndependentSmall.IndependentCopy.map_comp
+#check @Kk.IndependentSmall.unavoidable_le_degree_bound
+#print axioms Kk.IndependentSmall.unavoidable_le_degree_bound
+#check @Kk.IndependentSmall.degreeLE_of_mutual_embeddings
+#print axioms Kk.IndependentSmall.degreeLE_of_mutual_embeddings
+#check @Kk.IndependentSmall.originalCodeSet_eq
+#print axioms Kk.IndependentSmall.originalCodeSet_eq
+#check @Kk.IndependentSmall.tripleHistoryOfWord_eq
+#print axioms Kk.IndependentSmall.tripleHistoryOfWord_eq
+#check @Kk.IndependentSmall.tripleHistoriesOccur_constructed
+#print axioms Kk.IndependentSmall.tripleHistoriesOccur_constructed
+#check @Kk.IndependentSmall.tripleUnavoidable_constructed
+#print axioms Kk.IndependentSmall.tripleUnavoidable_constructed
+#check @Kk.IndependentSmall.independentTriple_lower
+#print axioms Kk.IndependentSmall.independentTriple_lower
+
+-- Generic retained-word and sharp-palette upper-bound reduction.
+#check @Kk.independentWordSize_positive
+#print axioms Kk.independentWordSize_positive
+#check @Kk.IndependentRetainedWordRealization.word_positive
+#print axioms Kk.IndependentRetainedWordRealization.word_positive
+#check @Kk.IndependentRetainedWordRealization.wordOffset_lt
+#print axioms Kk.IndependentRetainedWordRealization.wordOffset_lt
+#check @Kk.IndependentRetainedWordRealization.position_bounds
+#print axioms Kk.IndependentRetainedWordRealization.position_bounds
+#check @Kk.IndependentRetainedWordRealization.position_event
+#print axioms Kk.IndependentRetainedWordRealization.position_event
+#check @Kk.IndependentRetainedWordRealization.position_strictMono
+#print axioms Kk.IndependentRetainedWordRealization.position_strictMono
+#check @Kk.IndependentRetainedWordRealization.position_at
+#print axioms Kk.IndependentRetainedWordRealization.position_at
+#check @Kk.IndependentRetainedWordRealization.position_range
+#print axioms Kk.IndependentRetainedWordRealization.position_range
+#check @Kk.IndependentRetainedWordRealization.position_coding_iff
+#print axioms Kk.IndependentRetainedWordRealization.position_coding_iff
+#check @Kk.IndependentRetainedWordRealization.graph_eq
+#print axioms Kk.IndependentRetainedWordRealization.graph_eq
+#check @Kk.IndependentRetainedWordRealization.fullCode_eq
+#print axioms Kk.IndependentRetainedWordRealization.fullCode_eq
+#check @Kk.IndependentRetainedWordRealization.codingPrefix_eq
+#print axioms Kk.IndependentRetainedWordRealization.codingPrefix_eq
+#check @Kk.NativeIndependentTuple.indices_mem
+#print axioms Kk.NativeIndependentTuple.indices_mem
+#check @Kk.NativeIndependentTuple.indices_strictMono
+#print axioms Kk.NativeIndependentTuple.indices_strictMono
+#check @Kk.NativeIndependentTuple.selectedCode_mem
+#print axioms Kk.NativeIndependentTuple.selectedCode_mem
+#check @Kk.NativeIndependentTuple.exists_common_source
+#print axioms Kk.NativeIndependentTuple.exists_common_source
+#check @Kk.NativeIndependentTuple.sourceCode_eq_of_word
+#print axioms Kk.NativeIndependentTuple.sourceCode_eq_of_word
+#check @Kk.nativeIndependent_history_orbits
+#print axioms Kk.nativeIndependent_history_orbits
+#check @Kk.nativeIndependent_GPlus_colour_bound
+#print axioms Kk.nativeIndependent_GPlus_colour_bound
+#check @Kk.IndependentSmall.nativeTriple_colour_bound_of_source_history
+#print axioms Kk.IndependentSmall.nativeTriple_colour_bound_of_source_history
+#check @Kk.IndependentSmall.independentTriple_upper_of_source_history
+#print axioms Kk.IndependentSmall.independentTriple_upper_of_source_history
