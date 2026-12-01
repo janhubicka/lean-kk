@@ -4627,3 +4627,47 @@ import Kk
 #print axioms Kk.IndependentSmall.tripleUnavoidable_constructed
 #check @Kk.IndependentSmall.independentTriple_lower
 #print axioms Kk.IndependentSmall.independentTriple_lower
+
+-- Generic retained-word and sharp-palette upper-bound reduction.
+#check @Kk.independentWordSize_positive
+#print axioms Kk.independentWordSize_positive
+#check @Kk.IndependentRetainedWordRealization.word_positive
+#print axioms Kk.IndependentRetainedWordRealization.word_positive
+#check @Kk.IndependentRetainedWordRealization.wordOffset_lt
+#print axioms Kk.IndependentRetainedWordRealization.wordOffset_lt
+#check @Kk.IndependentRetainedWordRealization.position_bounds
+#print axioms Kk.IndependentRetainedWordRealization.position_bounds
+#check @Kk.IndependentRetainedWordRealization.position_event
+#print axioms Kk.IndependentRetainedWordRealization.position_event
+#check @Kk.IndependentRetainedWordRealization.position_strictMono
+#print axioms Kk.IndependentRetainedWordRealization.position_strictMono
+#check @Kk.IndependentRetainedWordRealization.position_at
+#print axioms Kk.IndependentRetainedWordRealization.position_at
+#check @Kk.IndependentRetainedWordRealization.position_range
+#print axioms Kk.IndependentRetainedWordRealization.position_range
+#check @Kk.IndependentRetainedWordRealization.position_coding_iff
+#print axioms Kk.IndependentRetainedWordRealization.position_coding_iff
+#check @Kk.IndependentRetainedWordRealization.graph_eq
+#print axioms Kk.IndependentRetainedWordRealization.graph_eq
+#check @Kk.IndependentRetainedWordRealization.fullCode_eq
+#print axioms Kk.IndependentRetainedWordRealization.fullCode_eq
+#check @Kk.IndependentRetainedWordRealization.codingPrefix_eq
+#print axioms Kk.IndependentRetainedWordRealization.codingPrefix_eq
+#check @Kk.NativeIndependentTuple.indices_mem
+#print axioms Kk.NativeIndependentTuple.indices_mem
+#check @Kk.NativeIndependentTuple.indices_strictMono
+#print axioms Kk.NativeIndependentTuple.indices_strictMono
+#check @Kk.NativeIndependentTuple.selectedCode_mem
+#print axioms Kk.NativeIndependentTuple.selectedCode_mem
+#check @Kk.NativeIndependentTuple.exists_common_source
+#print axioms Kk.NativeIndependentTuple.exists_common_source
+#check @Kk.NativeIndependentTuple.sourceCode_eq_of_word
+#print axioms Kk.NativeIndependentTuple.sourceCode_eq_of_word
+#check @Kk.nativeIndependent_history_orbits
+#print axioms Kk.nativeIndependent_history_orbits
+#check @Kk.nativeIndependent_GPlus_colour_bound
+#print axioms Kk.nativeIndependent_GPlus_colour_bound
+#check @Kk.IndependentSmall.nativeTriple_colour_bound_of_source_history
+#print axioms Kk.IndependentSmall.nativeTriple_colour_bound_of_source_history
+#check @Kk.IndependentSmall.independentTriple_upper_of_source_history
+#print axioms Kk.IndependentSmall.independentTriple_upper_of_source_history

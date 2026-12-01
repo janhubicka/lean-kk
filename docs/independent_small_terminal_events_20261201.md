@@ -126,3 +126,46 @@ Henson graph.
 
 All new lower-bound theorems are candidates pending the exact-head
 kernel and axiom checks. The matching upper bound is not asserted.
+
+## Whole-history induction compiles; ordinary lower endpoint namespace repair
+
+The next exact-head full build (58d206a) reached IndependentSmallLowerBound.
+No error was reported by the compiler in the preceding terminal-cut,
+interval or whole-trace modules. Six diagnostics in the last module
+all concern the missing NonedgeBRD namespace for the original-code
+map and lemma, or the incorrectly qualified HensonUniversality namespace.
+The last rcases error is a consequence of the latter. The repair
+changes only namespace resolution in that module. The axiom gate has
+not yet completed successfully for the whole candidate batch.
+
+## Generic retained-word reconstruction and upper interface
+
+The existing nonedge source comparison depends on positive event
+block lengths, coding labels and the selected columns. Its retained
+table comparison theorem already allows arbitrary finite selected
+tuples. IndependentRetainedWord generalizes the coordinate construction
+from Boolean labels to Fin q, including the full retained code and each
+coding prefix, without changing the existing verified pair proof.
+
+IndependentSmallUpperSources defines native finite independent tuples
+as unordered selected sets with chronological increasing indices.
+The verified general resolvedDiarySelection_sources theorem supplies a
+common inverse map and literal padded source codes for every such
+tuple. Equal descriptor words, with the chronological code labels,
+give equal source codes. The generic orbit and palette argument uses
+the actual finite index type and one common global map per selected
+tuple; the ordinary graph transfer is adapted from the verified
+nonedge upper theorem.
+
+The only triple-specific hypothesis in the new upper transfer is
+NativeTripleSourceHistory: assigning an accepted history to every
+native triple so equal histories determine all its source codes.
+This is not yet proved. A proof must organize the ordered live prefix
+classes at each resolved event, establish the exact cover, split and
+independent code transitions, and identify the complete retained
+block descriptor from the accepted history. In particular all mixed
+survivor supports, not only pairs, enter the code test. The candidate
+upper transfer is explicitly conditional, not a proof of the degree.
+
+These new files and checks are pending CI; no new manuscript
+verification marker is justified merely by their presence.

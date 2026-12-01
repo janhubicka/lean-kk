@@ -16,7 +16,8 @@ open HensonOneType
 open Kk.NonedgeBRD (boolAdj boolAdj_eq_true boolAdj_eq_false
   normalized_avoidance_iff_cliqueFree constructedHenson4
   constructedHenson4_cliqueFree constructedHenson4_leftDense
-  constructedHenson4_isHenson4 IsHenson4)
+  constructedHenson4_isHenson4 IsHenson4
+  lowerPhysical_originalCode lowerPhysical_originalCode_eq)
 
 def IndependentCopy (G : SimpleGraph Nat) (n : Nat) :=
   {s : Finset Nat // s.card = n ∧ ∀ x ∈ s, ∀ y ∈ s, ¬ G.Adj x y}
@@ -197,7 +198,7 @@ theorem tripleUnavoidable_constructed :
 this statement does not assert an upper bound or use the upper proof. -/
 theorem independentTriple_lower (G : SimpleGraph Nat) (hG : IsHenson4 G)
     (t : Nat) (hBound : DegreeLE G 3 t) : 120487 ≤ t := by
-  obtain ⟨⟨i⟩,⟨j⟩⟩ := Kk.NonedgeBRD.HensonUniversality.isHenson4_mutually_embeddable
+  obtain ⟨⟨i⟩,⟨j⟩⟩ := Kk.HensonUniversality.isHenson4_mutually_embeddable
     G constructedHenson4 hG constructedHenson4_isHenson4
   exact unavoidable_le_degree_bound constructedHenson4 3 _
     tripleUnavoidable_constructed (degreeLE_of_mutual_embeddings i j 3 t hBound)

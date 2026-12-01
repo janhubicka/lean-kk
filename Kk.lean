@@ -616,6 +616,8 @@ import Kk.IndependentSmallTerminalCutGeometry
 import Kk.IndependentSmallTerminalIntervals
 import Kk.IndependentSmallTerminalTrace
 import Kk.IndependentSmallLowerBound
+import Kk.IndependentRetainedWord
+import Kk.IndependentSmallUpperSources
 
 /-!
 The counting project imports the verified successor-tree library.
