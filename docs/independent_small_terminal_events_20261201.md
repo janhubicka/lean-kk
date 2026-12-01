@@ -67,3 +67,33 @@ label recovery theorem applies. A preceding terminal insertion is
 proved invisible to the later reader by equality of the two active
 filters. These are geometric witness lemmas, not an assumed history
 trace equality.
+
+## Exact interval and whole-word candidate (1 December, continuation)
+
+The first exact-head build found an elementary residual arithmetic
+obligation in `terminalEvent_code` (equality of a natural number
+with itself plus two). The repair uses only the established width
+tests and the unique chosen label.
+
+The interval module derives the entire scan of each local transition
+from its terminal-occupied endpoint. At a cover, full age equality is
+equivalent to equality of its encoded table in width at most three.
+At a split, the negative section is the unique occupied front up to the
+true split; the full daughter front is unique after it. At a code,
+occupation of the precode front follows by inserting the actual terminal;
+every future terminal is later, so that insertion cannot affect the
+suffix. Empty fronts after the last terminal give only neutral events.
+
+The strengthened completion induction carries an endpoint H beyond all
+terminals and the exact observation scan up to H. Each nonempty
+inductive step prepends the singleton local scan to the recursive scan;
+the code case uses the earlier-insertion invariance. The finite terminal
+set's own maximum coding level can replace H since the intervening
+empty-front cuts are neutral. This yields a root-level observation-word
+reconstruction candidate. Injectivity of accepted observation words was
+already included in the preceding batch.
+
+These are candidate proofs pending exact-head CI. The lower-bound map
+from graph copies to actual terminal sets and the sharp upper transfer
+still require integration. The verified numerical enumeration and
+nonedge theorem are unchanged.

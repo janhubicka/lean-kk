@@ -613,6 +613,8 @@ import Kk.IndependentSmallTerminalFront
 import Kk.IndependentSmallTerminalCompletion
 import Kk.IndependentSmallTerminalEvents
 import Kk.IndependentSmallTerminalCutGeometry
+import Kk.IndependentSmallTerminalIntervals
+import Kk.IndependentSmallTerminalTrace
 
 /-!
 The counting project imports the verified successor-tree library.

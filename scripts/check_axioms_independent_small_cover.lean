@@ -11,7 +11,7 @@ import Kk.IndependentSmallCheckpointTransitions
 import Kk.IndependentSmallTerminalFront
 import Kk.IndependentSmallTerminalCompletion
 import Kk.IndependentSmallTerminalEvents
-import Kk.IndependentSmallTerminalCutGeometry
+import Kk.IndependentSmallTerminalTrace
 
 #print axioms Kk.independentSmallClip_strict
 #print axioms Kk.independentSmall_lower_below_clip
@@ -285,3 +285,27 @@ import Kk.IndependentSmallTerminalCutGeometry
 #print axioms Kk.terminalCutFront_split_parent_ext
 #check @Kk.terminalEvent_insert_earlier
 #print axioms Kk.terminalEvent_insert_earlier
+
+-- Actual terminal trace: no assumed word equality.
+#check @Kk.scanObservations_interval_append
+#print axioms Kk.scanObservations_interval_append
+#check @Kk.terminalEvent_cut_neutral
+#print axioms Kk.terminalEvent_cut_neutral
+#check @Kk.terminalScan_cover
+#print axioms Kk.terminalScan_cover
+#check @Kk.terminalScan_split
+#print axioms Kk.terminalScan_split
+#check @Kk.terminalFrontAt_insert_earlier
+#print axioms Kk.terminalFrontAt_insert_earlier
+#check @Kk.terminalScan_code
+#print axioms Kk.terminalScan_code
+#check @Kk.terminalEvent_after_all
+#print axioms Kk.terminalEvent_after_all
+#check @Kk.terminalScan_extend
+#print axioms Kk.terminalScan_extend
+#check @Kk.terminalScan_root_eq_word
+#print axioms Kk.terminalScan_root_eq_word
+#check @Kk.independentCheckpoint_terminal_trace
+#print axioms Kk.independentCheckpoint_terminal_trace
+#check @Kk.independent_root_terminal_observations
+#print axioms Kk.independent_root_terminal_observations

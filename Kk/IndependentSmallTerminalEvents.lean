@@ -200,7 +200,8 @@ theorem terminalEvent_code {E : Nat → Nat → Bool}
   have hn : F.width ≠ G.width := by omega
   have hs : G.width ≠ F.width+1 := by omega
   rw [terminalEvent_of_fronts A k F G hF hG]
-  simp [terminalEventBetween,hn,hs,hw,chosenLabel_eq _ j hj hUnique]
+  simp only [terminalEventBetween,if_neg hn,if_neg hs,if_pos hw,
+    chosenLabel_eq _ j hj hUnique]
 
 /-- At an actual ordered duplication, an adjacent pair with equal
 parents can only be the designated daughters. -/
