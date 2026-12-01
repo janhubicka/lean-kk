@@ -4521,3 +4521,67 @@ import Kk
 #print axioms Kk.TerminalCompletion.frontAt
 #check @Kk.independentCheckpoint_terminal_completion
 #print axioms Kk.independentCheckpoint_terminal_completion
+
+-- Deterministic terminal-set event labels and observable word injection.
+#check @Kk.IndependentSmall.outgoing_remaining
+#print axioms Kk.IndependentSmall.outgoing_remaining
+#check @Kk.IndependentSmall.step_eq_of_observation
+#print axioms Kk.IndependentSmall.step_eq_of_observation
+#check @Kk.IndependentSmall.accepted_observations_injective
+#print axioms Kk.IndependentSmall.accepted_observations_injective
+#check @Kk.chosenLabel_eq
+#print axioms Kk.chosenLabel_eq
+#check @Kk.terminalEvent_of_fronts
+#print axioms Kk.terminalEvent_of_fronts
+#check @Kk.terminalEvent_neutral
+#print axioms Kk.terminalEvent_neutral
+#check @Kk.terminalEvent_cover
+#print axioms Kk.terminalEvent_cover
+#check @Kk.terminalEvent_split
+#print axioms Kk.terminalEvent_split
+#check @Kk.terminalEvent_code
+#print axioms Kk.terminalEvent_code
+#check @Kk.orderedSplit_adjacent_parent_unique
+#print axioms Kk.orderedSplit_adjacent_parent_unique
+#check @Kk.terminalSplitLabel_duplicated
+#print axioms Kk.terminalSplitLabel_duplicated
+#check @Kk.terminalCodeLabel_unique_terminal
+#print axioms Kk.terminalCodeLabel_unique_terminal
+#check @Kk.terminalFrontReader_congr_active
+#print axioms Kk.terminalFrontReader_congr_active
+#check @Kk.terminalEvent_congr_active
+#print axioms Kk.terminalEvent_congr_active
+#check @Kk.scanObservations_append
+#print axioms Kk.scanObservations_append
+#check @Kk.scanObservations_congr
+#print axioms Kk.scanObservations_congr
+#check @Kk.scanObservations_none
+#print axioms Kk.scanObservations_none
+#check @Kk.scanObservations_one
+#print axioms Kk.scanObservations_one
+
+-- Actual terminal front witnesses on both sides of each true split.
+#check @Kk.terminalCutFront_le
+#print axioms Kk.terminalCutFront_le
+#check @Kk.terminalCutFront_age
+#print axioms Kk.terminalCutFront_age
+#check @Kk.terminal_lex_ne
+#print axioms Kk.terminal_lex_ne
+#check @Kk.terminal_sorted_injective
+#print axioms Kk.terminal_sorted_injective
+#check @Kk.terminalFrontAt_of_descends
+#print axioms Kk.terminalFrontAt_of_descends
+#check @Kk.terminalFrontAt_cut_sorted
+#print axioms Kk.terminalFrontAt_cut_sorted
+#check @Kk.terminalFrontAt_cut_interval
+#print axioms Kk.terminalFrontAt_cut_interval
+#check @Kk.terminalCutFront_split_before_ext
+#print axioms Kk.terminalCutFront_split_before_ext
+#check @Kk.terminalFrontAt_split_before
+#print axioms Kk.terminalFrontAt_split_before
+#check @Kk.terminalFrontAt_split_after
+#print axioms Kk.terminalFrontAt_split_after
+#check @Kk.terminalCutFront_split_parent_ext
+#print axioms Kk.terminalCutFront_split_parent_ext
+#check @Kk.terminalEvent_insert_earlier
+#print axioms Kk.terminalEvent_insert_earlier
