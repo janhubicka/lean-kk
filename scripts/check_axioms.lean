@@ -4671,3 +4671,31 @@ import Kk
 #print axioms Kk.IndependentSmall.nativeTriple_colour_bound_of_source_history
 #check @Kk.IndependentSmall.independentTriple_upper_of_source_history
 #print axioms Kk.IndependentSmall.independentTriple_upper_of_source_history
+
+-- Native full-support local transitions for independent upper bound.
+#check @Kk.ResolvedLiveStage.saturatedCode_independent_support
+#print axioms Kk.ResolvedLiveStage.saturatedCode_independent_support
+#check @Kk.ResolvedEventCertificate.independent_code_ready
+#print axioms Kk.ResolvedEventCertificate.independent_code_ready
+#check @Kk.ResolvedEventCertificate.independent_code_table
+#print axioms Kk.ResolvedEventCertificate.independent_code_table
+#check @Kk.k4_singleton_cap_two_cover_or_eq
+#print axioms Kk.k4_singleton_cap_two_cover_or_eq
+#check @Kk.rawCliqueBlockBound_marker_eq
+#print axioms Kk.rawCliqueBlockBound_marker_eq
+#check @Kk.ResolvedEventCertificate.marker_independent_descriptor
+#print axioms Kk.ResolvedEventCertificate.marker_independent_descriptor
+#check @Kk.ResolvedEventCertificate.independent_aux_descriptor
+#print axioms Kk.ResolvedEventCertificate.independent_aux_descriptor
+#check @Kk.resolvedTargetAge_pullback_columns
+#print axioms Kk.resolvedTargetAge_pullback_columns
+#check @Kk.ResolvedEventCertificate.independent_split_table
+#print axioms Kk.ResolvedEventCertificate.independent_split_table
+#check @Kk.IndependentSmall.nativeCover_table_mem
+#print axioms Kk.IndependentSmall.nativeCover_table_mem
+#check @Kk.IndependentSmall.outgoing_cover_intro
+#print axioms Kk.IndependentSmall.outgoing_cover_intro
+#check @Kk.IndependentSmall.outgoing_split_intro
+#print axioms Kk.IndependentSmall.outgoing_split_intro
+#check @Kk.IndependentSmall.outgoing_code_intro
+#print axioms Kk.IndependentSmall.outgoing_code_intro
