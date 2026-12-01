@@ -599,6 +599,18 @@ import Kk.NonedgeLowerRecord
 import Kk.NonedgeLowerSuffix
 import Kk.NonedgeLowerPair
 import Kk.NonedgeLowerComplete
+import Kk.IndependentSmallCoverSearch
+import Kk.IndependentSmallCertificate
+import Kk.IndependentSmallAgeDictionary
+import Kk.IndependentSmallTransitionDictionary
+import Kk.IndependentSmallPrivateSplit
+import Kk.IndependentSmallCompatibleSplit
+import Kk.IndependentSmallSplitChronology
+import Kk.IndependentSmallOrderedSplit
+import Kk.IndependentSmallCheckpoint
+import Kk.IndependentSmallCheckpointTransitions
+import Kk.IndependentSmallTerminalFront
+import Kk.IndependentSmallTerminalCompletion
 
 /-!
 The counting project imports the verified successor-tree library.
