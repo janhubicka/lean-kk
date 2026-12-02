@@ -11,7 +11,7 @@ import Kk.IndependentSmallCheckpointTransitions
 import Kk.IndependentSmallTerminalFront
 import Kk.IndependentSmallTerminalCompletion
 import Kk.IndependentSmallTerminalEvents
-import Kk.IndependentSmallNativeTransitions
+import Kk.IndependentSmallNativeHistory
 
 #print axioms Kk.independentSmallClip_strict
 #print axioms Kk.independentSmall_lower_below_clip
@@ -399,3 +399,17 @@ import Kk.IndependentSmallNativeTransitions
 #print axioms Kk.IndependentSmall.outgoing_split_intro
 #check @Kk.IndependentSmall.outgoing_code_intro
 #print axioms Kk.IndependentSmall.outgoing_code_intro
+
+-- Projection of the actual chronology to the ordered occupied branches.
+#check @Kk.NativeIndependentTuple.frontAt_initial
+#print axioms Kk.NativeIndependentTuple.frontAt_initial
+#check @Kk.NativeIndependentTuple.frontAt_no_split_step
+#print axioms Kk.NativeIndependentTuple.frontAt_no_split_step
+#check @Kk.NativeIndependentTuple.frontAt_marker_split
+#print axioms Kk.NativeIndependentTuple.frontAt_marker_split
+#check @Kk.NativeIndependentTuple.frontAt_selected_code
+#print axioms Kk.NativeIndependentTuple.frontAt_selected_code
+#check @Kk.NativeIndependentTuple.frontAt_step
+#print axioms Kk.NativeIndependentTuple.frontAt_step
+#check @Kk.NativeIndependentTuple.exists_native_history
+#print axioms Kk.NativeIndependentTuple.exists_native_history

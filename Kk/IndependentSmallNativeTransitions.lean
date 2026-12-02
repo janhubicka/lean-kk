@@ -1,7 +1,8 @@
-import Kk.IndependentSmallUpperSources
+import Kk.IndependentSmallTerminalCompletion
+import Kk.ResolvedEventDescriptor
+import Kk.ResolvedEventBirthGeometry
 import Kk.ResolvedFairCodingNeutrality
 import Kk.IndependentSmallPrivateSplit
-import Mathlib.Tactic
 
 /-!
 # Local native independent-set transitions
@@ -62,7 +63,7 @@ theorem ResolvedLiveStage.saturatedCode_independent_support {d : Nat}
         rw [hT] at hX
         rcases Finset.mem_insert.mp hX with hX | hX
         · exact he (hSingleton x (hMem x hx).1 hX)
-        · have hEdge := hClique r hrC x hx he.symm
+        · have hEdge := hClique r hrC x hx (fun h => he h.symm)
           rw [hNonedge x (hMem x hx).1 hX] at hEdge
           cases hEdge
       have hSmallC : C.card ≤ 1 := by simpa using Finset.card_le_card hSub
@@ -209,9 +210,11 @@ theorem k4_singleton_cap_two_cover_or_eq (d : Nat)
     · intro G _hG hLG hGF
       have hGJ₁ := hLG J
       have hGJ₂ := hGF J
+      change L J ≤ G J at hGJ₁
       have hChoice : G J = L J ∨ G J = F J := by omega
       have hSame (T : Support d) (hT : T ≠ J) : G T = F T := by
         have hl := hLG T
+        change L T ≤ G T at hl
         rw [hOther T hT] at hl
         exact le_antisymm (hGF T) hl
       rcases hChoice with hEq | hEq
@@ -296,10 +299,13 @@ theorem ResolvedEventCertificate.marker_independent_descriptor
     · exact False.elim (hStrict (hClip.trans he))
     · rw [hClip]
       exact hc
-  have hAt : L J = min (F J) 2 := by rw [hClip]; simp [integerAgeLowerAt]
+  change L = integerAgeLowerAt n 4 F J 2 at hClip
+  have hAt : L J = min (F J) 2 := by
+    rw [hClip]
+    exact ite_eq_left rfl
   have hOther (T : Support n) (hT : T ≠ J) : L T = F T := by
     rw [hClip]
-    simp [integerAgeLowerAt,hT]
+    exact ite_eq_right hT
   have hDrop : L J < F J := by
     by_contra hn
     apply hCov.strict
@@ -315,7 +321,8 @@ theorem ResolvedEventCertificate.marker_independent_descriptor
   refine ⟨J,hCov,hDrop,?_,?_,hBits⟩
   · intro V _hSub hNe
     exact hOther V (fun he => hNe (congrArg Subtype.val he))
-  · omega
+  · change e.block.length = 3 - L J
+    omega
 
 /-- Covers and markers which change an already separated selected
 front have precisely the same age-determined descriptor interface. -/
@@ -415,7 +422,7 @@ theorem nativeCover_table_mem (d : Nat) (hd : d ≤ 3)
 theorem outgoing_cover_intro (d remaining : Nat) (p q : Profile)
     (hd : 0 < d) (hq : q ∈ covers d p) :
     (⟨.cover,⟨d,remaining,q⟩⟩ : Step) ∈ outgoing ⟨d,remaining,p⟩ := by
-  simp only [outgoing,List.mem_toFinset,outgoingList,if_neg (Nat.ne_of_gt hd),
+  simp only [outgoing,List.mem_toFinset,outgoingList,ite_eq_right (Nat.ne_of_gt hd),
     List.mem_append]
   exact Or.inl (Or.inl (List.mem_map.mpr ⟨q,hq,rfl⟩))
 
@@ -424,8 +431,8 @@ theorem outgoing_split_intro (d remaining : Nat) (p : Profile)
     (⟨.split j.val,⟨d+1,remaining-1,splitProfile d p j.val⟩⟩ : Step) ∈
       outgoing ⟨d,remaining,p⟩ := by
   have hd : 0 < d := Nat.zero_lt_of_lt j.isLt
-  simp only [outgoing,List.mem_toFinset,outgoingList,if_neg (Nat.ne_of_gt hd),
-    if_neg (Nat.ne_of_gt hr),List.mem_append]
+  simp only [outgoing,List.mem_toFinset,outgoingList,ite_eq_right (Nat.ne_of_gt hd),
+    ite_eq_right (Nat.ne_of_gt hr),List.mem_append]
   exact Or.inl (Or.inr (List.mem_map.mpr ⟨j.val,List.mem_range.mpr j.isLt,rfl⟩))
 
 theorem outgoing_code_intro (d remaining : Nat) (p : Profile)
@@ -433,7 +440,7 @@ theorem outgoing_code_intro (d remaining : Nat) (p : Profile)
     (⟨.code j.val,⟨d-1,remaining,codeProfile d p j.val⟩⟩ : Step) ∈
       outgoing ⟨d,remaining,p⟩ := by
   have hd : 0 < d := Nat.zero_lt_of_lt j.isLt
-  simp only [outgoing,List.mem_toFinset,outgoingList,if_neg (Nat.ne_of_gt hd),
+  simp only [outgoing,List.mem_toFinset,outgoingList,ite_eq_right (Nat.ne_of_gt hd),
     List.mem_append]
   exact Or.inr (List.mem_map.mpr ⟨j.val,List.mem_filter.mpr
     ⟨List.mem_range.mpr j.isLt,hReady⟩,rfl⟩)

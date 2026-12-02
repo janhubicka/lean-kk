@@ -46,29 +46,35 @@ identifies this with the exact successor table. The code, split and
 cover introduction lemmas connect these mathematical operations to
 the machine's actual outgoing edge set.
 
-## Adversarial boundaries
+## From actual cuts to an accepted history
 
-* Distinguish the old separated representatives from all selected
-  terminals, which can still share prefixes. The new descriptor
-  and split lemmas explicitly require the former geometry; it is
-  not assumed for an arbitrary list of selected vertices.
-* At a code, pairwise nonadjacency with the coded original must
-  be transported to full surviving sorts before applying saturation.
-  The support proof does not assume that survivors are mutually
-  nonadjacent as entire infinite classes.
-* Markers can split a selected class, lower a singleton without
-  splitting the selected front, or be neutral. A positive marker
-  alone is insufficient to identify a retained event.
-* The block equality lemma must compare all chronological selected
-  labels, not just current lexicographic branch indices. Past
-  coded columns are zero for later auxiliary blocks and codes of
-  an independent set. This still needs to be assembled into the
-  actual word.
-* The local split lemma takes the actual parent column equalities
-  and positive-daughter column as hypotheses. They must be derived
-  from the sorted occupied prefix classes of the actual native
-  schedule, not assumed as part of the desired history.
-* No full native-history characterization or unconditional upper
-  bound is asserted by this batch.
+For a fixed triple, label its three vertices in coding order. At each cut,
+map each uncoded label to its occupied branch. Two live labels share a
+branch exactly when their old columns agree. The finite state consists
+of the ordered branch count, the number of uncoded labels minus this
+count, and the complete age on one representative per branch.
 
-All new local proofs require exact-head CI before promotion.
+A quiet event keeps the same front. A strict cover keeps that front and
+records the minimal changed support, the block length and the bit on
+each live label. At a split, the positive and negative daughters are
+both occupied. Their labels determine their parent, and the positive bit
+distinguishes the daughters. A selected code removes the branch of the
+vertex actually coded. Restriction along the order embedding that skips
+this branch preserves the order of every survivor.
+
+The empty initial pool gives state `initial 3`. Immediately after the
+last selected code the active set is empty. Induction over these cuts
+gives `Kk.NativeIndependentTuple.exists_native_history`. Its conclusion
+includes a trace witnessing how the actual events produce the accepted
+history. The proof and its transitive axioms are checked by the central
+and small-independent verification scripts.
+
+## Remaining upper-bound obligation
+
+The trace contains the actual event positions and terminal labels. The
+numeric history stores the machine steps and their successor states.
+To apply `independentTriple_upper_of_source_history`, prove that two
+triples with equal numeric histories have the same three complete
+retained source prefixes in chronological order. The existing
+`sourceCode_eq_of_word` reduces this comparison to a common retained
+block word, including its endpoint at each selected code.
